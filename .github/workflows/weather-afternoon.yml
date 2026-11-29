@@ -33,13 +33,14 @@ jobs:
         id: gate
         shell: bash
         run: |
+          git fetch origin gh-pages
           hour=$(TZ=Europe/Paris date +%H)
           if [[ "${{ github.event_name }}" == "schedule" ]] && (( 10#$hour < 15 || 10#$hour > 16 )); then
             echo "run=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           python - <<'PY'
-          import datetime as dt, json, os
+          import datetime as dt, json, os, subprocess
           from pathlib import Path
           from zoneinfo import ZoneInfo
           local=ZoneInfo('Europe/Paris')
@@ -82,10 +83,12 @@ jobs:
           exit 1
 
       - name: Publier uniquement le fichier météo dans gh-pages
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' || (github.event_name == 'schedule' && steps.gate.outputs.run == 'false')
         shell: bash
         run: |
           git fetch origin main gh-pages
+          git config user.name "journal-msfs-bot"
+          git config user.email "journal-msfs-bot@users.noreply.github.com"
           git worktree add --detach "$RUNNER_TEMP/weather-pages" origin/gh-pages
           git show origin/main:public/weather_all.json > "$RUNNER_TEMP/weather-pages/weather_all.json"
           cd "$RUNNER_TEMP/weather-pages"
