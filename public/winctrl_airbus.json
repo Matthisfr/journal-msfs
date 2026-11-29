@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-28T06:09:53.191945+00:00",
+  "checked_at": "2026-11-29T06:09:06.474577+00:00",
   "source_url": "https://msfsaddons.com/developer/winctrl/",
   "source_state": "ok",
   "scope": "Matériels Airbus uniquement ; annonces historiques et prix datés",
@@ -87,8 +87,7 @@
       "summary": "Annonce du lancement des manettes de poussée Airbus au 26 septembre 2025.",
       "products": [
         "throttle"
-      ],
-      "image_url": "https://msfsaddons.com/wp-content/uploads/2025/09/winwing-airbus-throttle.webp"
+      ]
     },
     {
       "url": "https://msfsaddons.com/2024/10/01/winwing-announces-full-size-airbus-efis-panel-for-home-cockpit-enthusiasts/",
@@ -180,8 +179,7 @@
       "release_date": "2025-09-26",
       "release_kind": "date de lancement annoncée",
       "article_date": "2025-09-24",
-      "article_url": "https://msfsaddons.com/2025/09/24/winwing-sets-september-26-launch-for-new-ursa-minor-airbus-style-throttles/",
-      "image_url": "https://msfsaddons.com/wp-content/uploads/2025/09/winwing-airbus-throttle.webp"
+      "article_url": "https://msfsaddons.com/2025/09/24/winwing-sets-september-26-launch-for-new-ursa-minor-airbus-style-throttles/"
     },
     "efis": {
       "article_date": "2024-10-01",

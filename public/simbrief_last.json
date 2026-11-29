@@ -1,98 +1,93 @@
 {
   "state": "ok",
   "username": "Matthis",
-  "retrieved_at": "2026-11-28T06:09:56.992302+00:00",
+  "retrieved_at": "2026-11-29T06:09:08.407642+00:00",
   "origin": {
-    "icao": "LFML",
-    "name": "MARSEILLE/PROVENCE"
+    "icao": "LQSA",
+    "name": "SARAJEVO"
   },
   "destination": {
-    "icao": "LFPO",
-    "name": "ORLY"
+    "icao": "LFMN",
+    "name": "NICE/COTE D'AZUR"
   },
   "flight_number": "2809",
   "aircraft": "A320",
-  "route": "ETRE6B ETREK DCT MADOT DCT MOPEM DCT PIBAT PIBA9E",
-  "altitude": "30000",
-  "enroute_time": "01:01:57",
-  "scheduled_departure": "2026-11-25T17:10:00Z",
-  "scheduled_arrival": "2026-11-25T18:45:00Z",
-  "generated_at": "2026-11-25T16:35:37Z",
+  "route": "VRAN1J VRANA DCT KENEM DCT EDUGI DCT UNITA Y74 OZMIC OZMI8R",
+  "altitude": "38000",
+  "enroute_time": "01:22:33",
+  "scheduled_departure": "2026-11-28T13:00:00Z",
+  "scheduled_arrival": "2026-11-28T15:00:00Z",
+  "generated_at": "2026-11-28T12:29:49Z",
   "route_points": [
     {
-      "lat": 43.583056,
-      "lon": 5.234472,
-      "name": "VENTA"
+      "lat": 43.856739,
+      "lon": 18.245506,
+      "name": "SA720"
     },
     {
-      "lat": 43.71025,
-      "lon": 5.177278,
-      "name": "DOLIV"
+      "lat": 43.827597,
+      "lon": 18.042189,
+      "name": "SA721"
     },
     {
-      "lat": 43.883333,
-      "lon": 5.095278,
-      "name": "SAURG"
+      "lat": 43.803033,
+      "lon": 17.872886,
+      "name": "SA722"
     },
     {
-      "lat": 44.725528,
-      "lon": 4.900389,
-      "name": "KURIR"
+      "lat": 43.753611,
+      "lon": 17.537778,
+      "name": "VRANA"
     },
     {
-      "lat": 44.833805,
-      "lon": 4.839485,
+      "lat": 43.633389,
+      "lon": 16.946778,
+      "name": "KENEM"
+    },
+    {
+      "lat": 43.764232,
+      "lon": 14.742565,
       "name": "TOC"
     },
     {
-      "lat": 45.187639,
-      "lon": 4.638722,
-      "name": "ETREK"
+      "lat": 43.791111,
+      "lon": 14.172222,
+      "name": "EDUGI"
     },
     {
-      "lat": 45.730056,
-      "lon": 4.514,
-      "name": "MADOT"
-    },
-    {
-      "lat": 46.283611,
-      "lon": 4.384167,
-      "name": "MOPEM"
-    },
-    {
-      "lat": 46.805944,
-      "lon": 4.259139,
-      "name": "PIBAT"
-    },
-    {
-      "lat": 47.373889,
-      "lon": 3.924722,
-      "name": "FF307"
-    },
-    {
-      "lat": 47.759792,
-      "lon": 3.692948,
+      "lat": 43.940148,
+      "lon": 9.486546,
       "name": "TOD"
     },
     {
-      "lat": 47.966111,
-      "lon": 3.5675,
-      "name": "OKRIX"
+      "lat": 43.944444,
+      "lon": 9.025,
+      "name": "UNITA"
     },
     {
-      "lat": 48.202139,
-      "lon": 3.206111,
-      "name": "EBOMA"
+      "lat": 43.599667,
+      "lon": 8.214389,
+      "name": "OZMIC"
     },
     {
-      "lat": 48.295028,
-      "lon": 3.062944,
-      "name": "MOLBA"
+      "lat": 43.528556,
+      "lon": 8.128111,
+      "name": "OTOKE"
     },
     {
-      "lat": 48.723333,
-      "lon": 2.379444,
-      "name": "LFPO"
+      "lat": 43.369611,
+      "lon": 7.936306,
+      "name": "MN800"
+    },
+    {
+      "lat": 43.41575,
+      "lon": 7.824278,
+      "name": "NERAS"
+    },
+    {
+      "lat": 43.665278,
+      "lon": 7.215,
+      "name": "LFMN"
     }
   ]
 }
