@@ -3998,5 +3998,13 @@
     "source": "OurAirports / airport-codes",
     "country_code": "US",
     "aircraft_marker": "airliner"
+  },
+  "KGRR": {
+    "lat": 42.880798,
+    "lon": -85.522797,
+    "name": "Gerald R. Ford International Airport",
+    "source": "OurAirports / airport-codes",
+    "country_code": "US",
+    "aircraft_marker": "airliner"
   }
 }
