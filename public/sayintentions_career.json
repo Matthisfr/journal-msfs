@@ -14,7 +14,7 @@
     {
       "id": "IFR-884607490",
       "aircraft": "F-FENX",
-      "when": "2 days ago",
+      "when": "3 days ago",
       "origin": "LQSA",
       "destination": "LFMN",
       "rules": "IFR",
@@ -32,7 +32,7 @@
     {
       "id": "IFR-884536780",
       "aircraft": "F-FENX",
-      "when": "6 days ago",
+      "when": "1 week ago",
       "origin": "KSEA",
       "destination": "KSLC",
       "rules": "IFR",
@@ -95,14 +95,14 @@
     {
       "id": "IFR-884267623",
       "aircraft": "F-FENX",
-      "when": "2 weeks ago",
+      "when": "3 weeks ago",
       "origin": "LDDU",
       "destination": "LFKJ",
       "rules": "IFR",
       "duration": "1h 51m"
     }
   ],
-  "flights_checked_at": "2026-11-30T20:11:53.789460+00:00",
-  "verified_at": "2026-11-30T20:11:53.789460+00:00",
-  "checked_at": "2026-11-30T20:11:53.789460+00:00"
+  "flights_checked_at": "2026-12-01T06:02:38.438791+00:00",
+  "verified_at": "2026-12-01T06:02:38.438791+00:00",
+  "checked_at": "2026-12-01T06:02:38.438791+00:00"
 }
