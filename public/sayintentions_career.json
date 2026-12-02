@@ -86,7 +86,7 @@
     {
       "id": "IFR-884287210",
       "aircraft": "F-FENX",
-      "when": "2 weeks ago",
+      "when": "3 weeks ago",
       "origin": "EGKK",
       "destination": "LPPR",
       "rules": "IFR",
@@ -102,7 +102,7 @@
       "duration": "1h 51m"
     }
   ],
-  "flights_checked_at": "2026-12-02T02:10:54.542615+00:00",
-  "verified_at": "2026-12-02T02:10:54.542615+00:00",
-  "checked_at": "2026-12-02T02:10:54.542615+00:00"
+  "flights_checked_at": "2026-12-02T05:03:25.623019+00:00",
+  "verified_at": "2026-12-02T05:03:25.623019+00:00",
+  "checked_at": "2026-12-02T05:03:25.623019+00:00"
 }
