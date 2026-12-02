@@ -1,27 +1,14 @@
 {
   "edition": "2026-12-02",
-  "last_run": "2026-12-02T00:26:55.138395+00:00",
-  "weather_checked_at": "2026-12-02T00:26:55.138395+00:00",
-  "news_checked_at": "2026-12-02T00:26:55.138395+00:00",
+  "last_run": "2026-12-02T02:06:18.326155+00:00",
+  "weather_checked_at": "2026-12-02T02:06:18.326155+00:00",
+  "news_checked_at": "2026-12-02T02:06:18.326155+00:00",
   "weather": [
-    {
-      "icao": "VVNB",
-      "name": "Airport",
-      "observed_at": "2026-12-02T00:00:00+00:00",
-      "raw": "METAR VVNB 020000Z 13005KT 1300 1100E R11R/2000D R11L/1900D BR FEW007 BKN010 BKN020 23/22 Q1019 TEMPO 0800 DZ FG",
-      "score": 157,
-      "summary": "brouillard, visibilité < 1 SM, précipitations",
-      "icon": "🌫️",
-      "phenomenon": "Brouillard",
-      "level": "Très dégradé",
-      "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF VVNB 012300Z 0200/0224 11005KT 1000 BR BKN003 BECMG 0202/0203 2500 BR BECMG 0204/0206 6000 NSW SCT008 BECMG 0214/0216 3000 BR BKN006 TEMPO 0218/0221 1200 DZ BR BKN003 TEMPO 0221/0224 0600 DZ FG BKN002"
-    },
     {
       "icao": "LBSF",
       "name": "LBSF",
-      "observed_at": "2026-12-02T00:00:00+00:00",
-      "raw": "METAR LBSF 020000Z AUTO 00000KT 0300 0250N R27/0400N FZFG VV002 M18/M20 Q1033 NOSIG",
+      "observed_at": "2026-12-02T02:00:00+00:00",
+      "raw": "METAR LBSF 020200Z AUTO 11001KT 0250 R27/0300N FZFG SCT002/// M18/M20 Q1033 NOSIG",
       "score": 145,
       "summary": "brouillard, visibilité < 1 SM",
       "icon": "🌫️",
@@ -33,8 +20,8 @@
     {
       "icao": "LEMD",
       "name": "LEMD Madrid-Barajas airport and city landmarks",
-      "observed_at": "2026-12-02T00:00:00+00:00",
-      "raw": "METAR LEMD 020000Z 00000KT 0200 R32L/0400N R32R/0500N FG VV001 05/05 Q1028 NOSIG",
+      "observed_at": "2026-12-02T02:00:00+00:00",
+      "raw": "METAR LEMD 020200Z 00000KT 0200 R32L/0500N R32R/0500N FG VV001 05/05 Q1028 NOSIG",
       "score": 145,
       "summary": "brouillard, visibilité < 1 SM",
       "icon": "🌫️",
@@ -44,36 +31,10 @@
       "taf_raw": "TAF LEMD 012300Z 0200/0306 VRB03KT 9999 SCT010 TX12/0215Z TN01/0306Z TEMPO 0200/0211 2500 BR BCFG BKN004 TEMPO 0200/0210 0200 FG VV002 TEMPO 0222/0306 3000 BR BCFG BKN004 PROB30 TEMPO 0300/0306 0350 FG VV002"
     },
     {
-      "icao": "LOWI",
-      "name": "LOWI Innsbruck",
-      "observed_at": "2026-12-02T00:20:00+00:00",
-      "raw": "METAR LOWI 020020Z AUTO VRB02KT 0750 R08/0750N R26/1100N FZFG FEW001 BKN002 M01/M01 Q1031",
-      "score": 145,
-      "summary": "brouillard, visibilité < 1 SM",
-      "icon": "🌫️",
-      "phenomenon": "Brouillard",
-      "level": "Très dégradé",
-      "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF LOWI 012315Z 0200/0224 VRB05KT 4000 BR OVC005 TX05/0213Z TNM05/0224Z TEMPO 0200/0208 0600 FZFG VV002 BECMG 0209/0211 8000 FEW005 PROB30 TEMPO 0220/0224 2500 BR BKN004"
-    },
-    {
-      "icao": "LLBG",
-      "name": "ben-gurion-internatoinal airport",
-      "observed_at": "2026-12-02T00:20:00+00:00",
-      "raw": "METAR LLBG 020020Z 26010KT 7000 +RA FEW030TCU BKN033 15/13 Q1012 TEMPO 5000 TSRA FEW025CB BKN030",
-      "score": 142,
-      "summary": "orage, visibilité < 5 SM, précipitations",
-      "icon": "⛈️",
-      "phenomenon": "Orage",
-      "level": "Très dégradé",
-      "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF LLBG 012314Z 0200/0224 17010KT 9999 SCT030 BKN040 TX18/0212Z TN15/0204Z TEMPO 0200/0210 19018G28KT 5000 TSRA FEW025CB BKN030 BECMG 0210/0212 25008KT PROB40 TEMPO 0212/0219 7000 RA FEW025TCU BKN030 BECMG 0219/0221 17010KT PROB40 TEMPO 0221/0224 5000 TSRA FEW025CB BKN030"
-    },
-    {
       "icao": "SASA",
       "name": "SASA Aeropuerto Gral Martin Miguel de Guemes",
-      "observed_at": "2026-12-02T00:00:00+00:00",
-      "raw": "METAR SASA 020000Z 09006KT 070V140 8000 -TSRA SCT035 FEW048CB SCT090 23/20 Q1013",
+      "observed_at": "2026-12-02T02:00:00+00:00",
+      "raw": "METAR SASA 020200Z COR 01008KT 350V050 8000 -TSRA SCT020 BKN035 FEW040CB 22/20 Q1016",
       "score": 130,
       "summary": "orage, visibilité < 5 SM",
       "icon": "⛈️",
@@ -83,10 +44,36 @@
       "taf_raw": "TAF SASA 012300Z 0200/0224 08010KT 9999 FEW030 SCT045TCU TX25/0219Z TN18/0209Z TEMPO 0200/0206 5000 TSRA BKN020 FEW045CB BECMG 0212/0215 05005KT 9000 SCT020 BKN050 TEMPO 0214/0218 7000 RA BKN020 OVC045"
     },
     {
+      "icao": "SANT",
+      "name": "SANT Aeropuerto Teniente Benjamin Matienzo",
+      "observed_at": "2026-12-02T02:00:00+00:00",
+      "raw": "METAR SANT 020200Z 02002KT 9000 -RA SCT045 FEW070CB 24/23 Q1010 RETS",
+      "score": 122,
+      "summary": "orage, précipitations",
+      "icon": "⛈️",
+      "phenomenon": "Orage",
+      "level": "Très dégradé",
+      "source_url": "https://aviationweather.gov/",
+      "taf_raw": "TAF SANT 012300Z 0200/0224 16005KT 7000 -TSRA SCT040 FEW045CB TX31/0219Z TN19/0210Z TEMPO 0201/0209 25005KT 2000 TS SHRA BKN015 FEW040CB BECMG 0210/0213 18010KT 9000 SCT010 BKN020 OVC045 BECMG 0215/0218 18010KT 7000 -RA BKN010 OVC020 TEMPO 0216/0224 2000 +RA BR OVC010"
+    },
+    {
+      "icao": "SASJ",
+      "name": "SASJ Aeropuerto Internacional de Jujuy",
+      "observed_at": "2026-12-02T02:00:00+00:00",
+      "raw": "METAR SASJ 020200Z 25004KT 210V300 9000 -RA SCT030 FEW050CB BKN120 23/22 Q1013 RETS",
+      "score": 122,
+      "summary": "orage, précipitations",
+      "icon": "⛈️",
+      "phenomenon": "Orage",
+      "level": "Très dégradé",
+      "source_url": "https://aviationweather.gov/",
+      "taf_raw": "TAF SASJ 012300Z 0200/0224 VRB03KT 9999 SCT045 FEW050TCU TX25/0219Z TN19/0209Z TEMPO 0200/0206 2000 +TSRA BKN020 FEW045CB BECMG 0212/0215 05005KT 9000 SCT020 BKN050 TEMPO 0214/0218 7000 RA BKN020 OVC045"
+    },
+    {
       "icao": "GCTS",
       "name": "GCTS Tenerife Airport",
-      "observed_at": "2026-12-02T00:00:00+00:00",
-      "raw": "METAR GCTS 020000Z 04009KT 9999 FEW035 20/13 Q1022 NOSIG",
+      "observed_at": "2026-12-02T02:00:00+00:00",
+      "raw": "METAR GCTS 020200Z 03007KT 9999 FEW030 19/12 Q1022 NOSIG",
       "score": 110,
       "summary": "orage",
       "icon": "⛈️",
@@ -96,48 +83,62 @@
       "taf_raw": "TAF GCTS 012000Z 0121/0221 03008KT 9999 SCT030 TX24/0214Z TN18/0205Z BECMG 0210/0212 10012KT PROB30 TEMPO 0212/0215 23008KT BECMG 0218/0220 03008KT"
     },
     {
-      "icao": "SASJ",
-      "name": "SASJ Aeropuerto Internacional de Jujuy",
-      "observed_at": "2026-12-02T00:00:00+00:00",
-      "raw": "METAR SASJ 020000Z 14004KT 070V160 9000 -TSRA SCT010 FEW045CB OVC060 24/22 Q1011",
+      "icao": "LCLK",
+      "name": "LCLK Larnaca International",
+      "observed_at": "2026-12-02T02:00:00+00:00",
+      "raw": "METAR LCLK 020200Z 34007KT 9999 VCTS FEW025 FEW030CB SCT060 15/15 Q1010 NOSIG RMK CB TO SE",
       "score": 110,
       "summary": "orage",
       "icon": "⛈️",
       "phenomenon": "Orage",
       "level": "Très dégradé",
       "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF SASJ 012300Z 0200/0224 VRB03KT 9999 SCT045 FEW050TCU TX25/0219Z TN19/0209Z TEMPO 0200/0206 2000 +TSRA BKN020 FEW045CB BECMG 0212/0215 05005KT 9000 SCT020 BKN050 TEMPO 0214/0218 7000 RA BKN020 OVC045"
+      "taf_raw": "TAF LCLK 012330Z 0200/0300 34008KT 9999 FEW025 SCT045 PROB30 TEMPO 0200/0206 VRB16KT 4000 SHRA SCT020TCU BECMG 0207/0211 22020KT BECMG 0214/0218 34008KT"
     },
     {
-      "icao": "SKMD",
-      "name": "SKMD Olaya Herrera Airport",
-      "observed_at": "2026-12-01T23:00:00+00:00",
-      "raw": "METAR SKMD 012300Z AUTO VRB02KT 0800NDV R02/P2000N FG ////// 21/19 Q1018",
+      "icao": "LFBD",
+      "name": "LFBD Bordeaux-Mérignac Airport",
+      "observed_at": "2026-12-02T02:00:00+00:00",
+      "raw": "METAR LFBD 020200Z AUTO 04003KT 3300 0550S R23/1600D R05/0700D R29/P2300 BR BCFG NSC 04/04 Q1027 TEMPO 0500 FG VV///",
       "score": 110,
       "summary": "brouillard, visibilité < 3 SM",
       "icon": "🌫️",
       "phenomenon": "Brouillard",
       "level": "Très dégradé",
-      "source_url": "https://aviationweather.gov/"
+      "source_url": "https://aviationweather.gov/",
+      "taf_raw": "TAF AMD LFBD 020006Z 0200/0306 VRB03KT CAVOK TX12/0214Z TN03/0205Z TEMPO 0200/0207 2000 BR PROB30 TEMPO 0200/0206 0500 FG VV/// BECMG 0207/0209 13005KT BECMG 0221/0223 VRB03KT PROB40 TEMPO 0300/0306 4000 BR"
     },
     {
-      "icao": "VVTS",
-      "name": "VVTS TAN SON NHAT INTL AIRPORT V2",
-      "observed_at": "2026-12-02T00:00:00+00:00",
-      "raw": "METAR VVTS 020000Z 03003KT 360V060 CAVOK 28/25 Q1014 NOSIG",
+      "icao": "LFLL",
+      "name": "LFLL Lyon Airport",
+      "observed_at": "2026-12-02T02:00:00+00:00",
+      "raw": "METAR LFLL 020200Z 23001KT 4200 0900N R35L/P2000 R17R/2000U R35R/P2000 R17L/P2000 BCFG NSC 01/00 Q1029 TEMPO 0400 FG VV///",
+      "score": 110,
+      "summary": "brouillard, visibilité < 3 SM",
+      "icon": "🌫️",
+      "phenomenon": "Brouillard",
+      "level": "Très dégradé",
+      "source_url": "https://aviationweather.gov/",
+      "taf_raw": "TAF LFLL 012300Z 0200/0306 14005KT 7000 NSC TEMPO 0200/0212 VRB02KT 3000 BR PROB40 0202/0212 0400 FG VV/// TEMPO 0218/0306 0400 FG VV///"
+    },
+    {
+      "icao": "LLBG",
+      "name": "ben-gurion-internatoinal airport",
+      "observed_at": "2026-12-02T01:50:00+00:00",
+      "raw": "METAR LLBG 020150Z VRB03KT 9999 SCT031 15/13 Q1012 RERA TEMPO 5000 TSRA FEW025CB BKN030 RMK BKN057",
       "score": 110,
       "summary": "orage",
       "icon": "⛈️",
       "phenomenon": "Orage",
       "level": "Très dégradé",
       "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF VVTS 012300Z 0200/0306 06006KT 9999 SCT020"
+      "taf_raw": "TAF LLBG 012314Z 0200/0224 17010KT 9999 SCT030 BKN040 TX18/0212Z TN15/0204Z TEMPO 0200/0210 19018G28KT 5000 TSRA FEW025CB BKN030 BECMG 0210/0212 25008KT PROB40 TEMPO 0212/0219 7000 RA FEW025TCU BKN030 BECMG 0219/0221 17010KT PROB40 TEMPO 0221/0224 5000 TSRA FEW025CB BKN030"
     }
   ],
   "weather_coverage": {
     "eligible": 498,
-    "received": 422,
-    "fresh": 422
+    "received": 419,
+    "fresh": 419
   },
   "news": [
     {
@@ -150,7 +151,7 @@
       "url": "https://fselite.net/content/gsx-pro-gets-huge-new-update/",
       "summary": "01 décembre 2026 – GSX Pro reçoit une énorme mise à jour. Actualités MSFS MSFS 2024 var HYVOR_TALK_WEBSITE = 3490 ; window.addEventListener('load', function() { hyvorTalkCommentCounts.load({ \"website-id\": HYVOR_TALK_WEBSITE, }) });",
       "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
-      "new": true
+      "new": false
     },
     {
       "id": "github-MobiFlight-MobiFlight-Connector-11.4.0",
@@ -162,7 +163,7 @@
       "url": "https://github.com/MobiFlight/MobiFlight-Connector/releases/tag/11.4.0",
       "summary": "Ce qui a changé Jalons et faits saillants 🤩 Migrer l'assistant de configuration de sortie vers une nouvelle interface utilisateur - MVP par @DocMoebiuz dans https://github.com/MobiFlight/MobiFlight-Connector/pull/3446 Activer le rendu haute résolution par @DocMoebiuz dans…",
       "impact": "Vérifier le changelog officiel et sauvegarder les configurations avant installation.",
-      "new": true
+      "new": false
     },
     {
       "id": "msfs_fselite_news-content-fsweekend-2027-tickets-now-on-sale-first-batch-of-exhibitors-revealed",
@@ -588,44 +589,44 @@
   ],
   "note": "Collecte quotidienne automatique : METAR/TAF NOAA, flux officiel MSFS, versions GitHub publiées, audit des scènes répertoriées, extraction des versions des boutiques publiques reconnues et surveillance des sites publics. Les versions non publiées ou inaccessibles restent UNKNOWN ; une page modifiée n’est pas une mise à jour confirmée.",
   "version_coverage": {
-    "verified_today": 358,
+    "verified_today": 354,
     "eligible": 430,
-    "unavailable": 20,
+    "unavailable": 25,
     "no_version": 12,
     "inconsistent": 13,
     "not_automatable": 1,
     "no_source": 159,
-    "source_older": 28,
+    "source_older": 27,
     "total_checked": 591,
     "with_source": 431,
     "missing_source": 160,
-    "updates_confirmed": 25,
+    "updates_confirmed": 24,
     "inventory_total": 591,
     "official_url_known": 431,
     "without_official_url": 160,
     "manual_source": 1,
-    "unverified": 233,
-    "audited_at": "2026-12-02T00:26:55.138395+00:00"
+    "unverified": 237,
+    "audited_at": "2026-12-02T02:06:18.326155+00:00"
   },
-  "versions_checked_at": "2026-12-02T00:26:55.138395+00:00",
-  "releases_checked_at": "2026-12-02T00:26:55.138395+00:00",
+  "versions_checked_at": "2026-12-02T02:06:18.326155+00:00",
+  "releases_checked_at": "2026-12-02T02:06:18.326155+00:00",
   "software_coverage": {
     "total": 19,
     "verified": 8,
-    "changed": 2,
-    "checked_at": "2026-12-02T00:31:41.154298+00:00",
+    "changed": 0,
+    "checked_at": "2026-12-02T02:10:15.428278+00:00",
     "unverified": 11
   },
   "airac_cycle": "2612",
-  "winctrl_airbus_checked_at": "2026-12-02T00:31:50.062357+00:00",
+  "winctrl_airbus_checked_at": "2026-12-02T02:10:25.068688+00:00",
   "version_coverage_previous": {
-    "audited_at": "2026-12-01T05:58:29.109890+00:00",
-    "verified_today": 352,
-    "unverified": 239,
+    "audited_at": "2026-12-02T00:26:55.138395+00:00",
+    "verified_today": 358,
+    "unverified": 233,
     "no_source": 159,
-    "unavailable": 27,
+    "unavailable": 20,
     "no_version": 12,
-    "source_older": 27,
+    "source_older": 28,
     "inconsistent": 13,
     "not_automatable": 1,
     "inventory_total": 591
