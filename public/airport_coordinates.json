@@ -4006,5 +4006,53 @@
     "source": "OurAirports / airport-codes",
     "country_code": "US",
     "aircraft_marker": "airliner"
+  },
+  "CYQR": {
+    "lat": 50.431938,
+    "lon": -104.660906,
+    "name": "Regina International Airport",
+    "source": "OurAirports / airport-codes",
+    "country_code": "CA",
+    "aircraft_marker": "airliner"
+  },
+  "HTZA": {
+    "lat": -6.22202,
+    "lon": 39.224899,
+    "name": "Abeid Amani Karume International Airport",
+    "source": "OurAirports / airport-codes",
+    "country_code": "TZ",
+    "aircraft_marker": "airliner"
+  },
+  "KAUS": {
+    "lat": 30.197535,
+    "lon": -97.662015,
+    "name": "Austin Bergstrom International Airport",
+    "source": "OurAirports / airport-codes",
+    "country_code": "US",
+    "aircraft_marker": "airliner"
+  },
+  "KBUF": {
+    "lat": 42.940498,
+    "lon": -78.732201,
+    "name": "Buffalo Niagara International Airport",
+    "source": "OurAirports / airport-codes",
+    "country_code": "US",
+    "aircraft_marker": "airliner"
+  },
+  "KELP": {
+    "lat": 31.809908,
+    "lon": -106.375607,
+    "name": "El Paso International Airport",
+    "source": "OurAirports / airport-codes",
+    "country_code": "US",
+    "aircraft_marker": "airliner"
+  },
+  "KRIC": {
+    "lat": 37.505199,
+    "lon": -77.319702,
+    "name": "Richmond International Airport",
+    "source": "OurAirports / airport-codes",
+    "country_code": "US",
+    "aircraft_marker": "airliner"
   }
 }

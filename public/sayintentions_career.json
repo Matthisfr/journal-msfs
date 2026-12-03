@@ -14,7 +14,7 @@
     {
       "id": "IFR-884607490",
       "aircraft": "F-FENX",
-      "when": "4 days ago",
+      "when": "5 days ago",
       "origin": "LQSA",
       "destination": "LFMN",
       "rules": "IFR",
@@ -102,7 +102,7 @@
       "duration": "1h 51m"
     }
   ],
-  "flights_checked_at": "2026-12-03T04:05:10.254228+00:00",
-  "verified_at": "2026-12-03T04:05:10.254228+00:00",
-  "checked_at": "2026-12-03T04:05:10.254228+00:00"
+  "flights_checked_at": "2026-12-03T20:23:10.239104+00:00",
+  "verified_at": "2026-12-03T20:23:10.239104+00:00",
+  "checked_at": "2026-12-03T20:23:10.239104+00:00"
 }

@@ -240,6 +240,36 @@
     "criteria": []
   },
   {
+    "code": "KAUS",
+    "name": "KAUS Austin Bergstrom International Airport",
+    "scenes": [
+      {
+        "publisher": "Dominicdesignteam",
+        "installed": "1.2.0",
+        "url": "https://inibuilds.com/products/dominicdesignteam-austin-bergstrom-kaus-for-msfs",
+        "image": "",
+        "image_checked": true,
+        "comparison": "equal",
+        "server_version": "1.2.0",
+        "version_state": "À jour"
+      },
+      {
+        "publisher": "FeelThere",
+        "installed": "1.4.2",
+        "url": "https://secure.simmarket.com/feelthere-kaus-austin-airport-msfs.phtml",
+        "image": "https://secure.simmarket.com/images/products/5/50/17835/simmarket-KAUS.jpeg",
+        "image_checked": true,
+        "comparison": "source_older",
+        "server_version": "1.4.1",
+        "version_state": "Version installée plus récente"
+      }
+    ],
+    "winner": "Non déterminé",
+    "confidence": "Avis insuffisants",
+    "summary": "Aucune comparaison indépendante suffisamment fiable. Consultez les fiches officielles pour les images et avis disponibles.",
+    "criteria": []
+  },
+  {
     "code": "KDJT",
     "name": "KDJT Palm Beach Donald J. Trump Int. Airport",
     "scenes": [
@@ -460,6 +490,36 @@
     "criteria": []
   },
   {
+    "code": "KRIC",
+    "name": "KRIC",
+    "scenes": [
+      {
+        "publisher": "Axonos",
+        "installed": "1.0.1",
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
+      },
+      {
+        "publisher": "msfscenerybuilders",
+        "installed": "1.0.0",
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
+      }
+    ],
+    "winner": "Non déterminé",
+    "confidence": "Avis insuffisants",
+    "summary": "Aucune comparaison indépendante suffisamment fiable. Consultez les fiches officielles pour les images et avis disponibles.",
+    "criteria": []
+  },
+  {
     "code": "KSAN",
     "name": "KSAN San Diego Airport",
     "scenes": [
@@ -629,9 +689,9 @@
         "url": "https://contrail.shop/products/slhsimdesigns-soca-cayenne-felix-eboue-msfs2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_6c674626-5a58-4613-a994-9244e18e925f_1200x1200.webp?v=1734207941",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "update",
         "server_version": "1.1.0",
-        "version_state": "À vérifier"
+        "version_state": "Mise à jour disponible"
       }
     ],
     "winner": "Non déterminé",
@@ -949,9 +1009,9 @@
         "url": "https://contrail.shop/products/mk-studios-eddl-dusseldorf-airport-msfs-2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_0e1943d5-ff21-4979-b910-6a68e7adec37_1200x1200.webp?v=1748426034",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.1.1",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Partagé",
@@ -1045,9 +1105,9 @@
         "url": "https://contrail.shop/products/egbb-birmingham",
         "image": "https://contrail.shop/cdn/shop/products/thumb_4a8bc9ca-5698-481e-b06f-f6ecfc34ee03_1200x1200.jpg?v=1674666930",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.1.0",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       },
       {
         "publisher": "pyreegue",
@@ -1085,9 +1145,9 @@
         "url": "https://contrail.shop/products/egcc-manchester-airport",
         "image": "https://contrail.shop/cdn/shop/products/thumb_a3ceaa8e-7e82-4fa6-9898-06e308c9264d_1200x1200.jpg?v=1674666915",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.2.0",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       },
       {
         "publisher": "TAIMODELS",
@@ -1215,9 +1275,9 @@
         "url": "https://contrail.shop/products/gaya-loww-vienna-intl-airport-msfs2020",
         "image": "",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "2.0.1",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -1455,9 +1515,9 @@
         "url": "https://contrail.shop/products/lemg-malaga-airport-msfs",
         "image": "https://contrail.shop/cdn/shop/files/thumb_16571092-81d1-4110-84e4-4894e481e8fa_1200x1200.jpg?v=1701355292",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.2.2",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",
@@ -2175,12 +2235,12 @@
       {
         "publisher": "Papa Delta Studio",
         "installed": "3.0.0",
-        "url": "",
+        "url": "https://inibuilds.com/products/papa-delta-studio-szczecin-goleniow-epsc-msfs",
         "image": "",
-        "image_checked": false,
-        "comparison": "",
-        "server_version": "",
-        "version_state": "À vérifier"
+        "image_checked": true,
+        "comparison": "equal",
+        "server_version": "3.0.0",
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",
