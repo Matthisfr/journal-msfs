@@ -77,7 +77,7 @@
     {
       "id": "IFR-884306407",
       "aircraft": "F-FENX",
-      "when": "2 weeks ago",
+      "when": "3 weeks ago",
       "origin": "EKCH",
       "destination": "LIMC",
       "rules": "IFR",
@@ -102,7 +102,7 @@
       "duration": "1h 51m"
     }
   ],
-  "flights_checked_at": "2026-12-03T02:02:37.588484+00:00",
-  "verified_at": "2026-12-03T02:02:37.588484+00:00",
-  "checked_at": "2026-12-03T02:02:37.588484+00:00"
+  "flights_checked_at": "2026-12-03T04:05:10.254228+00:00",
+  "verified_at": "2026-12-03T04:05:10.254228+00:00",
+  "checked_at": "2026-12-03T04:05:10.254228+00:00"
 }
