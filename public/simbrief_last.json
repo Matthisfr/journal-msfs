@@ -1,93 +1,153 @@
 {
   "state": "ok",
   "username": "Matthis",
-  "retrieved_at": "2026-12-04T04:09:37.408113+00:00",
+  "retrieved_at": "2026-12-05T06:04:33.340810+00:00",
   "origin": {
-    "icao": "LQSA",
-    "name": "SARAJEVO"
+    "icao": "LFPO",
+    "name": "ORLY"
   },
   "destination": {
-    "icao": "LFMN",
-    "name": "NICE/COTE D'AZUR"
+    "icao": "LEPA",
+    "name": "PALMA DE MALLORCA"
   },
   "flight_number": "2809",
   "aircraft": "A320",
-  "route": "VRAN1J VRANA DCT KENEM DCT EDUGI DCT UNITA Y74 OZMIC OZMI8R",
-  "altitude": "38000",
-  "enroute_time": "01:22:33",
-  "scheduled_departure": "2026-11-28T13:00:00Z",
-  "scheduled_arrival": "2026-11-28T15:00:00Z",
-  "generated_at": "2026-11-28T12:29:49Z",
+  "route": "ERIX2E ERIXU DCT ETAMO DCT VALKU DCT ATSUP DCT MINSO DCT DEGOL DCT PPG DCT ALBER DCT GIR DCT NENDA DCT KUREG P84 LORES LORE2R",
+  "altitude": "37000",
+  "enroute_time": "01:33:51",
+  "scheduled_departure": "2026-12-04T13:30:00Z",
+  "scheduled_arrival": "2026-12-04T15:35:00Z",
+  "generated_at": "2026-12-04T12:56:28Z",
   "route_points": [
     {
-      "lat": 43.856739,
-      "lon": 18.245506,
-      "name": "SA720"
+      "lat": 48.7395,
+      "lon": 2.467556,
+      "name": "PO081"
     },
     {
-      "lat": 43.827597,
-      "lon": 18.042189,
-      "name": "SA721"
+      "lat": 48.742861,
+      "lon": 2.548889,
+      "name": "PO082"
     },
     {
-      "lat": 43.803033,
-      "lon": 17.872886,
-      "name": "SA722"
+      "lat": 48.641028,
+      "lon": 2.627556,
+      "name": "PO085"
     },
     {
-      "lat": 43.753611,
-      "lon": 17.537778,
-      "name": "VRANA"
+      "lat": 48.524139,
+      "lon": 2.415083,
+      "name": "ABORO"
     },
     {
-      "lat": 43.633389,
-      "lon": 16.946778,
-      "name": "KENEM"
+      "lat": 48.290833,
+      "lon": 2.209444,
+      "name": "EDOXA"
     },
     {
-      "lat": 43.764232,
-      "lon": 14.742565,
+      "lat": 48.083333,
+      "lon": 2.259722,
+      "name": "ERIXU"
+    },
+    {
+      "lat": 46.840278,
+      "lon": 2.3375,
+      "name": "ETAMO"
+    },
+    {
+      "lat": 46.546021,
+      "lon": 2.507243,
       "name": "TOC"
     },
     {
-      "lat": 43.791111,
-      "lon": 14.172222,
-      "name": "EDUGI"
+      "lat": 45.998167,
+      "lon": 2.818056,
+      "name": "VALKU"
     },
     {
-      "lat": 43.940148,
-      "lon": 9.486546,
+      "lat": 45.74275,
+      "lon": 2.952694,
+      "name": "ATSUP"
+    },
+    {
+      "lat": 44.848389,
+      "lon": 2.929222,
+      "name": "MINSO"
+    },
+    {
+      "lat": 43.780556,
+      "lon": 2.852194,
+      "name": "DEGOL"
+    },
+    {
+      "lat": 42.750472,
+      "lon": 2.867139,
+      "name": "PPG"
+    },
+    {
+      "lat": 42.4515,
+      "lon": 2.832111,
+      "name": "ALBER"
+    },
+    {
+      "lat": 41.93125,
+      "lon": 2.771861,
+      "name": "GIR"
+    },
+    {
+      "lat": 41.684444,
+      "lon": 2.751389,
+      "name": "NENDA"
+    },
+    {
+      "lat": 40.899167,
+      "lon": 2.718889,
+      "name": "KUREG"
+    },
+    {
+      "lat": 40.566219,
+      "lon": 2.705275,
       "name": "TOD"
     },
     {
-      "lat": 43.944444,
-      "lon": 9.025,
-      "name": "UNITA"
+      "lat": 40.5,
+      "lon": 2.702583,
+      "name": "LORES"
     },
     {
-      "lat": 43.599667,
-      "lon": 8.214389,
-      "name": "OZMIC"
+      "lat": 40.219806,
+      "lon": 2.905222,
+      "name": "POSBA"
     },
     {
-      "lat": 43.528556,
-      "lon": 8.128111,
-      "name": "OTOKE"
+      "lat": 40.048056,
+      "lon": 3.028889,
+      "name": "NUDSA"
     },
     {
-      "lat": 43.369611,
-      "lon": 7.936306,
-      "name": "MN800"
+      "lat": 39.833333,
+      "lon": 2.933611,
+      "name": "XOTNU"
     },
     {
-      "lat": 43.41575,
-      "lon": 7.824278,
-      "name": "NERAS"
+      "lat": 39.774444,
+      "lon": 2.821389,
+      "name": "TAKUS"
     },
     {
-      "lat": 43.665278,
-      "lon": 7.215,
-      "name": "LFMN"
+      "lat": 39.715556,
+      "lon": 2.709722,
+      "name": "EVOLI"
+    },
+    {
+      "lat": 39.549444,
+      "lon": 2.395861,
+      "name": "ADX"
+    },
+    {
+      "lat": 39.551667,
+      "lon": 2.738889,
+      "name": "LEPA"
     }
   ]
 }
