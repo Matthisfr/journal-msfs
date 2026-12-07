@@ -258,7 +258,7 @@
   "ENGM": {
     "lat": 60.193901,
     "lon": 11.1004,
-    "name": "Oslo-Gardermoen International Airport",
+    "name": "Oslo Airport",
     "source": "OurAirports / airport-codes",
     "country_code": "NO",
     "aircraft_marker": "airliner"
