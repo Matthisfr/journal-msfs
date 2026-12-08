@@ -839,9 +839,9 @@
         "url": "https://contrail.shop/products/vrmm-velana-airport-maldives-msfs",
         "image": "https://contrail.shop/cdn/shop/files/thumb_df6eb55b-8ce3-4070-9836-5e849e3c5c61_1200x1200.jpg?v=1698934600",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.2.0",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -879,9 +879,9 @@
         "url": "https://contrail.shop/products/taimodels-wsss-singapore-changi-airport-msfs2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/wsss_tm_thumb_0ca69b4f-3ce9-4b1a-92c7-411146303443_1200x1200.png?v=1778618269",
         "image_checked": true,
-        "comparison": "update",
+        "comparison": "",
         "server_version": "1.7.0",
-        "version_state": "Mise à jour disponible"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -1115,9 +1115,9 @@
         "url": "https://contrail.shop/products/pyreegue-egbb-birmingham-msfs-2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_b0a5d998-f8d1-487b-8ec8-5a04237e8a90_1200x1200.jpg?v=1760431205",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.0.9",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -1235,9 +1235,9 @@
         "url": "https://contrail.shop/products/lows-salzburg-airport",
         "image": "https://contrail.shop/cdn/shop/products/thumb_8e4fac6e-aa8d-4497-afd1-5a3ddacff502_1200x1200.jpg?v=1674664988",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.2.1",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       },
       {
         "publisher": "RDPresets",
@@ -1445,9 +1445,9 @@
         "url": "https://contrail.shop/products/mkstudios-gcts-tenerife-south-airport-v2-msfs2024",
         "image": "https://contrail.shop/cdn/shop/files/mkgcts_thumb_3ccc1f1c-0e35-4aec-8c1d-b4e8ed2d0a89_1200x1200.png?v=1787596699",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "2.0.1",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       },
       {
         "publisher": "Sim-wings",
@@ -2328,9 +2328,9 @@
         "url": "https://contrail.shop/products/lkpr-prague-airport-msfs",
         "image": "https://contrail.shop/cdn/shop/products/thumb_e097aa56-30ab-4889-8dab-c85926625985_1200x1200.jpg?v=1674668259",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.0.4",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",

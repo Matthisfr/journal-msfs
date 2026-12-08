@@ -1,83 +1,163 @@
 {
   "state": "ok",
   "username": "Matthis",
-  "retrieved_at": "2026-12-07T06:06:37.952307+00:00",
+  "retrieved_at": "2026-12-08T06:08:33.344478+00:00",
   "origin": {
-    "icao": "CYVR",
-    "name": "VANCOUVER INTL"
+    "icao": "EDDL",
+    "name": "DUESSELDORF"
   },
   "destination": {
-    "icao": "KBZN",
-    "name": "BOZEMAN YELLOWSTONE INTL"
+    "icao": "LFMN",
+    "name": "NICE/COTE D'AZUR"
   },
   "flight_number": "2809",
   "aircraft": "A320",
-  "route": "DCT YVR J52 GEG DCT EATZZ EATZZ1",
-  "altitude": "37000",
-  "enroute_time": "01:18:03",
-  "scheduled_departure": "2026-12-06T13:25:00Z",
-  "scheduled_arrival": "2026-12-06T15:20:00Z",
-  "generated_at": "2026-12-06T12:54:43Z",
+  "route": "MODR2T MODRU Z283 SOPOK DCT ROUSY DCT GTQ DCT POGOL DCT LASAT DCT MOROK DCT GILIR DCT GEVEA DCT KOGAS DCT MEDAM DCT VEVAR VEVA8R",
+  "altitude": "35000",
+  "enroute_time": "01:29:59",
+  "scheduled_departure": "2026-12-07T16:45:00Z",
+  "scheduled_arrival": "2026-12-07T18:35:00Z",
+  "generated_at": "2026-12-07T16:10:35Z",
   "route_points": [
     {
-      "lat": 49.077342,
-      "lon": -123.149064,
-      "name": "YVR"
+      "lat": 51.227261,
+      "lon": 6.639239,
+      "name": "DL243"
     },
     {
-      "lat": 49.002156,
-      "lon": -122.841089,
-      "name": "CFDDH"
+      "lat": 51.374917,
+      "lon": 6.450053,
+      "name": "UBORO"
     },
     {
-      "lat": 48.825372,
-      "lon": -122.133117,
-      "name": "SHUKA"
+      "lat": 51.328019,
+      "lon": 6.271356,
+      "name": "NETEX"
     },
     {
-      "lat": 48.581483,
-      "lon": -121.191472,
-      "name": "CASCD"
+      "lat": 51.017489,
+      "lon": 6.090078,
+      "name": "MODRU"
     },
     {
-      "lat": 48.269117,
-      "lon": -120.038247,
-      "name": "TWISP"
+      "lat": 50.943056,
+      "lon": 6.016389,
+      "name": "SUMAS"
     },
     {
-      "lat": 48.035277,
-      "lon": -119.210671,
+      "lat": 50.8275,
+      "lon": 5.918056,
+      "name": "NAVAK"
+    },
+    {
+      "lat": 50.763056,
+      "lon": 5.8625,
+      "name": "PINUS"
+    },
+    {
+      "lat": 50.585833,
+      "lon": 5.710278,
+      "name": "LNO"
+    },
+    {
+      "lat": 50.252778,
+      "lon": 5.773889,
+      "name": "SOPOK"
+    },
+    {
+      "lat": 49.531677,
+      "lon": 6.091083,
       "name": "TOC"
     },
     {
-      "lat": 47.564947,
-      "lon": -117.626886,
-      "name": "GEG"
+      "lat": 49.476389,
+      "lon": 6.115,
+      "name": "ROUSY"
     },
     {
-      "lat": 46.401761,
-      "lon": -113.390988,
+      "lat": 48.986444,
+      "lon": 6.716222,
+      "name": "GTQ"
+    },
+    {
+      "lat": 48.399028,
+      "lon": 6.693361,
+      "name": "POGOL"
+    },
+    {
+      "lat": 48.158944,
+      "lon": 6.684139,
+      "name": "LASAT"
+    },
+    {
+      "lat": 47.396583,
+      "lon": 6.6555,
+      "name": "MOROK"
+    },
+    {
+      "lat": 47.063333,
+      "lon": 6.239167,
+      "name": "GILIR"
+    },
+    {
+      "lat": 46.253917,
+      "lon": 6.132222,
+      "name": "GEVEA"
+    },
+    {
+      "lat": 45.808333,
+      "lon": 6.390833,
+      "name": "KOGAS"
+    },
+    {
+      "lat": 45.264444,
+      "lon": 6.94,
+      "name": "MEDAM"
+    },
+    {
+      "lat": 44.916794,
+      "lon": 6.99438,
       "name": "TOD"
     },
     {
-      "lat": 45.983297,
-      "lon": -112.030506,
-      "name": "EATZZ"
+      "lat": 44.8,
+      "lon": 7.0125,
+      "name": "VEVAR"
     },
     {
-      "lat": 45.965522,
-      "lon": -111.761675,
-      "name": "VECTR"
+      "lat": 44.214444,
+      "lon": 7.151139,
+      "name": "GAPDO"
     },
     {
-      "lat": 45.950442,
-      "lon": -111.540861,
-      "name": "THESE"
+      "lat": 43.832056,
+      "lon": 7.374639,
+      "name": "AMGEL"
     },
     {
-      "lat": 45.777236,
-      "lon": -111.150261,
-      "name": "KBZN"
+      "lat": 43.679361,
+      "lon": 7.545278,
+      "name": "MIKRU"
+    },
+    {
+      "lat": 43.528556,
+      "lon": 8.128111,
+      "name": "OTOKE"
+    },
+    {
+      "lat": 43.369611,
+      "lon": 7.936306,
+      "name": "MN800"
+    },
+    {
+      "lat": 43.41575,
+      "lon": 7.824278,
+      "name": "NERAS"
+    },
+    {
+      "lat": 43.665278,
+      "lon": 7.215,
+      "name": "LFMN"
     }
   ]
 }
