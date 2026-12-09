@@ -1,156 +1,172 @@
 {
   "edition": "2026-12-09",
-  "last_run": "2026-12-09T14:00:24.215914+00:00",
-  "weather_checked_at": "2026-12-09T14:00:24.215914+00:00",
-  "news_checked_at": "2026-12-09T14:00:24.215914+00:00",
+  "last_run": "2026-12-09T23:43:51.467039+00:00",
+  "weather_checked_at": "2026-12-09T23:43:51.467039+00:00",
+  "news_checked_at": "2026-12-09T23:43:51.467039+00:00",
   "weather": [
     {
       "icao": "EDFH",
       "name": "EDFH Frankfurt Hahn Airport",
-      "observed_at": "2026-12-09T13:50:00+00:00",
-      "raw": "METAR EDFH 091350Z 26013KT 230V290 0600 R21/0750D -RA FG OVC001 01/01 Q1020",
-      "score": 157,
-      "summary": "brouillard, visibilité < 1 SM, précipitations",
-      "icon": "🌫️",
-      "phenomenon": "Brouillard",
-      "level": "Très dégradé",
-      "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF AMD EDFH 091322Z 0913/1012 26014KT 3000 BR OVC002 PROB30 TEMPO 0913/0914 0500 -FZDZ FG OVC000 TEMPO 0913/0918 26015G25KT PROB30 TEMPO 0914/1005 0500 -DZRA FG OVC000 PROB30 TEMPO 1005/1012 1200 DZRA OVC001 TEMPO 1008/1012 26015G25KT"
-    },
-    {
-      "icao": "ELLX",
-      "name": "ELLX LUXEMBOURG FINDEL AIRPORT",
-      "observed_at": "2026-12-09T13:50:00+00:00",
-      "raw": "METAR ELLX 091350Z 25009KT 0500 -DZ FG OVC001 02/02 Q1021 TEMPO 1200 DZ",
-      "score": 157,
-      "summary": "brouillard, visibilité < 1 SM, précipitations",
-      "icon": "🌫️",
-      "phenomenon": "Brouillard",
-      "level": "Très dégradé",
-      "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF ELLX 091100Z 0912/1018 24009KT 2000 -RADZ BR OVC002 PROB40 TEMPO 0912/1007 0800 FG BKN001 PROB30 TEMPO 0912/1009 3000 BKN004 BECMG 1009/1012 9999 BKN005"
-    },
-    {
-      "icao": "ENGM",
-      "name": "Aerosoft Oslo Airport",
-      "observed_at": "2026-12-09T13:50:00+00:00",
-      "raw": "METAR ENGM 091350Z 23003KT 0900 R19R/1600U R01R/1100D R19L/1200D R01L/1200N FZFG VV003 M02/M03 Q1004 TEMPO 0700",
+      "observed_at": "2026-12-09T23:20:00+00:00",
+      "raw": "METAR EDFH 092320Z 27010KT 0300 R21/0375N FG VV/// 05/05 Q1019",
       "score": 145,
       "summary": "brouillard, visibilité < 1 SM",
       "icon": "🌫️",
       "phenomenon": "Brouillard",
       "level": "Très dégradé",
       "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF AMD ENGM 091212Z 0912/1012 18003KT 5000 -DZ BKN005 TEMPO 0912/0918 2000 -FZDZ TEMPO 0915/0921 2000 -DZ BR VV002 PROB40 0915/0918 0500 FG BECMG 0921/0923 35010KT BKN045"
+      "taf_raw": "TAF EDFH 092300Z 1000/1024 27010KT 1200 -DZ OVC002 TEMPO 1000/1003 0300 DZ FG OVC001 PROB40 TEMPO 1003/1015 0600 RADZ OVC001 BECMG 1007/1010 26015G25KT PROB40 TEMPO 1012/1019 27020G30KT TEMPO 1015/1024 2500 -DZRA BECMG 1017/1019 4000 BR BKN008"
     },
     {
       "icao": "VRMM",
       "name": "VRMM Maldives Velana Intl Airport",
-      "observed_at": "2026-12-09T13:00:00+00:00",
-      "raw": "METAR VRMM 091300Z 35009KT 310V030 6000 -SHRA SCT017 FEW018CB BKN110 30/26 Q1008 CB NE,E TEMPO 4000 TSRA",
+      "observed_at": "2026-12-09T23:00:00+00:00",
+      "raw": "METAR VRMM 092300Z 01006KT 8000 -RA SCT017TCU OVC100 27/26 Q1007 TEMPO 5000 TSRA",
       "score": 142,
       "summary": "orage, visibilité < 5 SM, précipitations",
       "icon": "⛈️",
       "phenomenon": "Orage",
       "level": "Très dégradé",
       "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF VRMM 090500Z 0906/1012 34007KT 7000 FEW018TCU TEMPO 0906/0912 5000 SHRA FEW017CB"
+      "taf_raw": "TAF VRMM 092300Z 1000/1106 02017KT 9000 BKN016TCU OVC090 TEMPO 1000/1006 4000 TSRA FEW017CB"
     },
     {
-      "icao": "EPSC",
-      "name": "EPSC Szczecin Airport MSFS",
-      "observed_at": "2026-12-09T13:30:00+00:00",
-      "raw": "METAR EPSC 091330Z 14009KT 3400 -RASN BR OVC002 00/00 Q1009",
+      "icao": "LRTR",
+      "name": "LRTR Timisoara International Airport",
+      "observed_at": "2026-12-09T23:30:00+00:00",
+      "raw": "METAR LRTR 092330Z 14005KT 2500 -RASN BR BKN002 OVC017 00/00 Q1015",
       "score": 132,
       "summary": "neige, visibilité < 3 SM, précipitations",
       "icon": "🌨️",
       "phenomenon": "Neige",
       "level": "Très dégradé",
       "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF EPSC 091130Z 0912/1012 16008KT 1200 BR OVC002 TEMPO 0912/0922 2000 FZRA PROB40 0912/0922 0500 FZFG OVC001 BECMG 0922/1001 27012KT 0500 -DZ FG OVC001 PROB40 0922/1006 0200 FG BECMG 1005/1008 9999 SCT020 TEMPO 1008/1012 -SHRA BKN014TCU"
+      "taf_raw": "TAF LRTR 092300Z 1000/1024 17006KT 1500 -SN BR BKN002 OVC015 PROB30 TEMPO 1000/1004 3000 -FZRA BKN005 OVC020 BECMG 1004/1006 3000 -RA BR BKN010 OVC030 BECMG 1009/1011 5000 BKN015 OVC035 BECMG 1016/1018 1500 BR OVC005"
     },
     {
-      "icao": "WAAA",
-      "name": "max waaa",
-      "observed_at": "2026-12-09T13:30:00+00:00",
-      "raw": "METAR WAAA 091330Z VRB02KT 8000 TS FEW017CB SCT018 26/25 Q1009 NOSIG RMK CB IN APCH",
-      "score": 130,
-      "summary": "orage, visibilité < 5 SM",
+      "icao": "SUMU",
+      "name": "TropicalSim SUMU",
+      "observed_at": "2026-12-09T23:06:00+00:00",
+      "raw": "SPECI SUMU 092306Z 05016G26KT 20V080 9999 -TSRA FEW020 FEW040CB OVC100 24/19 Q1000 TEMPO 06020G35KT 3000 TSRA",
+      "score": 132,
+      "summary": "orage, rafales ≥ 25 kt",
       "icon": "⛈️",
       "phenomenon": "Orage",
       "level": "Très dégradé",
       "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF WAAA 091100Z 0912/1018 11005KT 8000 SCT018 BECMG 1001/1003 29012KT BECMG 1010/1012 11005KT"
+      "taf_raw": "TAF SUMU 091730Z 0918/1018 11015KT CAVOK TX23/1018Z TN18/1009Z TEMPO 0918/0923 09018G28KT TEMPO 0923/1006 VRB20G30KT 2000 TSRA BKN008 FEW040CB OVC060 BECMG 1006/1009 25015KT 3000 RADZ BKN010 OVC060 TEMPO 1009/1018 23020G35KT"
     },
     {
-      "icao": "PHMK",
-      "name": "PHMK — PHMK Molokai Airport + PHLU Kalaupapa Airport",
-      "observed_at": "2026-12-09T13:54:00+00:00",
-      "raw": "METAR PHMK 091354Z AUTO 07009G19KT 10SM FEW031 BKN048 22/18 A3015 RMK AO2 RAE26 SLP213 P0000 T02170178 TSNO",
+      "icao": "SABE",
+      "name": "SABE Jorge Newbery Airport",
+      "observed_at": "2026-12-09T23:00:00+00:00",
+      "raw": "METAR SABE 092300Z 13009KT 9000 -RA FEW007 SCT018 OVC070 22/20 Q0996 TEMPO 3000 TSRA",
       "score": 122,
       "summary": "orage, précipitations",
       "icon": "⛈️",
       "phenomenon": "Orage",
       "level": "Très dégradé",
       "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF PHMK 091139Z 0912/1012 06015G28KT P6SM VCSH FEW025 BKN040 FM092000 03019G30KT P6SM FEW025 FEW040 FM100600 06015G28KT P6SM VCSH FEW025 BKN040"
+      "taf_raw": "TAF SABE 092300Z 1000/1024 VRB05KT 6000 -RA BKN020 BKN050 TX27/1018Z TN18/1010Z TEMPO 1000/1005 22015G30KT 1500 +TSRA BKN009 FEW045CB OVC050 BECMG 1006/1008 25015G25KT 9999 NSW BKN025 BECMG 1014/1016 CAVOK BECMG 1018/1020 20010KT"
     },
     {
-      "icao": "SEGU",
-      "name": "SEGU Jose Joaquin de Olmedo",
-      "observed_at": "2026-12-09T14:00:00+00:00",
-      "raw": "METAR SEGU 091400Z 04006KT 9999 VCTS SCT008 BKN020 OVC090 26/25 Q1009 TEMPO 8000 RA RMK A2984",
+      "icao": "VTBS",
+      "name": "VTBS Suvarnabhumi Airport",
+      "observed_at": "2026-12-09T23:30:00+00:00",
+      "raw": "METAR VTBS 092330Z 29003KT 230V330 9000 -RA FEW020CB SCT040 25/24 Q1010 RETS NOSIG",
       "score": 122,
       "summary": "orage, précipitations",
       "icon": "⛈️",
       "phenomenon": "Orage",
       "level": "Très dégradé",
       "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF SEGU 091210Z 0912/1012 20004KT 8000 TSRA FEW015CB BKN020 OVC090 FM091500 04005KT 9999 BKN020 BKN100 TEMPO 0922/1001 22010KT TSRA FEW016CB BKN020 BECMG 0905/0907 FEW010 BKN020 OVC090 TX31/0920Z TN26/1010Z"
+      "taf_raw": "TAF VTBS 092300Z 1000/1106 06005KT 9999 FEW030 BECMG 1003/1005 20005KT BECMG 1022/1024 34005KT BECMG 1103/1105 20005KT"
     },
     {
-      "icao": "LSZH",
-      "name": "LSZH Zurich Airport",
-      "observed_at": "2026-12-09T13:50:00+00:00",
-      "raw": "METAR LSZH 091350Z VRB02KT 4000 -SN SCT005 BKN010 01/M00 Q1026 TEMPO 5000 NSW",
+      "icao": "EPKK",
+      "name": "EPKK Krakow",
+      "observed_at": "2026-12-09T23:30:00+00:00",
+      "raw": "METAR EPKK 092330Z 23002KT 2000 SN BR BKN003 M01/M01 Q1008",
       "score": 120,
       "summary": "neige, visibilité < 3 SM",
       "icon": "🌨️",
       "phenomenon": "Neige",
       "level": "Très dégradé",
       "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF LSZH 091125Z 0912/1018 24005KT 5000 -SN BKN006 TX03/0924Z TN03/1000Z TX07/1014Z TEMPO 0912/0916 4000 SN PROB40 TEMPO 0912/0913 2000 SN PROB30 TEMPO 0914/0916 NSW BECMG 0915/0917 -RASN BECMG 0916/0919 -RA BKN015 BECMG 1010/1013 25013KT TEMPO 1013/1018 RA"
+      "taf_raw": "TAF EPKK 092330Z 1000/1024 25002KT 1700 SN BR OVC003 TEMPO 1000/1002 3000 -SN BR OVC007 BECMG 1002/1005 4000 -SNRA BKN005 BECMG 1006/1009 25012KT 8000 -RADZ BKN011 BECMG 1010/1013 BKN020 TEMPO 1019/1021 26015G25KT 4000 -RA BR"
     },
     {
-      "icao": "GCTS",
-      "name": "GCTS Tenerife Airport",
-      "observed_at": "2026-12-09T13:30:00+00:00",
-      "raw": "METAR GCTS 091330Z 07024KT 9999 FEW025 24/11 Q1022 NOSIG",
-      "score": 110,
-      "summary": "orage",
-      "icon": "⛈️",
-      "phenomenon": "Orage",
+      "icao": "EPKT",
+      "name": "EPKT Katowice Airport",
+      "observed_at": "2026-12-09T23:30:00+00:00",
+      "raw": "METAR EPKT 092330Z 21008KT 4000 -SN BR OVC003 00/M00 Q1007 RESN",
+      "score": 120,
+      "summary": "neige, visibilité < 3 SM",
+      "icon": "🌨️",
+      "phenomenon": "Neige",
       "level": "Très dégradé",
       "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF GCTS 090800Z 0909/1009 06020KT CAVOK TX23/0915Z TN19/1007Z PROB40 TEMPO 0909/1009 06025G35KT PROB30 TEMPO 0915/0920 4500 HZ"
+      "taf_raw": "TAF EPKT 092330Z 1000/1024 20007KT 3000 -SN BR OVC003 PROB30 TEMPO 1000/1002 1400 +SN BECMG 1002/1005 2000 -SNRA BR PROB30 1003/1005 0900 FG OVC001 BECMG 1005/1008 4000 -RADZ BR BECMG 1010/1012 7000 BKN007 BECMG 1012/1015 BKN015 TEMPO 1015/1024 22015G25KT 4000 RA BKN011"
+    },
+    {
+      "icao": "ESOW",
+      "name": "ESOW Stockholm Vasteras Airport",
+      "observed_at": "2026-12-09T23:20:00+00:00",
+      "raw": "METAR ESOW 092320Z AUTO 17009KT 2200 -SN VV014 M01/M02 Q0999",
+      "score": 120,
+      "summary": "neige, visibilité < 3 SM",
+      "icon": "🌨️",
+      "phenomenon": "Neige",
+      "level": "Très dégradé",
+      "source_url": "https://aviationweather.gov/",
+      "taf_raw": "TAF ESOW 091130Z 0912/0916 VRB02KT CAVOK"
+    },
+    {
+      "icao": "LSGS",
+      "name": "SION AIRPORT",
+      "observed_at": "2026-12-09T23:20:00+00:00",
+      "raw": "METAR LSGS 092320Z AUTO VRB01KT 3000 -SN BKN016 01/01 Q1026",
+      "score": 120,
+      "summary": "neige, visibilité < 3 SM",
+      "icon": "🌨️",
+      "phenomenon": "Neige",
+      "level": "Très dégradé",
+      "source_url": "https://aviationweather.gov/",
+      "taf_raw": "TAF AMD LSGS 091743Z 0917/0924 VRB02KT 9999 FEW044 BKN060 TEMPO 0917/0924 -SN PROB30 TEMPO 0917/0924 4500 RASN"
     }
   ],
   "weather_coverage": {
     "eligible": 504,
-    "received": 433,
-    "fresh": 433
+    "received": 432,
+    "fresh": 432
   },
   "news": [
     {
+      "id": "software-msfs2024-stable-1.9.36.0",
+      "title": "Microsoft Flight Simulator 2024 : nouvelle version 1.9.36.0",
+      "category": "LOGICIELS / VERSIONS",
+      "topic": "Microsoft Flight Simulator 2024",
+      "date": "2026-12-09",
+      "source": "Notes officielles — Microsoft Flight Simulator 2024",
+      "url": "https://www.flightsimulator.com/su73/",
+      "new": true,
+      "summary": "Version précédente 1.40.4.0 → 1.9.36.0. MSFS 2024 Sim Update 7.3 : 1.9.36.0. Notes officielles et corrections sur la page liée.",
+      "impact": "Consulter le changelog officiel complet et vérifier la compatibilité Fenix / MSFS 2024 avant installation.",
+      "details": "MSFS 2024 Sim Update 7.3 : 1.9.36.0. Notes officielles et corrections sur la page liée.",
+      "changelog_url": "https://www.flightsimulator.com/su73/",
+      "version_before": "1.40.4.0",
+      "version_after": "1.9.36.0"
+    },
+    {
       "id": "software-navigraph-stable-8.46.1",
-      "title": "Navigraph / Charts / Simlink : nouvelle version 8.46.1",
+      "title": "Navigraph / Cartes / Simlink : nouvelle version 8.46.1",
       "category": "LOGICIELS / VERSIONS",
       "topic": "Navigraph / Charts / Simlink",
       "date": "2026-12-09",
       "source": "Notes officielles — Navigraph / Charts / Simlink",
       "url": "https://navigraph.com/products/charts/changelog",
       "new": true,
-      "summary": "Version précédente 8.45.1 → 8.46.1. (7 Dec 2026) · 💡 Highlights · Simlink V2 now available with improved moving maps and live traffic from simulator and third party sources. · 🚀 Features · Live traffic from your simulator and third-party sources can now be shown on the map with Simlink v2 · Moving Maps is now smoother and more accurate with Simlink v2",
+      "summary": "Version précédente 8.45.1 → 8.46.1. (7 décembre 2026) · 💡 Points forts · Simlink V2 est désormais disponible avec des cartes mobiles améliorées et un trafic en direct provenant d'un simulateur et de sources tierces. · 🚀 Fonctionnalités · Le trafic en direct de votre simulateur et de sources tierces peut désormais être affiché sur la carte avec Simlink v2 · Le déplacement des cartes est désormais plus fluide et plus précis avec Simlink v2",
       "impact": "Consulter le changelog officiel complet et vérifier la compatibilité Fenix / MSFS 2024 avant installation.",
       "details": "(7 Dec 2026)\n💡 Highlights\n*   Simlink V2 now available with improved moving maps and live traffic from simulator and third party sources.\n🚀 Features\n*   Live traffic from your simulator and third-party sources can now be shown on the map with Simlink v2\n*   Moving Maps is now smoother and more accurate with Simlink v2\n🐛 Bug fixes & improvements\n*   Favorites are now shown above recent searches in airport lists\n*   Improved handling of missing navigation data in info screens\n*   Updated the app icon with a winter variant for the holiday season\n*   Fixed an issue where online traffic updates could crash the map\n*   Fixed an issue where user waypoints could fail to load on the map\n*   Fixed blurry lines in the measurement tool\n*   Festive surprises expected later in December. Can you find them all?\n*   **[iOS]** Improved compatibility with iPhone Duo\n*   **[iOS]****[Android]** Fixed an issue where the Follow Mode icon was not shown\n*   **[Android]** Fixed an issue where the Moving Maps position was not updated correctly\n*   **[Desktop]** Simlink v1 is no longer bundled with the installer\n*   **[Desktop]** Updated the macOS installer design",
       "changelog_url": "https://navigraph.com/products/charts/changelog",
@@ -167,6 +183,28 @@
       "url": "https://fselite.net/content/seronix-simulations-aviapax-out-now-for-msfs/",
       "summary": "09 décembre 2026 - Seronix Simulations présente AviaPAX, un nouveau module complémentaire de simulation de passagers et de pilotes. Actualités MSFS MSFS 2024 var HYVOR_TALK_WEBSITE = 3490 ; window.addEventListener('load', function() { hyvorTalkCommentCounts.load({ \"website-id\": HYVOR_TALK_WEBSITE, }) });",
       "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
+      "new": false
+    },
+    {
+      "id": "782559",
+      "title": "Notes de version - Mise à jour 7.3 de Microsoft Flight Simulator 2024 Sim [1.9.36.0]",
+      "category": "MSFS officiel",
+      "date": "2026-12-09",
+      "source": "Forum officiel Microsoft Flight Simulator",
+      "url": "https://forums.flightsimulator.com/t/release-notes-microsoft-flight-simulator-2024-sim-update-7-3-1-9-36-0/782559",
+      "summary": "NOTES DE VERIFICATION Sim Update 7.3 - 1.9.36.0 Si vous jouez sur PC, des packages obsolètes dans votre dossier de communauté peuvent avoir un impact inattendu sur les performances et le comportement du titre. Si vous souffrez de problèmes de stabilité ou de chargement long…",
+      "impact": "Consulter la publication officielle pour les détails et la compatibilité avec les add-ons.",
+      "new": true
+    },
+    {
+      "id": "782630",
+      "title": "Progression du mode carrière depuis SU7.3",
+      "category": "MSFS officiel",
+      "date": "2026-12-09",
+      "source": "Forum officiel Microsoft Flight Simulator",
+      "url": "https://forums.flightsimulator.com/t/career-mode-progress-since-su7-3/782630",
+      "summary": "Bonjour à tous, Depuis la sortie de la mise à jour Sim 7.3 plus tôt dans la journée, nous avons reçu des rapports d'un petit nombre de joueurs indiquant qu'ils ne pouvaient pas accéder à leur profil habituel en mode Carrière. Pour le moment, cela semble n’affecter qu’un…",
+      "impact": "Consulter la publication officielle pour les détails et la compatibilité avec les add-ons.",
       "new": true
     },
     {
@@ -195,7 +233,7 @@
       "url": "https://fselite.net/content/sayintentions-ai-launches-ravenefb-with-jeppesen-charts-for-premium-subscribers/",
       "summary": "08 décembre 2026 - Le RavenEFB Lite gratuit comprend la planification SimBrief, une carte animée et une relecture de vol avec ATC enregistré. Actualités MSFS MSFS 2024 XPL12",
       "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
-      "new": true
+      "new": false
     },
     {
       "id": "msfs_fselite_news-content-microsoft-releases-sim-update-17-for-msfs-2020",
@@ -207,7 +245,7 @@
       "url": "https://fselite.net/content/microsoft-releases-sim-update-17-for-msfs-2020/",
       "summary": "08 décembre 2026 - La mise à jour Sim 17 apporte les masques à eau de MSFS 2024 au simulateur 2020, ajoute un affichage du taux de simulation à l'écran et résout une série de problèmes d'avion et d'avionique. Actualités MSFS MSFS Xbox",
       "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
-      "new": true
+      "new": false
     },
     {
       "id": "msfs_fselite_news-content-microsoft-mouse-keyboard-msfs-on-xbox-cloud",
@@ -219,7 +257,7 @@
       "url": "https://fselite.net/content/microsoft-mouse-keyboard-msfs-on-xbox-cloud/",
       "summary": "08 décembre 2026 - Les pilotes Microsoft XBOX Cloud Gaming peuvent désormais accéder à MSFS2020 et MSFS2024 avec uniquement un clavier et une souris ! Actualités MSFS MSFS 2024",
       "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
-      "new": true
+      "new": false
     },
     {
       "id": "msfs_fselite_news-content-furthre-details-on-features-integration-pricing-and-more-ahead-of-efbxs-launch-on-friday",
@@ -231,7 +269,7 @@
       "url": "https://fselite.net/content/furthre-details-on-features-integration-pricing-and-more-ahead-of-efbxs-launch-on-friday/",
       "summary": "08 décembre 2026 - Dans son dernier blog efbX, KatiePilot présente le suivi des vols en direct sur iOS et confirme l'accès à vie pour ceux qui ne souhaitent pas d'abonnement. Actualités MSFS MSFS 2024 XPL11 XPL12",
       "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
-      "new": true
+      "new": false
     },
     {
       "id": "msfs_fselite_news-content-flightsim-studio-releases-e-jets-1-1-1-experimental-update",
@@ -243,7 +281,7 @@
       "url": "https://fselite.net/content/flightsim-studio-releases-e-jets-1-1-1-experimental-update/",
       "summary": "08 décembre 2026 - FSS a publié une nouvelle mise à jour expérimentale pour les utilisateurs. Actualités MSFS MSFS 2024",
       "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
-      "new": true
+      "new": false
     },
     {
       "id": "msfs_fselite_news-content-flight-panels-releases-simbrief-and-vatsim-profile-for-stream-deck",
@@ -255,7 +293,7 @@
       "url": "https://fselite.net/content/flight-panels-releases-simbrief-and-vatsim-profile-for-stream-deck/",
       "summary": "08 décembre 2026 - Un nouveau profil de Flight Panels vous permet d'utiliser TVASIM plus facilement lors de vos vols. Actualités MSFS MSFS 2024 XPL12",
       "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
-      "new": true
+      "new": false
     },
     {
       "id": "msfs_fselite_news-content-efbx-priority-access-launches-on-friday-11-december",
@@ -267,7 +305,7 @@
       "url": "https://fselite.net/content/efbx-priority-access-launches-on-friday-11-december/",
       "summary": "08 décembre 2026 - Le sac de vol électronique de KatiePilot s'ouvre aux utilisateurs enregistrés ce vendredi. Inscrivez-vous pour obtenir votre lien de téléchargement avant la sortie générale. Actualités MSFS MSFS 2024 XPL11 XPL12",
       "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
-      "new": true
+      "new": false
     },
     {
       "id": "msfs_fselite_news-content-beyondatc-leaves-early-access-on-14-december",
@@ -279,7 +317,7 @@
       "url": "https://fselite.net/content/beyondatc-leaves-early-access-on-14-december/",
       "summary": "08 décembre 2026 – BeyondATC 1.0 apporte le VFR et la gestion d'urgence à la version principale, avec des raccourcis d'arrivée et des mises en attente pour les pilotes IFR. Actualités MSFS MSFS 2024 XPL11 XPL12",
       "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
-      "new": true
+      "new": false
     },
     {
       "id": "782551",
@@ -290,7 +328,7 @@
       "url": "https://forums.flightsimulator.com/t/mouse-keyboard-support-comes-to-microsoft-flight-simulator-with-xbox-cloud-gaming/782551",
       "summary": "Parallèlement à la sortie de Sim Update 17 pour Microsoft Flight Simulator (2020), nous sommes ravis d'annoncer que la prise en charge de la souris et du clavier est désormais disponible pour Microsoft Flight Simulator (2020) et Microsoft Flight Simulator 2024…",
       "impact": "Consulter la publication officielle pour les détails et la compatibilité avec les add-ons.",
-      "new": true
+      "new": false
     },
     {
       "id": "software-navigraph_charts_ios-stable-8.46.1",
@@ -411,7 +449,7 @@
       "date": "2026-12-04",
       "source": "FSElite — MSFS",
       "url": "https://fselite.net/content/rowsfire-reveals-b207-boeing-777-overhead-panel/",
-      "summary": "04 décembre 2026 - Rowsfire prévoit l'ouverture des précommandes à la mi-décembre, avec la prise en charge du PMDG 777 dans les deux versions de Microsoft Flight Simulator sur PC. Actualités MSFS MSFS 2024 Suivant » 1 à 15 sur 3876 messages .cls-1{fill:#f57f20;}.cls-1,.cls-2{Stroke-width:0px;}.cls-2{fill:#103a5e;} Célébration de la simulation de vol depuis 2016. © FSElite Me",
+      "summary": "04 décembre 2026 - Rowsfire prévoit l'ouverture des précommandes à la mi-décembre, avec la prise en charge du PMDG 777 dans les deux versions de Microsoft Flight Simulator sur PC. Actualités MSFS MSFS 2024 Suivant » 1 - 15 sur 490 messages .cls-1{fill:#f57f20;}.cls-1,.cls-2{Stroke-width:0px;}.cls-2{fill:#103a5e;} Célébration de la simulation de vol depuis 2016. © FSElite Med",
       "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
       "new": false
     },
@@ -532,46 +570,6 @@
       "summary": "30 novembre 2026 - Les billets sont désormais en vente au prix le plus bas jamais enregistré. Actualités MSFS MSFS 2024 TOUR XPL12",
       "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
       "new": false
-    },
-    {
-      "id": "msfs_fselite_news-content-bluebird-simulations-explains-757-patch-1-2-delay-shares-what-features-will-be-included",
-      "title": "BlueBird Simulations explique le retard du patch 757 1.2 et partage les fonctionnalités qui seront incluses",
-      "category": "MSFS 2024",
-      "topic": "MSFS",
-      "date": "2026-11-29",
-      "source": "FSElite — MSFS",
-      "url": "https://fselite.net/content/bluebird-simulations-explains-757-patch-1-2-delay-shares-what-features-will-be-included/",
-      "summary": "29 novembre 2026 - L'équipe a partagé une brève mise à jour sur l'avancement du patch 1.2 pour le BlueBird 757. Actualités MSFS MSFS 2024",
-      "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
-      "new": false
-    },
-    {
-      "id": "software-gsx-stable-4.1.0",
-      "title": "GSX Pro : nouvelle version 4.1.0",
-      "category": "LOGICIELS / VERSIONS",
-      "topic": "GSX Pro",
-      "date": "2026-11-28",
-      "source": "Notes officielles — GSX Pro",
-      "url": "https://www.fsdreamteam.com/couatl_liveupdate_notes.html",
-      "new": false,
-      "summary": "Version précédente 4.0.23 → 4.1.0. – 27 novembre 2026 · GSX Pro (MSFS 2024) NOUVEAU : Les aéroports utilisant le système de passerelles personnalisées iniBuilds sont désormais pris en charge : GSX les détecte automatiquement, exploite leurs passerelles à partir du menu Operate Jetways et ouvre les portes de l'avion auxquelles elles se connectent. · GSX Pro (MSFS 2024) NOUVEAU : les passagers et l'équipage parcourent désormais les passerelles iniBuilds lors de l'embarquement et du débarquement, et la page d'état de l'EFB affiche l'état d'amarrage de ces passerelles. · GSX Pro NOUVEAU : les scripts de gestionnaire peuvent désormais voir et exploiter chaque passerelle à une porte de la même manière pour tous les types de passerelles (getJetways, dockJetway, undockJetway, onJetwayDocked, onJetwayUndocked), et les rappels connectés/déconnectés de passerelle existants fonctionnent désormais également aux portes avec plusieurs passerelles, tels que les aéroports iniBuilds. · GSX Pro (MSFS 2024) NOUVEAU : Toutes les fenêtres GSX s'ouvrent désormais dans le simulateur plutôt que sur le bureau, elles fonctionnent donc également en VR : la carte de l'aéroport, l'aéroport",
-      "impact": "Consulter le changelog officiel complet et vérifier la compatibilité Fenix / MSFS 2024 avant installation.",
-      "details": "– November 27th, 2026\nGSX Pro (MSFS 2024) NEW: Airports using the iniBuilds custom jetway system are now supported: GSX detects them automatically, operates their jetways from the Operate Jetways menu and opens the aircraft doors they connect to.\nGSX Pro (MSFS 2024) NEW: Passengers and crew now walk through the iniBuilds jetways when boarding and deboarding, and the EFB status page shows those jetways' docking state.\nGSX Pro NEW: Handler scripts can now see and operate every jetway at a gate in the same way for all kinds of jetways (getJetways, dockJetway, undockJetway, onJetwayDocked, onJetwayUndocked), and the existing jetway connected/disconnected callbacks now also work at gates with several jetways, such as iniBuilds airports.\nGSX Pro (MSFS 2024) NEW: All GSX windows now open inside the simulator instead of on the desktop, so they also work in VR: the airport map, the airport customization dialog with its map editors, the aircraft editor, and the handler scripts' messages and questions.\nGSX Pro (MSFS 2024) NEW: The airport map's satellite imagery now comes from the simulator's own Bing maps, without needing your own Bing API key.\nGSX Pro (MSFS 2024) NEW: The airport map can show the simulator's charts (LIDO worldwide and FAA) without any sign-in, besides Navigraph, whose enroute maps are now also available as map backgrounds. The map opens at once and shows a progress indicator while an airport loads.\nGSX Pro (MSFS 2024) NEW: The airport customization dialog is now a single window with pages for Parking, Passengers, Pushback, Operators, Paths, Details and De-Ice, and the map editors open on top of it and return to it. Distances and sizes are set with sliders limited to valid values, with finer steps while holding Shift, and values that differ among several selected positions are shown as a range.\nGSX Pro (MSFS 2024) NEW: The Pushback page shows each pushback with a to-scale picture of its route over the airport, including the routes GSX plans by itself. The Paths page shows the routes of every vehicle, and custom vehicle paths can now be edited on the map as well as in 3D.\nGSX Pro (MSFS 2024) NEW: Operators are chosen from a thumbnail grid, by click or drag and drop, and the fuel truck operator can now be set per parking. Parking systems are picked by brand, model and variant, with their logos.\nGSX Pro (MSFS 2024) NEW: De-ice areas are shown on a picture of the airport and can be moved, turned and resized directly on the map.\nGSX Pro NEW: The sliders in the GSX menu's settings show their value while dragged, and move in finer steps while holding Shift.\nGSX Pro (MSFS 2024) Change: The animations of the GSX vehicles and equipment are now smoother and lighter on the simulator.\nGSX (all versions) Change: Couatl engine - GSX responds faster and its movements are smoother.\nGSX Pro (MSFS 2024) Change: Couatl engine - Updated to the MSFS 2024 SU6 SimConnect libraries.\nGSX Pro Change: The passengers now come in separate packages for MSFS 2020 and MSFS 2024, with a native version rebuilt for MSFS 2024.\nGSX Pro Change: The model cache now comes pre-built with GSX, so it no longer needs to be rebuilt after an install or update, and the first start after an update is faster.\nGSX (all versions) Change: At a stand with MARS sub-positions, the gate menu lists only the posit",
-      "changelog_url": "https://www.fsdreamteam.com/couatl_liveupdate_notes.html",
-      "version_before": "4.0.23",
-      "version_after": "4.1.0"
-    },
-    {
-      "id": "github-MobiFlight-MobiFlight-Connector-11.3.1.5",
-      "title": "MobiFlight : préversion 11.3.1.5",
-      "category": "MOBIFLIGHT",
-      "topic": "MF",
-      "date": "2026-11-28",
-      "source": "GitHub Releases officiel — MobiFlight/MobiFlight-Connector",
-      "url": "https://github.com/MobiFlight/MobiFlight-Connector/releases/tag/11.3.1.5",
-      "summary": "Ce qui a changé Jalons et faits saillants 🤩 Implémentation de la fonctionnalité d'annulation par @JunMyungH dans https://github.com/MobiFlight/MobiFlight-Connector/pull/3477 Nouvelle fonctionnalité 🎉 Configuration améliorée à 7 segments avec de nouveaux composants d'interface utilisateur par @DocMoebiuz dans…",
-      "impact": "Préversion : ne pas installer sur le cockpit principal sans sauvegarde et vérification de compatibilité.",
-      "new": false
     }
   ],
   "hardware": [],
@@ -588,6 +586,7 @@
     "winctrl_airbus_articles": "ok"
   },
   "errors": [
+    "Traduction FR (782559/summary): TimeoutError",
     "Versions : FALE / GafferSimulations : Numérotation / édition différente : installée 1.2.2, boutique 1.23 ; comparaison interdite",
     "Versions : HAAB / © lucio sergio barelli : Numérotation / édition différente : installée 1.0.0, boutique 2.0 ; comparaison interdite",
     "Versions : GMMX / PERFECTSOFT : Fiche 1.1.0 plus ancienne que l'installation 1.2.0 : vérifier le canal éditeur, ne pas rétrograder",
@@ -599,9 +598,9 @@
   ],
   "note": "Collecte quotidienne automatique : METAR/TAF NOAA, flux officiel MSFS, versions GitHub publiées, audit des scènes répertoriées, extraction des versions des boutiques publiques reconnues et surveillance des sites publics. Les versions non publiées ou inaccessibles restent UNKNOWN ; une page modifiée n’est pas une mise à jour confirmée.",
   "version_coverage": {
-    "verified_today": 360,
+    "verified_today": 365,
     "eligible": 436,
-    "unavailable": 22,
+    "unavailable": 17,
     "no_version": 12,
     "inconsistent": 13,
     "not_automatable": 1,
@@ -610,33 +609,33 @@
     "total_checked": 599,
     "with_source": 437,
     "missing_source": 162,
-    "updates_confirmed": 27,
+    "updates_confirmed": 28,
     "inventory_total": 599,
     "official_url_known": 437,
     "without_official_url": 162,
     "manual_source": 1,
-    "unverified": 239,
-    "audited_at": "2026-12-09T14:00:24.215914+00:00"
+    "unverified": 234,
+    "audited_at": "2026-12-09T23:43:51.467039+00:00"
   },
-  "versions_checked_at": "2026-12-09T14:00:24.215914+00:00",
-  "releases_checked_at": "2026-12-09T14:00:24.215914+00:00",
+  "versions_checked_at": "2026-12-09T23:43:51.467039+00:00",
+  "releases_checked_at": "2026-12-09T23:43:51.467039+00:00",
   "software_coverage": {
-    "total": 19,
+    "total": 20,
     "verified": 8,
-    "changed": 2,
-    "checked_at": "2026-12-09T14:05:28.197066+00:00",
-    "unverified": 11
+    "changed": 1,
+    "checked_at": "2026-12-09T23:48:26.225570+00:00",
+    "unverified": 12
   },
   "airac_cycle": "2612",
-  "winctrl_airbus_checked_at": "2026-12-09T14:05:37.334823+00:00",
+  "winctrl_airbus_checked_at": "2026-12-09T23:48:34.592789+00:00",
   "version_coverage_previous": {
-    "audited_at": "2026-12-08T06:03:53.660636+00:00",
-    "verified_today": 361,
-    "unverified": 238,
+    "audited_at": "2026-12-09T14:00:24.215914+00:00",
+    "verified_today": 360,
+    "unverified": 239,
     "no_source": 161,
     "unavailable": 22,
     "no_version": 12,
-    "source_older": 29,
+    "source_older": 30,
     "inconsistent": 13,
     "not_automatable": 1,
     "inventory_total": 599

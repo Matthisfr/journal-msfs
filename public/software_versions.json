@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-09T14:05:28.197066+00:00",
+  "checked_at": "2026-12-09T23:48:26.225570+00:00",
   "total": 20,
   "verified": 8,
-  "changed": 2,
+  "changed": 1,
   "items": [
     {
       "id": "msfs2024",
@@ -12,14 +12,15 @@
       "method": "msfs_official",
       "installed_version": null,
       "tracking": "Utilisé ou suivi dans le cockpit ; version installée non fournie",
-      "version": "1.40.4.0",
+      "version": "1.9.36.0",
       "preview_version": null,
-      "state": "verified",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "state": "changed",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Version vérifiée sur le changelog officiel",
-      "version_url": "https://www.flightsimulator.com/release-notes-sim-update-17-1-40-4-0-now-available-msfs-2020/",
+      "version_url": "https://www.flightsimulator.com/su73/",
       "published_at": null,
-      "last_change_at": "2026-12-08T06:08:21.960100+00:00",
+      "changed_at": "2026-12-09T23:48:26.225570+00:00",
+      "previous_version": "1.40.4.0",
       "baseline_at": "2026-10-25"
     },
     {
@@ -37,7 +38,7 @@
       "version": "V3 (branche)",
       "preview_version": null,
       "state": "unavailable",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Source inaccessible aujourd'hui ; dernière version confirmée conservée à titre historique, non revérifiée.",
       "version_url": "https://fenixsim.com/status/",
       "last_confirmed_at": "2026-10-25"
@@ -53,7 +54,7 @@
       "version": null,
       "preview_version": null,
       "state": "not_public",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Aucun numéro de version exploitable sur un flux public structuré. Site officiel suivi chaque jour."
     },
     {
@@ -67,7 +68,7 @@
       "version": null,
       "preview_version": null,
       "state": "not_public",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Aucun numéro de version exploitable sur un flux public structuré. Site officiel suivi chaque jour."
     },
     {
@@ -81,7 +82,7 @@
       "version": null,
       "preview_version": null,
       "state": "not_public",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Aucun numéro de version exploitable sur un flux public structuré. Site officiel suivi chaque jour."
     },
     {
@@ -95,7 +96,7 @@
       "version": null,
       "preview_version": null,
       "state": "not_public",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Aucun numéro de version exploitable sur un flux public structuré. Site officiel suivi chaque jour."
     },
     {
@@ -108,14 +109,13 @@
       "tracking": "Utilisé ou suivi dans le cockpit ; version installée non fournie",
       "version": "11.4.2",
       "preview_version": "11.3.1.5",
-      "state": "changed",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "state": "verified",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Version vérifiée sur le changelog officiel",
       "version_url": "https://github.com/MobiFlight/MobiFlight-Connector/releases/tag/11.4.2",
       "published_at": "2026-12-03T20:39:46Z",
       "preview_url": "https://github.com/MobiFlight/MobiFlight-Connector/releases/tag/11.3.1.5",
-      "changed_at": "2026-12-09T14:05:28.197066+00:00",
-      "previous_version": "11.4.2-signed"
+      "last_change_at": "2026-12-09T14:05:28.197066+00:00"
     },
     {
       "id": "simapppro",
@@ -132,7 +132,7 @@
       "version": "1.17.1",
       "preview_version": null,
       "state": "unavailable",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Source inaccessible aujourd'hui ; dernière version confirmée conservée à titre historique, non revérifiée.",
       "version_url": "https://winwingsim.com/mobileview/simapppro.html",
       "last_confirmed_at": "2026-10-25"
@@ -148,7 +148,7 @@
       "version": "4.1.2",
       "preview_version": null,
       "state": "verified",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Version vérifiée sur le changelog officiel",
       "version_url": "https://www.fsdreamteam.com/couatl_liveupdate_notes.html",
       "published_at": null,
@@ -169,7 +169,7 @@
       "version": "1.7.0",
       "preview_version": null,
       "state": "historical",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Référence vérifiée antérieurement (non revérifiée aujourd'hui) : FSLTL Base Models 1.7.0 sorti le 27 octobre 2026, version corroborée le 28 octobre ; dépôt GitHub releases en décalage.",
       "version_url": "https://www.simflight.de/2026/10/28/fsltl-1-7-0-fuenf-neue-flugzeugtypen/",
       "last_confirmed_at": "2026-10-28"
@@ -185,7 +185,7 @@
       "version": null,
       "preview_version": null,
       "state": "not_public",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Aucun numéro de version exploitable sur un flux public structuré. Site officiel suivi chaque jour."
     },
     {
@@ -202,13 +202,12 @@
       "reference_note": "Version confirmée par Navigraph au 31 mai 2026 ; ne pas confondre avec une vérification actuelle.",
       "version": "8.46.1",
       "preview_version": null,
-      "state": "changed",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "state": "verified",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Version vérifiée sur le changelog officiel",
       "version_url": "https://navigraph.com/products/charts/changelog",
       "published_at": null,
-      "changed_at": "2026-12-09T14:05:28.197066+00:00",
-      "previous_version": "8.45.1"
+      "last_change_at": "2026-12-09T14:05:28.197066+00:00"
     },
     {
       "id": "flightcontrolreplay",
@@ -225,7 +224,7 @@
       "version": "V6.0.2611.2",
       "preview_version": null,
       "state": "verified",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Version vérifiée sur le changelog officiel",
       "version_url": "https://secure.simmarket.com/flightcontrolreplay-6-msfs-p3d-(fr_21441).phtml",
       "published_at": null,
@@ -242,7 +241,7 @@
       "version": null,
       "preview_version": null,
       "state": "not_public",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Aucun numéro de version exploitable sur un flux public structuré. Site officiel suivi chaque jour."
     },
     {
@@ -256,7 +255,7 @@
       "version": "5.3",
       "preview_version": null,
       "state": "verified",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Version vérifiée sur le changelog officiel",
       "version_url": "https://docs.siminnovations.com/air_manager_5/release_notes/",
       "published_at": null,
@@ -273,7 +272,7 @@
       "version": "2026.33.5.14",
       "preview_version": null,
       "state": "unavailable",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Source inaccessible aujourd'hui ; dernière version confirmée conservée à titre historique, non revérifiée.",
       "version_url": "https://parallel42.com/pages/is-it-out",
       "last_confirmed_at": "2026-11-17T06:03:01.296824+00:00"
@@ -289,7 +288,7 @@
       "version": "2026.33.5.13",
       "preview_version": null,
       "state": "verified",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Version vérifiée sur le changelog officiel",
       "version_url": "https://parallel42.com/pages/is-it-out",
       "published_at": "2026-08-14T12:00:00+00:00",
@@ -306,7 +305,7 @@
       "version": null,
       "preview_version": null,
       "state": "not_public",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Aucun numéro de version exploitable sur un flux public structuré. Site officiel suivi chaque jour."
     },
     {
@@ -320,11 +319,10 @@
       "version": "8.46.1",
       "preview_version": null,
       "state": "verified",
-      "checked_at": "2026-12-09T14:05:28.197066+00:00",
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
       "reason": "Version vérifiée sur le changelog officiel",
       "version_url": "https://apps.apple.com/dk/app/navigraph-charts/id999805677?uo=4",
       "published_at": "2026-12-07T09:22:19Z",
-      "last_change_at": "2026-12-08T06:08:21.960100+00:00",
       "baseline_at": "2026-10-29"
     },
     {
@@ -338,8 +336,8 @@
       "version": null,
       "preview_version": null,
       "state": "not_public",
-      "checked_at": null,
-      "reason": "Sortie officielle le 7 décembre 2026 ; numéro de version web non publié. Suivi ajouté."
+      "checked_at": "2026-12-09T23:48:26.225570+00:00",
+      "reason": "Aucun numéro de version exploitable sur un flux public structuré. Site officiel suivi chaque jour."
     }
   ],
   "errors": [

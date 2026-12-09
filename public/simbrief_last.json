@@ -1,183 +1,153 @@
 {
   "state": "ok",
   "username": "Matthis",
-  "retrieved_at": "2026-12-09T14:05:40.977684+00:00",
+  "retrieved_at": "2026-12-09T23:48:38.318946+00:00",
   "origin": {
-    "icao": "EDDB",
-    "name": "BERLIN BRANDENBURG"
+    "icao": "EGLL",
+    "name": "HEATHROW"
   },
   "destination": {
-    "icao": "LIRF",
-    "name": "FIUMICINO"
+    "icao": "LFMN",
+    "name": "NICE/COTE D'AZUR"
   },
   "flight_number": "2809",
   "aircraft": "A320",
-  "route": "LURO4N LUROS Y211 BEBKU Z36 MAREM DCT RUDAP DCT BAMTA DCT RADIZ DCT DETSA DCT VIC DCT KOPER DCT LUMAV DCT SUKOM DCT BAGNO DCT GAVRA Y345 RITEB RITE4A",
-  "altitude": "36000",
-  "enroute_time": "01:44:31",
-  "scheduled_departure": "2026-12-08T12:35:00Z",
-  "scheduled_arrival": "2026-12-08T14:50:00Z",
-  "generated_at": "2026-12-08T12:03:47Z",
+  "route": "DCT MAXIT Y803 MID L612 BOGNA UL612 VEULE DCT KOTAP DCT KETEX DCT KOTIS DCT KUKOR DCT UTUVA DCT LERGA DCT LIQID DCT LATAM DCT TUNUR DCT NISAR NISA8R",
+  "altitude": "33000",
+  "enroute_time": "01:25:22",
+  "scheduled_departure": "2026-12-09T19:07:00Z",
+  "scheduled_arrival": "2026-12-09T21:00:40Z",
+  "generated_at": "2026-12-09T18:42:19Z",
   "route_points": [
     {
-      "lat": 52.255344,
-      "lon": 13.293433,
-      "name": "DB261"
+      "lat": 51.249744,
+      "lon": -0.561897,
+      "name": "MAXIT"
     },
     {
-      "lat": 52.191617,
-      "lon": 13.349606,
-      "name": "DB262"
+      "lat": 51.053953,
+      "lon": -0.625003,
+      "name": "MID"
     },
     {
-      "lat": 52.316569,
-      "lon": 14.088147,
-      "name": "IDOBA"
+      "lat": 50.701944,
+      "lon": -0.251547,
+      "name": "BOGNA"
     },
     {
-      "lat": 51.898597,
-      "lon": 14.174472,
-      "name": "LUROS"
+      "lat": 50.451322,
+      "lon": 0.010197,
+      "name": "BENBO"
     },
     {
-      "lat": 51.456944,
-      "lon": 13.870556,
-      "name": "BEBKU"
+      "lat": 50.374047,
+      "lon": 0.090214,
+      "name": "HAWKE"
     },
     {
-      "lat": 50.893333,
-      "lon": 13.709167,
-      "name": "PIKIB"
+      "lat": 50.204514,
+      "lon": 0.264675,
+      "name": "XAMAB"
     },
     {
-      "lat": 50.715467,
-      "lon": 13.628831,
-      "name": "MAREM"
+      "lat": 49.856667,
+      "lon": 0.62,
+      "name": "VEULE"
     },
     {
-      "lat": 50.271431,
-      "lon": 13.51703,
+      "lat": 49.585471,
+      "lon": 0.919188,
       "name": "TOC"
     },
     {
-      "lat": 49.241258,
-      "lon": 13.265586,
-      "name": "RUDAP"
+      "lat": 48.283333,
+      "lon": 2.3,
+      "name": "KOTAP"
     },
     {
-      "lat": 48.732222,
-      "lon": 12.8875,
-      "name": "BAMTA"
+      "lat": 48.133333,
+      "lon": 2.359722,
+      "name": "KETEX"
     },
     {
-      "lat": 47.626286,
-      "lon": 12.538625,
-      "name": "RADIZ"
+      "lat": 47.23,
+      "lon": 2.8025,
+      "name": "KOTIS"
     },
     {
-      "lat": 46.8025,
-      "lon": 12.281111,
-      "name": "DETSA"
+      "lat": 46.541833,
+      "lon": 3.129167,
+      "name": "KUKOR"
     },
     {
-      "lat": 45.637306,
-      "lon": 11.676361,
-      "name": "VIC"
+      "lat": 45.86325,
+      "lon": 3.491083,
+      "name": "UTUVA"
     },
     {
-      "lat": 45.153889,
-      "lon": 11.641389,
-      "name": "KOPER"
+      "lat": 45.257278,
+      "lon": 3.750167,
+      "name": "LERGA"
     },
     {
-      "lat": 44.814444,
-      "lon": 11.616389,
-      "name": "LUMAV"
+      "lat": 45.142778,
+      "lon": 4.001778,
+      "name": "LIQID"
     },
     {
-      "lat": 44.5525,
-      "lon": 11.669722,
-      "name": "SUKOM"
+      "lat": 45.033861,
+      "lon": 4.239111,
+      "name": "LATAM"
     },
     {
-      "lat": 43.890556,
-      "lon": 11.802222,
-      "name": "BAGNO"
+      "lat": 44.640278,
+      "lon": 4.84,
+      "name": "TUNUR"
     },
     {
-      "lat": 43.776111,
-      "lon": 11.824722,
-      "name": "GAVRA"
+      "lat": 44.495278,
+      "lon": 5.071389,
+      "name": "NISAR"
     },
     {
-      "lat": 43.581369,
-      "lon": 11.886889,
+      "lat": 44.418121,
+      "lon": 5.193842,
       "name": "TOD"
     },
     {
-      "lat": 42.698611,
-      "lon": 12.163611,
-      "name": "RITEB"
+      "lat": 44.372778,
+      "lon": 5.265556,
+      "name": "XIRBI"
     },
     {
-      "lat": 42.476389,
-      "lon": 12.341111,
-      "name": "RAVUX"
+      "lat": 44.156389,
+      "lon": 5.501111,
+      "name": "DOTIG"
     },
     {
-      "lat": 42.361389,
-      "lon": 12.4325,
-      "name": "LIGBU"
+      "lat": 43.857222,
+      "lon": 5.823333,
+      "name": "VEDIK"
     },
     {
-      "lat": 42.219722,
-      "lon": 12.492222,
-      "name": "ESALU"
+      "lat": 43.595833,
+      "lon": 6.101111,
+      "name": "AMFOU"
     },
     {
-      "lat": 42.185,
-      "lon": 12.342222,
-      "name": "VAKAB"
+      "lat": 43.503889,
+      "lon": 6.434444,
+      "name": "TIPIK"
     },
     {
-      "lat": 42.264444,
-      "lon": 12.308722,
-      "name": "RF442"
+      "lat": 43.384583,
+      "lon": 6.606361,
+      "name": "MUS"
     },
     {
-      "lat": 42.344,
-      "lon": 12.275222,
-      "name": "RF443"
-    },
-    {
-      "lat": 42.423528,
-      "lon": 12.241611,
-      "name": "RF444"
-    },
-    {
-      "lat": 42.3885,
-      "lon": 12.091194,
-      "name": "RF446"
-    },
-    {
-      "lat": 42.309,
-      "lon": 12.124972,
-      "name": "RF447"
-    },
-    {
-      "lat": 42.2295,
-      "lon": 12.158639,
-      "name": "RF448"
-    },
-    {
-      "lat": 42.15,
-      "lon": 12.192222,
-      "name": "EXAMA"
-    },
-    {
-      "lat": 41.800278,
-      "lon": 12.238889,
-      "name": "LIRF"
+      "lat": 43.665278,
+      "lon": 7.215,
+      "name": "LFMN"
     }
   ]
 }
