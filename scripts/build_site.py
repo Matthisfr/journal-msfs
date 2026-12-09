@@ -357,35 +357,6 @@ def build():
                           '<div id="watch-container" class="watch-panel">' + render_watch(watch) + '</div>')
     index = index.replace('<div id="airport-update-digest" class="airport-update-digest"><p>Les mises à jour confirmées seront affichées après la vérification quotidienne.</p></div>',
                           '<div id="airport-update-digest" class="airport-update-digest">' + render_airport_digest(airports) + '</div>')
-    # Promotions saisonnières vérifiées : affichage indépendant des actualités.
-    promo_path = PUBLIC / "promotions.json"
-    if promo_path.is_file():
-        promos = json.loads(promo_path.read_text(encoding="utf-8"))
-        today = dt.datetime.now(ZoneInfo("Europe/Paris")).date()
-        active = [p for p in promos if (not p.get("end") or dt.date.fromisoformat(p["end"]) >= today) and p.get("kind") != "catalogue"]
-        active.sort(key=lambda p: (0 if p.get("category", "").startswith("Matériel") else 1 if p.get("category", "").startswith("Aéroport") else 2 if p.get("category", "").startswith("Avion") else 3, p.get("title", "")))
-        promo_cards = []
-        for p in active:
-            title, url = h(p["title"]), h(p["url"])
-            detail = h(p.get("detail", ""))
-            category = h(p.get("category", "Promotion"))
-            if p.get("kind") == "catalogue":
-                category += " · TARIF CATALOGUE — PAS UNE REMISE CONFIRMÉE"
-            expiry = (" · jusqu'au " + h(p["end"])) if p.get("end") else " · fin non annoncée"
-            promo_cards.append('<article style="padding:15px;border:1px solid #c6a073;border-radius:10px;background:#102c42;color:#fff">'
-                + '<small style="color:#f4c879">' + category + expiry + '</small><h3 style="margin:8px 0;color:#fff">' + title + '</h3>'
-                + '<p>' + detail + '</p><a style="color:#9fddff" href="' + url + '" target="_blank" rel="noopener noreferrer">Voir la promotion ↗</a></article>')
-        promo_html = ('<section id="promotions-black-friday" class="shell" style="padding:24px 0">'
-            '<h2>🛍️ PROMO</h2>'
-            '<p>Offres repérées sur les boutiques et annonces publiques. Vérifier le prix et la disponibilité avant achat ; les promotions ne sont pas nécessairement cumulables.</p>'
-            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px">'
-            + "".join(promo_cards) + '</div></section>')
-        if active:
-            # Afficher sur l'accueil visible, avant la manchette, et non hors des vues masquées.
-            promo_html = promo_html.replace('class="shell"', 'class="black-friday-feature"', 1)
-            promo_html = promo_html.replace('style="padding:24px 0"', 'style="margin:18px 0 24px;padding:24px;border:3px solid #e8b451;border-radius:16px;background:linear-gradient(125deg,#071826,#213b52);color:#fff;box-shadow:0 8px 30px #0004"')
-            promo_html = promo_html.replace('<h2>🛍️ Black Friday — Matériel Airbus et aéroports</h2>', '<div style="font-size:13px;letter-spacing:.16em;color:#f9cb6a;font-weight:800">MATÉRIEL · AÉROPORTS · AVIONS</div><h2 style="color:#fff;font-size:clamp(25px,3vw,40px);margin:7px 0 12px">🔥 PROMO</h2>')
-            index = index.replace('<div class="hero">', promo_html + '<div class="hero">', 1)
     # Wingflex : récupérer les images propres à chaque produit depuis le catalogue officiel.
     from urllib.request import Request, urlopen
     from urllib.parse import urljoin
@@ -610,7 +581,7 @@ fetch('airport_coordinates.json').then(r => {if(!r.ok)throw new Error('Coordonn�
     for ref in re.findall(r'src="icons/([^"]+\.svg)"', index):
         assert (PUBLIC / "icons" / ref).is_file(), f"Icône HTML manquante : {ref}"
     assert independent.count("<tr>") >= len(airports), "Page indépendante incomplète"
-    subprocess.run(["python", str(ROOT / "scripts" / "build_freeware.py")], check=True)
+    # La page GRATUIT n’est plus générée.
     print(f"Publication : {len(airports)} scènes HTML statiques + page indépendante ; rev={rev}")
 
 if __name__ == "__main__":
