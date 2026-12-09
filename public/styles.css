@@ -317,3 +317,31 @@ button.airport-description-info{touch-action:manipulation;min-width:26px;min-hei
 #hardware-my,#hardware-winctrl,#hardware-rtr,#hardware-s3{scroll-margin-top:90px}
 .hardware-section-heading{margin:22px 0 14px}
 [data-hardware-news][hidden]{display:none!important}
+
+
+/* Identité visuelle commune — inspirée de Ma carrière SayIntentions. */
+:root{--bg:#151513;--paper:#252522;--navy:#151513;--navy2:#2a2927;--blue:#e4b552;--line:#49453b;--muted:#aaa9a4;--ink:#eeeae2;--gold:#f0b93f;--soft:#302e29}
+body{background:var(--bg);color:var(--ink)}
+a,.textlink{color:#e4b552}
+.header,.topline,footer{background:#151513;border-color:#565044;color:#aaa9a4}
+.brand h1,.edition strong,footer strong{color:#f7f4eb}.brand h1 em,.eyebrow,.strap,.edition span,.edition small,.navbtn,.navbtn span{color:#d7b56d}
+.navbtn:hover,.navbtn.selected{background:#302e29;color:#f0b93f;border-bottom-color:#f0b93f}
+.surface,.hero-side,.news-card,.hardware-card,.weather-item,.metrics>div,.tile,.tablebox,.empty{background:#252522;color:#eeeae2;border:1px solid #49453b;border-radius:12px;box-shadow:0 6px 20px #0002}
+.surface{background:#151513;padding:22px}
+.sectionbar h2,.pagehead h2,.hardware-card h3,.news-card h3,.tile strong,.empty strong{font-family:inherit;color:#f0b93f;font-weight:800;letter-spacing:0}
+.sectionbar h2,.pagehead h2{font-size:clamp(20px,2.5vw,27px)}
+.overline,.side-label,.tile-number{color:#d7a843}
+.surface>.sectionbar.compact{background:#2a2927;border-bottom:1px solid #565044;margin:-22px -22px 18px;padding:16px 22px;border-radius:11px 11px 0 0;flex-wrap:wrap}
+#sayintentions-career>.sectionbar.compact{margin:0;border-radius:0}
+.pagehead,.legend,.priority li,.home-news article{border-color:#49453b}
+.health{background:#252522;border-radius:9px;border-top:1px solid #3b3a35;border-right:1px solid #3b3a35;border-bottom:1px solid #3b3a35}
+.health strong,.metrics strong,.mini-kpi strong,.table-caption strong{color:#f7f4eb}
+.health span,.fineprint,.muted,.weather-detail,.weather-raw,.news-card p,.hardware-card p,.legend,.topics,.pagehead p,td small{color:#aaa9a4}
+.news-card .news-impact{background:#302e29;color:#ddd9d1}
+th{background:#121210;color:#c9b88e}td,th{border-color:#34332e}tbody tr:nth-child(even){background:#22221f}tbody tr:hover{background:#302e29}td .code,.weather-code,.pagehead-tag{color:#e4b552}
+.searchbox,.filterbar select,.searchbox input{background:#252522;color:#eeeae2;border-color:#565044}
+.hero-main{background:#151513;border-radius:12px}.hero-main:after{background:linear-gradient(90deg,#151513f5,#252522bb 55%,#15151333)}.hero h2,.hero h2 span{color:#f0b93f}.hero p{color:#ddd9d1}
+.cta{background:#f0b93f;color:#151513;border-radius:7px}
+#simbrief-last-flight .tile-grid>div{background:#252522;border:1px solid #3b3a35;border-radius:9px;padding:16px;text-align:center;min-width:0}
+#simbrief-last-flight .tile-grid h3{color:#f7f4eb;font-family:inherit}
+@media(max-width:560px){.surface{padding:14px}.surface>.sectionbar.compact{margin:-14px -14px 14px;padding:14px}#sayintentions-career>.sectionbar.compact{margin:0}}
