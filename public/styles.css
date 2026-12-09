@@ -345,3 +345,27 @@ th{background:#121210;color:#c9b88e}td,th{border-color:#34332e}tbody tr:nth-chil
 #simbrief-last-flight .tile-grid>div{background:#252522;border:1px solid #3b3a35;border-radius:9px;padding:16px;text-align:center;min-width:0}
 #simbrief-last-flight .tile-grid h3{color:#f7f4eb;font-family:inherit}
 @media(max-width:560px){.surface{padding:14px}.surface>.sectionbar.compact{margin:-14px -14px 14px;padding:14px}#sayintentions-career>.sectionbar.compact{margin:0}}
+
+
+/* Finitions du thème SayIntentions : panneaux secondaires et contrôles. */
+.watch-panel,.freshness-banner,.airport-update-list li,.map-caption,.airport-comment-popover,.simbrief-dispatch-box{background:#252522;color:#eeeae2;border-color:#49453b;border-radius:9px}
+.watch-panel h2,.watch-panel h3,.freshness-banner strong,.airport-update-code{color:#f0b93f}
+.watch-kpis span,.freshness-symbol,.airport-update-code,.watch-pill{background:#302e29;color:#e4b552}
+.watch-pill.changed{background:#49381c;color:#ffd47d}.watch-pill.restricted{background:#422e3b;color:#f0b5d5}.watch-pill.unavailable{background:#353431;color:#c5c2ba}
+.airport-actions button,.software-controls input,.software-controls select,.simbrief-dispatch-box input,.simbrief-dispatch-box select,.simbrief-dispatch-box button,#google-map .map-fullscreen-button,.map-shopping-toggle{background:#252522;color:#eeeae2;border:1px solid #565044;border-radius:7px}
+.airport-actions button:hover,.map-shopping-toggle:hover,.simbrief-dispatch-box button:hover{background:#38352c;color:#f0b93f}
+.map-box{background:#252522;border-color:#49453b}
+.airport-shop-popup a{background:#302e29;color:#f0b93f}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#252522;color:#eeeae2}
+.leaflet-popup-content a{color:#e4b552}
+.leaflet-popup-content pre{background:#151513;color:#eeeae2;white-space:pre-wrap}
+.leaflet-popup-content button{background:#302e29;color:#f0b93f;border:1px solid #565044;border-radius:5px}
+#software-body tr.software-news-row>td{background:#44351d;color:#f7e4b7}
+.home-news article.home-airac-news{background:#422626;color:#f8d7d7}
+.hardware-photo,.hardware-news-photo,.airport-popup-thumbnail{background:#252522;border-color:#49453b}
+.view input:not([type=checkbox]):not([type=radio]),.view select,.view textarea{background:#252522;color:#eeeae2;border-color:#565044;color-scheme:dark}
+.view input::placeholder,.view textarea::placeholder{color:#aaa9a4}
+.view .flag-ok{background:#203b2e;color:#a6e2b9}.view .flag-neutral,.view .flag-p{background:#383733;color:#ddd9d1}.view .flag-v{background:#49381c;color:#ffd47d}.view .flag-c{background:#203a4a;color:#a9d8f5}.view .flag-s{background:#482a2a;color:#ffb6b6}
+.view .error{background:#422626;color:#ffcccc}
+.view .loading{color:#aaa9a4}
+.view :focus-visible{outline:2px solid #f0b93f;outline-offset:2px}
