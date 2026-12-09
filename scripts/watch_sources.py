@@ -23,6 +23,8 @@ UA = "Mozilla/5.0 (compatible; JournalMSFS/1.1; +https://matthisfr.github.io/jou
 # Tous les thèmes demandés sont inscrits explicitement, même si un site bloque
 # l'accès automatique. Ces entrées restent visibles avec leur statut d'échec.
 SOURCES = [
+    ("ravenefb", "RavenEFB — nouveautés officielles", "SayIntentions", "https://www.sayintentions.ai/raven"),
+    ("ravenefb-ios", "RavenEFB — application iOS", "SayIntentions", "https://apps.apple.com/fr/app/ravenefb-by-sayintentionsai/id6827747152"),
     ("si", "SayIntentions — site", "SayIntentions", "https://sayintentions.ai/"),
     ("si-kb", "SayIntentions — documentation", "SayIntentions", "https://kb.sayintentions.ai/"),
     ("si-blog", "SayIntentions — annonces et nouveautés", "SayIntentions", "https://www.sayintentions.ai/blog"),
