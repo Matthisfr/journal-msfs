@@ -1,6 +1,6 @@
 {
   "checked_at": "2026-12-09T14:05:28.197066+00:00",
-  "total": 19,
+  "total": 20,
   "verified": 8,
   "changed": 2,
   "items": [
@@ -326,6 +326,20 @@
       "published_at": "2026-12-07T09:22:19Z",
       "last_change_at": "2026-12-08T06:08:21.960100+00:00",
       "baseline_at": "2026-10-29"
+    },
+    {
+      "id": "ravenefb",
+      "name": "RavenEFB — SayIntentions.AI",
+      "group": "Navigation",
+      "source_url": "https://www.sayintentions.ai/raven",
+      "method": "official_news",
+      "installed_version": null,
+      "tracking": "Suivi quotidien : nouveautés, intégrations Fenix / SimBrief / GSX, cartes Jeppesen, applications mobiles et AIRAC.",
+      "version": null,
+      "preview_version": null,
+      "state": "not_public",
+      "checked_at": null,
+      "reason": "Sortie officielle le 7 décembre 2026 ; numéro de version web non publié. Suivi ajouté."
     }
   ],
   "errors": [
