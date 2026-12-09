@@ -1235,9 +1235,9 @@
         "url": "https://contrail.shop/products/lows-salzburg-airport",
         "image": "https://contrail.shop/cdn/shop/products/thumb_8e4fac6e-aa8d-4497-afd1-5a3ddacff502_1200x1200.jpg?v=1674664988",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.2.1",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       },
       {
         "publisher": "RDPresets",
@@ -2328,9 +2328,9 @@
         "url": "https://contrail.shop/products/lkpr-prague-airport-msfs",
         "image": "https://contrail.shop/cdn/shop/products/thumb_e097aa56-30ab-4889-8dab-c85926625985_1200x1200.jpg?v=1674668259",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.0.4",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
