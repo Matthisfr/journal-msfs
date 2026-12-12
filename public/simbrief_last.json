@@ -1,153 +1,133 @@
 {
   "state": "ok",
   "username": "Matthis",
-  "retrieved_at": "2026-12-11T11:24:53.610597+00:00",
+  "retrieved_at": "2026-12-12T14:09:37.677026+00:00",
   "origin": {
+    "icao": "EDDC",
+    "name": "DRESDEN"
+  },
+  "destination": {
     "icao": "EGLL",
     "name": "HEATHROW"
   },
-  "destination": {
-    "icao": "LFMN",
-    "name": "NICE/COTE D'AZUR"
-  },
   "flight_number": "2809",
   "aircraft": "A320",
-  "route": "DCT MAXIT Y803 MID L612 BOGNA UL612 VEULE DCT KOTAP DCT KETEX DCT KOTIS DCT KUKOR DCT UTUVA DCT LERGA DCT LIQID DCT LATAM DCT TUNUR DCT NISAR NISA8R",
-  "altitude": "33000",
-  "enroute_time": "01:25:22",
-  "scheduled_departure": "2026-12-09T19:07:00Z",
-  "scheduled_arrival": "2026-12-09T21:00:40Z",
-  "generated_at": "2026-12-09T18:42:19Z",
+  "route": "OSKA7W OSKAN M748 BOLBO L986 POVEL DCT ABNED L980 LOGAN LOGA2H",
+  "altitude": "36000",
+  "enroute_time": "01:36:13",
+  "scheduled_departure": "2026-12-11T18:05:00Z",
+  "scheduled_arrival": "2026-12-11T20:15:00Z",
+  "generated_at": "2026-12-11T17:30:52Z",
   "route_points": [
     {
-      "lat": 51.249744,
-      "lon": -0.561897,
-      "name": "MAXIT"
+      "lat": 51.102342,
+      "lon": 13.722708,
+      "name": "DC221"
     },
     {
-      "lat": 51.053953,
-      "lon": -0.625003,
-      "name": "MID"
+      "lat": 51.131514,
+      "lon": 13.620161,
+      "name": "DC222"
     },
     {
-      "lat": 50.701944,
-      "lon": -0.251547,
-      "name": "BOGNA"
+      "lat": 51.192753,
+      "lon": 13.631353,
+      "name": "EPILA"
     },
     {
-      "lat": 50.451322,
-      "lon": 0.010197,
-      "name": "BENBO"
+      "lat": 51.460847,
+      "lon": 13.627669,
+      "name": "OSKAN"
     },
     {
-      "lat": 50.374047,
-      "lon": 0.090214,
-      "name": "HAWKE"
+      "lat": 51.6625,
+      "lon": 13.341111,
+      "name": "OLBIK"
     },
     {
-      "lat": 50.204514,
-      "lon": 0.264675,
-      "name": "XAMAB"
+      "lat": 51.794708,
+      "lon": 13.151003,
+      "name": "BOLBO"
     },
     {
-      "lat": 49.856667,
-      "lon": 0.62,
-      "name": "VEULE"
+      "lat": 51.899167,
+      "lon": 12.456111,
+      "name": "KOSIX"
     },
     {
-      "lat": 49.585471,
-      "lon": 0.919188,
+      "lat": 51.936447,
+      "lon": 12.203286,
+      "name": "ROSNO"
+    },
+    {
+      "lat": 51.994989,
+      "lon": 11.794306,
+      "name": "MAG"
+    },
+    {
+      "lat": 52.057436,
+      "lon": 11.349675,
+      "name": "EMBOX"
+    },
+    {
+      "lat": 52.061089,
+      "lon": 11.323246,
       "name": "TOC"
     },
     {
-      "lat": 48.283333,
-      "lon": 2.3,
-      "name": "KOTAP"
+      "lat": 52.128378,
+      "lon": 10.827778,
+      "name": "POVEL"
     },
     {
-      "lat": 48.133333,
-      "lon": 2.359722,
-      "name": "KETEX"
+      "lat": 51.849167,
+      "lon": 3.171833,
+      "name": "ABNED"
     },
     {
-      "lat": 47.23,
-      "lon": 2.8025,
-      "name": "KOTIS"
+      "lat": 51.815833,
+      "lon": 2.666944,
+      "name": "IBNOS"
     },
     {
-      "lat": 46.541833,
-      "lon": 3.129167,
-      "name": "KUKOR"
-    },
-    {
-      "lat": 45.86325,
-      "lon": 3.491083,
-      "name": "UTUVA"
-    },
-    {
-      "lat": 45.257278,
-      "lon": 3.750167,
-      "name": "LERGA"
-    },
-    {
-      "lat": 45.142778,
-      "lon": 4.001778,
-      "name": "LIQID"
-    },
-    {
-      "lat": 45.033861,
-      "lon": 4.239111,
-      "name": "LATAM"
-    },
-    {
-      "lat": 44.640278,
-      "lon": 4.84,
-      "name": "TUNUR"
-    },
-    {
-      "lat": 44.495278,
-      "lon": 5.071389,
-      "name": "NISAR"
-    },
-    {
-      "lat": 44.418121,
-      "lon": 5.193842,
+      "lat": 51.799083,
+      "lon": 2.426028,
       "name": "TOD"
     },
     {
-      "lat": 44.372778,
-      "lon": 5.265556,
-      "name": "XIRBI"
+      "lat": 51.784658,
+      "lon": 2.22415,
+      "name": "XAMAN"
     },
     {
-      "lat": 44.156389,
-      "lon": 5.501111,
-      "name": "DOTIG"
+      "lat": 51.747589,
+      "lon": 1.611828,
+      "name": "LOGAN"
     },
     {
-      "lat": 43.857222,
-      "lon": 5.823333,
-      "name": "VEDIK"
+      "lat": 51.703822,
+      "lon": 0.949497,
+      "name": "SABER"
     },
     {
-      "lat": 43.595833,
-      "lon": 6.101111,
-      "name": "AMFOU"
+      "lat": 51.685158,
+      "lon": 0.683342,
+      "name": "BRASO"
     },
     {
-      "lat": 43.503889,
-      "lon": 6.434444,
-      "name": "TIPIK"
+      "lat": 51.670914,
+      "lon": 0.485908,
+      "name": "WESUL"
     },
     {
-      "lat": 43.384583,
-      "lon": 6.606361,
-      "name": "MUS"
+      "lat": 51.646025,
+      "lon": 0.151703,
+      "name": "LAM"
     },
     {
-      "lat": 43.665278,
-      "lon": 7.215,
-      "name": "LFMN"
+      "lat": 51.4775,
+      "lon": -0.461389,
+      "name": "EGLL"
     }
   ]
 }

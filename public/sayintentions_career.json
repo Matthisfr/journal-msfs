@@ -3,18 +3,27 @@
   "profile_url": "https://pilots.sayintentions.ai/u/Mathis",
   "username": "Mathis",
   "rank": "Senior 1st Officer",
-  "flight_hours": 104,
-  "ifr_hours": 102,
+  "flight_hours": 105,
+  "ifr_hours": 103,
   "vfr_hours": 2,
   "total_flights": 62,
-  "airports_visited": 58,
+  "airports_visited": 59,
   "source": "profil public Gate 404 (navigateur Chromium)",
   "rank_badge": "sayintentions-rank.svg",
   "recent_flights": [
     {
+      "id": "IFR-884852438",
+      "aircraft": "F-FENX",
+      "when": "yesterday",
+      "origin": "EDDC",
+      "destination": "EGLL",
+      "rules": "IFR",
+      "duration": "2h 16m"
+    },
+    {
       "id": "IFR-884793726",
       "aircraft": "F-FENX",
-      "when": "3 days ago",
+      "when": "4 days ago",
       "origin": "EDDB",
       "destination": "LIRF",
       "rules": "IFR",
@@ -23,7 +32,7 @@
     {
       "id": "IFR-884778817",
       "aircraft": "F-FENX",
-      "when": "4 days ago",
+      "when": "5 days ago",
       "origin": "EDDL",
       "destination": "LFMN",
       "rules": "IFR",
@@ -32,7 +41,7 @@
     {
       "id": "IFR-884756123",
       "aircraft": "F-FENX",
-      "when": "5 days ago",
+      "when": "6 days ago",
       "origin": "CYVR",
       "destination": "KBZN",
       "rules": "IFR",
@@ -50,7 +59,7 @@
     {
       "id": "IFR-884607490",
       "aircraft": "F-FENX",
-      "when": "1 week ago",
+      "when": "2 weeks ago",
       "origin": "LQSA",
       "destination": "LFMN",
       "rules": "IFR",
@@ -91,18 +100,9 @@
       "destination": "LFMN",
       "rules": "IFR",
       "duration": "1h 47m"
-    },
-    {
-      "id": "IFR-884370275",
-      "aircraft": "F-FENX",
-      "when": "3 weeks ago",
-      "origin": "EHAM",
-      "destination": "LSGG",
-      "rules": "IFR",
-      "duration": "1h 42m"
     }
   ],
-  "flights_checked_at": "2026-12-11T11:25:38.650137+00:00",
-  "verified_at": "2026-12-11T11:25:38.650137+00:00",
-  "checked_at": "2026-12-11T11:25:38.650137+00:00"
+  "flights_checked_at": "2026-12-12T14:10:05.283386+00:00",
+  "verified_at": "2026-12-12T14:10:05.283386+00:00",
+  "checked_at": "2026-12-12T14:10:05.283386+00:00"
 }
