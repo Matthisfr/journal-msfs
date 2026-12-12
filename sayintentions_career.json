@@ -1,0 +1,108 @@
+{
+  "state": "ok",
+  "profile_url": "https://pilots.sayintentions.ai/u/Mathis",
+  "username": "Mathis",
+  "rank": "Senior 1st Officer",
+  "flight_hours": 105,
+  "ifr_hours": 103,
+  "vfr_hours": 2,
+  "total_flights": 62,
+  "airports_visited": 59,
+  "source": "profil public Gate 404 (navigateur Chromium)",
+  "rank_badge": "sayintentions-rank.svg",
+  "recent_flights": [
+    {
+      "id": "IFR-884852438",
+      "aircraft": "F-FENX",
+      "when": "yesterday",
+      "origin": "EDDC",
+      "destination": "EGLL",
+      "rules": "IFR",
+      "duration": "2h 16m"
+    },
+    {
+      "id": "IFR-884793726",
+      "aircraft": "F-FENX",
+      "when": "4 days ago",
+      "origin": "EDDB",
+      "destination": "LIRF",
+      "rules": "IFR",
+      "duration": "2h 10m"
+    },
+    {
+      "id": "IFR-884778817",
+      "aircraft": "F-FENX",
+      "when": "5 days ago",
+      "origin": "EDDL",
+      "destination": "LFMN",
+      "rules": "IFR",
+      "duration": "2h 2m"
+    },
+    {
+      "id": "IFR-884756123",
+      "aircraft": "F-FENX",
+      "when": "6 days ago",
+      "origin": "CYVR",
+      "destination": "KBZN",
+      "rules": "IFR",
+      "duration": "1h 48m"
+    },
+    {
+      "id": "IFR-884712988",
+      "aircraft": "F-FENX",
+      "when": "1 week ago",
+      "origin": "LFPO",
+      "destination": "LEPA",
+      "rules": "IFR",
+      "duration": "2h 10m"
+    },
+    {
+      "id": "IFR-884607490",
+      "aircraft": "F-FENX",
+      "when": "2 weeks ago",
+      "origin": "LQSA",
+      "destination": "LFMN",
+      "rules": "IFR",
+      "duration": "1h 53m"
+    },
+    {
+      "id": "IFR-884556865",
+      "aircraft": "F-FENX",
+      "when": "2 weeks ago",
+      "origin": "LFML",
+      "destination": "LFPO",
+      "rules": "IFR",
+      "duration": "1h 31m"
+    },
+    {
+      "id": "IFR-884536780",
+      "aircraft": "F-FENX",
+      "when": "2 weeks ago",
+      "origin": "KSEA",
+      "destination": "KSLC",
+      "rules": "IFR",
+      "duration": "2h 0m"
+    },
+    {
+      "id": "IFR-884499053",
+      "aircraft": "F-FENX",
+      "when": "2 weeks ago",
+      "origin": "LIMC",
+      "destination": "LFPO",
+      "rules": "IFR",
+      "duration": "1h 37m"
+    },
+    {
+      "id": "IFR-884461452",
+      "aircraft": "F-FENX",
+      "when": "3 weeks ago",
+      "origin": "ELLX",
+      "destination": "LFMN",
+      "rules": "IFR",
+      "duration": "1h 47m"
+    }
+  ],
+  "flights_checked_at": "2026-12-12T14:10:05.283386+00:00",
+  "verified_at": "2026-12-12T14:10:05.283386+00:00",
+  "checked_at": "2026-12-12T14:10:05.283386+00:00"
+}
