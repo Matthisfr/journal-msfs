@@ -1,168 +1,118 @@
 {
   "state": "ok",
   "username": "Matthis",
-  "retrieved_at": "2026-12-14T06:08:14.007906+00:00",
+  "retrieved_at": "2026-12-14T19:02:08.864639+00:00",
   "origin": {
-    "icao": "EDDH",
-    "name": "HAMBURG"
+    "icao": "KORD",
+    "name": "CHICAGO O'HARE INTL"
   },
   "destination": {
-    "icao": "LFMN",
-    "name": "NICE/COTE D'AZUR"
+    "icao": "KJFK",
+    "name": "JOHN F KENNEDY INTL"
   },
   "flight_number": "2809",
   "aircraft": "A320",
-  "route": "HABF1B HABFU Y348 MAWEQ DCT ONUNE DCT LIRSU DCT LIMGO N852 SUTAL DCT GTQ DCT POGOL DCT LASAT DCT MOROK DCT GILIR DCT GEVEA DCT KOGAS DCT MEDAM DCT VEVAR VEVA8R",
-  "altitude": "36000",
-  "enroute_time": "01:52:30",
-  "scheduled_departure": "2026-12-13T09:20:00Z",
-  "scheduled_arrival": "2026-12-13T11:30:00Z",
-  "generated_at": "2026-12-13T08:48:57Z",
+  "route": "DCT DUFEE DCT LOGGR DCT HAAKK DCT DOXXY DCT SOSIC DCT JHW Q476 WLKES PUCKY1",
+  "altitude": "37000",
+  "enroute_time": "01:33:29",
+  "scheduled_departure": "2026-12-14T15:45:00Z",
+  "scheduled_arrival": "2026-12-14T17:50:00Z",
+  "generated_at": "2026-12-14T15:10:26Z",
   "route_points": [
     {
-      "lat": 53.567403,
-      "lon": 9.859181,
-      "name": "DH100"
+      "lat": 42.112472,
+      "lon": -87.063333,
+      "name": "DUFEE"
     },
     {
-      "lat": 53.488014,
-      "lon": 9.696372,
-      "name": "DH105"
+      "lat": 42.144325,
+      "lon": -86.111506,
+      "name": "LOGGR"
     },
     {
-      "lat": 53.382375,
-      "lon": 9.427742,
-      "name": "DH167"
+      "lat": 42.133333,
+      "lon": -85.033333,
+      "name": "HAAKK"
     },
     {
-      "lat": 53.323697,
-      "lon": 9.279736,
-      "name": "DH117"
+      "lat": 42.1225,
+      "lon": -84.473611,
+      "name": "DOXXY"
     },
     {
-      "lat": 52.950833,
-      "lon": 9.169167,
-      "name": "HABFU"
-    },
-    {
-      "lat": 52.690556,
-      "lon": 8.941667,
-      "name": "WIMCI"
-    },
-    {
-      "lat": 52.273333,
-      "lon": 8.582778,
-      "name": "MAWEQ"
-    },
-    {
-      "lat": 51.597169,
-      "lon": 7.704955,
+      "lat": 42.159838,
+      "lon": -84.140465,
       "name": "TOC"
     },
     {
-      "lat": 51.369167,
-      "lon": 7.416667,
-      "name": "ONUNE"
+      "lat": 42.229753,
+      "lon": -83.490828,
+      "name": "SOSIC"
     },
     {
-      "lat": 50.186667,
-      "lon": 6.453333,
-      "name": "LIRSU"
+      "lat": 42.188608,
+      "lon": -79.121308,
+      "name": "JHW"
     },
     {
-      "lat": 49.637222,
-      "lon": 6.281667,
-      "name": "LIMGO"
+      "lat": 41.865011,
+      "lon": -77.852606,
+      "name": "HOXIE"
     },
     {
-      "lat": 49.466667,
-      "lon": 6.391667,
-      "name": "SUTAL"
+      "lat": 41.785758,
+      "lon": -77.551922,
+      "name": "DMACK"
     },
     {
-      "lat": 48.986444,
-      "lon": 6.716222,
-      "name": "GTQ"
+      "lat": 41.679047,
+      "lon": -77.152756,
+      "name": "STENT"
     },
     {
-      "lat": 48.399028,
-      "lon": 6.693361,
-      "name": "POGOL"
+      "lat": 41.527383,
+      "lon": -76.596494,
+      "name": "MAGIO"
     },
     {
-      "lat": 48.158944,
-      "lon": 6.684139,
-      "name": "LASAT"
-    },
-    {
-      "lat": 47.396583,
-      "lon": 6.6555,
-      "name": "MOROK"
-    },
-    {
-      "lat": 47.063333,
-      "lon": 6.239167,
-      "name": "GILIR"
-    },
-    {
-      "lat": 46.253917,
-      "lon": 6.132222,
-      "name": "GEVEA"
-    },
-    {
-      "lat": 45.808333,
-      "lon": 6.390833,
-      "name": "KOGAS"
-    },
-    {
-      "lat": 45.264444,
-      "lon": 6.94,
-      "name": "MEDAM"
-    },
-    {
-      "lat": 44.8,
-      "lon": 7.0125,
-      "name": "VEVAR"
-    },
-    {
-      "lat": 44.570099,
-      "lon": 7.06727,
+      "lat": 41.276593,
+      "lon": -75.702144,
       "name": "TOD"
     },
     {
-      "lat": 44.214444,
-      "lon": 7.151139,
-      "name": "GAPDO"
+      "lat": 41.272936,
+      "lon": -75.689333,
+      "name": "WLKES"
     },
     {
-      "lat": 43.832056,
-      "lon": 7.374639,
-      "name": "AMGEL"
+      "lat": 41.152925,
+      "lon": -75.331408,
+      "name": "JENNO"
     },
     {
-      "lat": 43.679361,
-      "lon": 7.545278,
-      "name": "MIKRU"
+      "lat": 41.071189,
+      "lon": -75.089894,
+      "name": "HARTY"
     },
     {
-      "lat": 43.528556,
-      "lon": 8.128111,
-      "name": "OTOKE"
+      "lat": 40.995886,
+      "lon": -74.869225,
+      "name": "NWTON"
     },
     {
-      "lat": 43.369611,
-      "lon": 7.936306,
-      "name": "MN800"
+      "lat": 40.906739,
+      "lon": -74.120856,
+      "name": "PUCKY"
     },
     {
-      "lat": 43.41575,
-      "lon": 7.824278,
-      "name": "NERAS"
+      "lat": 40.783389,
+      "lon": -73.868611,
+      "name": "VADDR"
     },
     {
-      "lat": 43.665278,
-      "lon": 7.215,
-      "name": "LFMN"
+      "lat": 40.639928,
+      "lon": -73.778692,
+      "name": "KJFK"
     }
   ]
 }

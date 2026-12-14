@@ -3,14 +3,32 @@
   "profile_url": "https://pilots.sayintentions.ai/u/Mathis",
   "username": "Mathis",
   "rank": "Senior 1st Officer",
-  "flight_hours": 107,
-  "ifr_hours": 105,
+  "flight_hours": 110,
+  "ifr_hours": 108,
   "vfr_hours": 2,
-  "total_flights": 63,
-  "airports_visited": 60,
+  "total_flights": 65,
+  "airports_visited": 62,
   "source": "profil public Gate 404 (navigateur Chromium)",
   "rank_badge": "sayintentions-rank.svg",
   "recent_flights": [
+    {
+      "id": "IFR-884918847",
+      "aircraft": "F-FENX",
+      "when": "10 hours ago",
+      "origin": "KORD",
+      "destination": "KJFK",
+      "rules": "IFR",
+      "duration": "2h 3m"
+    },
+    {
+      "id": "IFR-884915878",
+      "aircraft": "F-FENX",
+      "when": "13 hours ago",
+      "origin": "ENBR",
+      "destination": "EDDN",
+      "rules": "IFR",
+      "duration": "1h 8m"
+    },
     {
       "id": "IFR-884889790",
       "aircraft": "F-FENX",
@@ -23,7 +41,7 @@
     {
       "id": "IFR-884852438",
       "aircraft": "F-FENX",
-      "when": "2 days ago",
+      "when": "3 days ago",
       "origin": "EDDC",
       "destination": "EGLL",
       "rules": "IFR",
@@ -41,7 +59,7 @@
     {
       "id": "IFR-884778817",
       "aircraft": "F-FENX",
-      "when": "6 days ago",
+      "when": "1 week ago",
       "origin": "EDDL",
       "destination": "LFMN",
       "rules": "IFR",
@@ -82,27 +100,9 @@
       "destination": "LFPO",
       "rules": "IFR",
       "duration": "1h 31m"
-    },
-    {
-      "id": "IFR-884536780",
-      "aircraft": "F-FENX",
-      "when": "2 weeks ago",
-      "origin": "KSEA",
-      "destination": "KSLC",
-      "rules": "IFR",
-      "duration": "2h 0m"
-    },
-    {
-      "id": "IFR-884499053",
-      "aircraft": "F-FENX",
-      "when": "3 weeks ago",
-      "origin": "LIMC",
-      "destination": "LFPO",
-      "rules": "IFR",
-      "duration": "1h 37m"
     }
   ],
-  "flights_checked_at": "2026-12-14T06:08:48.956884+00:00",
-  "verified_at": "2026-12-14T06:08:48.956884+00:00",
-  "checked_at": "2026-12-14T06:08:48.956884+00:00"
+  "flights_checked_at": "2026-12-14T19:02:49.824406+00:00",
+  "verified_at": "2026-12-14T19:02:49.824406+00:00",
+  "checked_at": "2026-12-14T19:02:49.824406+00:00"
 }

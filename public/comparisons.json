@@ -16,12 +16,12 @@
       {
         "publisher": "NMG Simulations",
         "installed": "5.4.4",
-        "url": "https://secure.simmarket.com/nmg-simulations-faor-johannesburg-intl-airport-msfs24.phtml",
-        "image": "https://secure.simmarket.com/images/products/6/66/20799/cs-faor_msfs24_v55-sm.png",
-        "image_checked": true,
-        "comparison": "update",
-        "server_version": "5.5.0",
-        "version_state": "Mise à jour disponible"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -46,12 +46,12 @@
       {
         "publisher": "simbreeze",
         "installed": "1.0.0",
-        "url": "https://secure.simmarket.com/simbreeze-hurghada_hegn-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/3/3c/14505/productlogo.jpg",
-        "image_checked": true,
-        "comparison": "update",
-        "server_version": "1.1",
-        "version_state": "Mise à jour disponible"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -66,11 +66,11 @@
       {
         "publisher": "© lucio sergio barelli",
         "installed": "1.0.0",
-        "url": "https://secure.simmarket.com/barelli-msfs-addon-haab-addis-ababa-intl-airport-msfs20.phtml",
-        "image": "https://secure.simmarket.com/images/products/7/73/19545/Logo.jpg",
-        "image_checked": true,
-        "comparison": "incomparable",
-        "server_version": "2.0",
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
         "version_state": "À vérifier"
       },
       {
@@ -126,12 +126,12 @@
       {
         "publisher": "Devinci",
         "installed": "1.0.3",
-        "url": "https://secure.simmarket.com/devinci-gobd-blaise-diagne-intl-sn-msfs24.phtml",
-        "image": "https://secure.simmarket.com/images/products/3/31/20279/Logo_SimMarket.png",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.0.3",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "FSDG",
@@ -286,12 +286,12 @@
       {
         "publisher": "FeelThere",
         "installed": "1.4.2",
-        "url": "https://secure.simmarket.com/feelthere-kaus-austin-airport-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/5/50/17835/simmarket-KAUS.jpeg",
-        "image_checked": true,
-        "comparison": "source_older",
-        "server_version": "1.4.1",
-        "version_state": "Version installée plus récente"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -436,12 +436,12 @@
       {
         "publisher": "TropicalSim",
         "installed": "2.5.0",
-        "url": "https://secure.simmarket.com/tropicalsim-2-kansas-city-intl-kmci-v2-msfs24.phtml",
-        "image": "https://secure.simmarket.com/images/products/a/ad/19794/KMCIv24_msfs24_cover.png",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "2.5.0",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -499,8 +499,38 @@
         "url": "https://contrail.shop/products/kmsy-new-orleans-intl",
         "image": "https://contrail.shop/cdn/shop/products/thumb_69b61627-6cc0-4ac0-8216-59293d30783b_1200x1200.jpg?v=1674666388",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.0.7",
+        "version_state": "À vérifier"
+      }
+    ],
+    "winner": "Non déterminé",
+    "confidence": "Avis insuffisants",
+    "summary": "Aucune comparaison indépendante suffisamment fiable. Consultez les fiches officielles pour les images et avis disponibles.",
+    "criteria": []
+  },
+  {
+    "code": "KPHX",
+    "name": "KPHX Phoenix",
+    "scenes": [
+      {
+        "publisher": "Jetbeam",
+        "installed": "1.0.0",
+        "url": "https://contrail.shop/products/flightbeam-jetstream-kphx-phoenix-sky-harbor-airport-msfs-2024",
+        "image": "https://contrail.shop/cdn/shop/files/thumb_cae6cd8c-fc19-4d95-b62b-5c7ebd7c69ee_1200x1200.jpg?v=1796332173",
+        "image_checked": true,
+        "comparison": "equal",
+        "server_version": "1.0.0",
+        "version_state": "À jour"
+      },
+      {
+        "publisher": "Glideslope Pro",
+        "installed": "3.1.0",
+        "url": "https://glideslope.pro/product/kphx-sky-harbor-phoenix-international-airport-msfs-2024/",
+        "image": "https://glideslope.pro/wp-content/uploads/2025/12/Thumbnail-1.webp",
+        "image_checked": true,
+        "comparison": "equal",
+        "server_version": "3.1.0",
         "version_state": "À jour"
       }
     ],
@@ -646,12 +676,12 @@
       {
         "publisher": "DOUBLET",
         "installed": "1.1.0",
-        "url": "https://secure.simmarket.com/double-t-ksmf-sacramento-intl-airport-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/0/0d/17621/LOGO.png",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.1",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "Orbx",
@@ -686,11 +716,11 @@
       {
         "publisher": "WSM",
         "installed": "2.1.0",
-        "url": "https://secure.simmarket.com/wingsim-skbo-bogota-el-dorado-intl-msfs2024.phtml",
-        "image": "https://secure.simmarket.com/images/products/5/51/20157/logo_peq_msfs_BOG_copia.png",
-        "image_checked": true,
-        "comparison": "incomparable",
-        "server_version": "2.12",
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
         "version_state": "À vérifier"
       }
     ],
@@ -736,12 +766,12 @@
       {
         "publisher": "erwang",
         "installed": "1.1.1",
-        "url": "https://secure.simmarket.com/sky-additions-cayenne-flix-bou-airport-soca-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/f/f5/19207/affiche.png",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.1.1",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "SLHSIMDESIGNS",
@@ -749,9 +779,9 @@
         "url": "https://contrail.shop/products/slhsimdesigns-soca-cayenne-felix-eboue-msfs2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_6c674626-5a58-4613-a994-9244e18e925f_1200x1200.webp?v=1734207941",
         "image_checked": true,
-        "comparison": "update",
+        "comparison": "",
         "server_version": "1.1.0",
-        "version_state": "Mise à jour disponible"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -776,12 +806,12 @@
       {
         "publisher": "Freeware",
         "installed": "1.1.1",
-        "url": "https://secure.simmarket.com/tropicalsim-2-montevideo-carrasco-intl-sumu-msfs2024.phtml",
-        "image": "https://secure.simmarket.com/images/products/8/83/21159/SUMUcapa_model_msfs110a.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.1.1",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -809,9 +839,9 @@
         "url": "https://contrail.shop/products/wf-scenery-studio-vhhh-hong-kong-international-msfs2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_4451a4c3-3381-43f5-be86-484abc39957e_1200x1200.webp?v=1733860388",
         "image_checked": true,
-        "comparison": "update",
+        "comparison": "",
         "server_version": "1.1.0",
-        "version_state": "Mise à jour disponible"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -866,12 +896,12 @@
       {
         "publisher": "FeelThere",
         "installed": "1.0.0",
-        "url": "https://secure.simmarket.com/feelthere-vidp-delhi-intl.-airport-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/1/11/18283/simmarket-vidpmsfs.jpeg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.0.0",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -916,12 +946,12 @@
       {
         "publisher": "FSDG",
         "installed": "1.1.0",
-        "url": "https://secure.simmarket.com/fsdg-maldives-vrmm-mal-atolls-bundle-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/a/ab/19271/simmarket_PI_BigPack1.jpg",
-        "image_checked": true,
-        "comparison": "update",
-        "server_version": "1.2",
-        "version_state": "Mise à jour disponible"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "VueloSimple",
@@ -946,12 +976,12 @@
       {
         "publisher": "Cloudsurf Asia Simulations",
         "installed": "1.0.2",
-        "url": "https://secure.simmarket.com/cloudsurf-asia-simulations-wsss-singapore-changi-airport-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/e/ef/14445/SIMMARKET.jpg",
-        "image_checked": true,
-        "comparison": "update",
-        "server_version": "1.7.0",
-        "version_state": "Mise à jour disponible"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "imaginesim",
@@ -996,12 +1026,12 @@
       {
         "publisher": "My Company",
         "installed": "1.3.0",
-        "url": "https://secure.simmarket.com/mfsg-bandaranaike-vcbi-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/7/77/17077/product.jpg",
-        "image_checked": true,
-        "comparison": "update",
-        "server_version": "1.3.1",
-        "version_state": "Mise à jour disponible"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -1235,9 +1265,9 @@
         "url": "https://contrail.shop/products/egcc-manchester-airport",
         "image": "https://contrail.shop/cdn/shop/products/thumb_a3ceaa8e-7e82-4fa6-9898-06e308c9264d_1200x1200.jpg?v=1674666915",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.2.0",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       },
       {
         "publisher": "TAIMODELS",
@@ -1265,9 +1295,9 @@
         "url": "https://contrail.shop/products/eggp-liverpool-john-lennon-airport",
         "image": "https://contrail.shop/cdn/shop/products/thumb_7cce8b0b-a451-4884-8971-df00701dd622_1200x1200.jpg?v=1674664969",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.5.0",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       },
       {
         "publisher": "inibuilds",
@@ -1325,9 +1355,9 @@
         "url": "https://contrail.shop/products/lows-salzburg-airport",
         "image": "https://contrail.shop/cdn/shop/products/thumb_8e4fac6e-aa8d-4497-afd1-5a3ddacff502_1200x1200.jpg?v=1674664988",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.2.1",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       },
       {
         "publisher": "RDPresets",
@@ -1351,13 +1381,13 @@
     "scenes": [
       {
         "publisher": "Gaya Simulations",
-        "installed": "1.0.0",
+        "installed": "1.0.1",
         "url": "https://contrail.shop/products/gaya-loww-vienna-international-airport-msfs-2024",
         "image": "https://contrail.shop/cdn/shop/files/LOWW_MSFS2024_35_1200x1200.png?v=1795714438",
         "image_checked": true,
-        "comparison": "update",
+        "comparison": "equal",
         "server_version": "1.0.1",
-        "version_state": "Mise à jour disponible"
+        "version_state": "À jour"
       },
       {
         "publisher": "Gaya Simulations",
@@ -1365,9 +1395,9 @@
         "url": "https://contrail.shop/products/gaya-loww-vienna-intl-airport-msfs2020",
         "image": "",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "2.0.1",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -1382,12 +1412,12 @@
       {
         "publisher": "Kiss Simulation",
         "installed": "2.0.3",
-        "url": "https://secure.simmarket.com/kiss-simulation-lqsa-sarajevo-intl.-airport-msfs24.phtml",
-        "image": "https://secure.simmarket.com/images/products/9/98/20866/LQSA_MAINPAGE.png",
-        "image_checked": true,
-        "comparison": "update",
-        "server_version": "2.0.4",
-        "version_state": "Mise à jour disponible"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "MXI Design",
@@ -1412,12 +1442,12 @@
       {
         "publisher": "Afl0Sim",
         "installed": "1.0.0",
-        "url": "https://secure.simmarket.com/aflosim-lbsf-sofia-airport-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/1/16/18106/cover_282_MSFS2020.png",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.0",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "Fly 2 High",
@@ -1515,9 +1545,9 @@
         "url": "https://contrail.shop/products/taimodels-ekbi-billund-airport-msfs2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/ekbi_thumb_f6a6e5fa-4ac0-4667-924c-e7d4ea99fa25_1200x1200.png?v=1788988762",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.0.0",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -1545,9 +1575,9 @@
         "url": "https://contrail.shop/products/gcts-tenerife-south-airport",
         "image": "https://contrail.shop/cdn/shop/products/thumb_e8525d76-9dfb-42ea-a2f3-1e64174838a9_1200x1200.jpg?v=1674667936",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.4.0",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",
@@ -1592,12 +1622,12 @@
       {
         "publisher": "© lucio sergio barelli",
         "installed": "1.0.0",
-        "url": "https://secure.simmarket.com/barelli-msfs-addon-malaga-costa-del-sol-lemg_msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/9/96/18021/Logo.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.0",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "MK-STUDIOS",
@@ -1652,32 +1682,32 @@
       {
         "publisher": "France VFR",
         "installed": "1.1.0",
-        "url": "https://secure.simmarket.com/france-vfr-lfkc-calvi-sainte-catherine-msfs2420.phtml",
-        "image": "https://secure.simmarket.com/images/products/e/e2/19709/APTLFKCMSFS_thumbnail.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.10",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "FSX3D",
         "installed": "1.6.0",
-        "url": "https://secure.simmarket.com/fsx3d-calvi-st-catherine-airport-lfkc-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/4/4c/13862/FSX3D_LOGO_LFKC_MSFS_2___1.jpg",
-        "image_checked": true,
-        "comparison": "source_older",
-        "server_version": "1.5",
-        "version_state": "Version installée plus récente"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "Vref Simulations",
         "installed": "2.0.0",
-        "url": "https://secure.simmarket.com/vref-simulations-lfkc-calvi-st.catherine-airport-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/d/d8/14812/logo1.png",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "2.0",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -1692,12 +1722,12 @@
       {
         "publisher": "France VFR",
         "installed": "1.0.1",
-        "url": "https://secure.simmarket.com/france-vfr-lfkj-ajaccio-msfs2420.phtml",
-        "image": "https://secure.simmarket.com/images/products/1/1f/20541/APTLFKJMSFS_thumbnail.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.01",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "Pilot Experience Sim",
@@ -1738,12 +1768,12 @@
       {
         "publisher": "France VFR",
         "installed": "1.3.0",
-        "url": "https://secure.simmarket.com/france-vfr-lflb-chambery-aix-les-bains-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/a/a9/16796/APTLFLBMSFS_thumbnail.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.30",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "MXI Design",
@@ -1778,12 +1808,12 @@
       {
         "publisher": "France VFR",
         "installed": "1.3.0",
-        "url": "https://secure.simmarket.com/france-vfr-lfmp-perpignan-rivesaltes-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/9/9a/16799/APTLFMPMSFS_thumbnail.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.30",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -1808,12 +1838,12 @@
       {
         "publisher": "FSX3D",
         "installed": "1.1.0",
-        "url": "https://secure.simmarket.com/fsx3d-mont-dauphin-saint-crepin-lfnc-msfs24.phtml",
-        "image": "https://secure.simmarket.com/images/products/d/d6/20816/FSX3D_LOGO_LFNC_MSFS_2024.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.1",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -1838,12 +1868,12 @@
       {
         "publisher": "France VFR",
         "installed": "1.6.0",
-        "url": "https://secure.simmarket.com/france-vfr-lfqq-lille-lesquin-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/7/70/16798/APTLFQQMSFS_thumbnail.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.60",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -1858,12 +1888,12 @@
       {
         "publisher": "France VFR",
         "installed": "1.3.3",
-        "url": "https://secure.simmarket.com/france-vfr-lfrb-brest-bretagne-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/d/df/15152/APTLFRBMSFS_thumbnail.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.33",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "Pilot Experience Sim",
@@ -1898,12 +1928,12 @@
       {
         "publisher": "France VFR",
         "installed": "1.1.0",
-        "url": "https://secure.simmarket.com/france-vfr-lfrk-caen-carpiquet-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/f/fd/17237/APTLFRKMSFS_thumbnail.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.10",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "supersonic",
@@ -1928,22 +1958,22 @@
       {
         "publisher": "IronSim",
         "installed": "1.1.1",
-        "url": "https://secure.simmarket.com/ironsim-kalymnos-airport-lgky-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/4/45/13815/LGKY_logo_MSFS.png",
-        "image_checked": true,
-        "comparison": "source_older",
-        "server_version": "1.0.0",
-        "version_state": "Version installée plus récente"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "MM SIMULATIONS",
         "installed": "1.1.0",
-        "url": "https://secure.simmarket.com/mm-simulations-lgky-kalymnos-airport-msfs2024.phtml",
-        "image": "https://secure.simmarket.com/images/products/9/9b/21368/simMarket_cover-LGKY.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.1.0",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -1998,12 +2028,12 @@
       {
         "publisher": "mxidesign",
         "installed": "1.0.0",
-        "url": "https://secure.simmarket.com/mxi-design-lgza-zakynthos-int-airport-msfs-2024.phtml",
-        "image": "https://secure.simmarket.com/images/products/0/08/21292/lgzacover.png",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.0",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -2028,12 +2058,12 @@
       {
         "publisher": "SuperSonic",
         "installed": "1.1.0",
-        "url": "https://secure.simmarket.com/supersonic-libd-bari-karol-wojtyla-airport-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/b/b9/16904/LIBD_Logo.png",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.1",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -2068,12 +2098,12 @@
       {
         "publisher": "© lucio sergio barelli",
         "installed": "2.1.0",
-        "url": "https://secure.simmarket.com/barelli-msfs-addon-venezia-lipz-intl-airport-msfs24.phtml",
-        "image": "https://secure.simmarket.com/images/products/1/11/19869/Logo.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "2.1",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "BEAUTIFUL MODEL of the WORLD",
@@ -2081,7 +2111,7 @@
         "url": "https://beautifulmodelworld.com/",
         "image": "",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "incomparable",
         "server_version": "4.2.2",
         "version_state": "À vérifier"
       }
@@ -2098,22 +2128,22 @@
       {
         "publisher": "JustSim",
         "installed": "1.0.1",
-        "url": "https://secure.simmarket.com/justsim-riga-latvia-evra-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/f/f2/14849/for_cover_edds_evra.jpg",
-        "image_checked": true,
-        "comparison": "update",
-        "server_version": "1.1",
-        "version_state": "Mise à jour disponible"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "Lisium",
         "installed": "1.5.0",
-        "url": "https://secure.simmarket.com/lisium-evra-riga-international.phtml",
-        "image": "https://secure.simmarket.com/images/products/c/cd/19812/SCREEN_SIMMARKET.png",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.5",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Lisium",
@@ -2149,12 +2179,12 @@
       {
         "publisher": "Lisium",
         "installed": "1.1.0",
-        "url": "https://secure.simmarket.com/lisium-eyvi-vilnius-msfs2024.phtml",
-        "image": "https://secure.simmarket.com/images/products/5/57/20574/VNOLOGOSIMMARKET.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.1.0",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "M'M SIMULATIONS",
@@ -2189,12 +2219,12 @@
       {
         "publisher": "JustSim",
         "installed": "1.4.3",
-        "url": "https://secure.simmarket.com/justsim-ellx-luxemburg-airport-ng-series-msfs24.phtml",
-        "image": "https://secure.simmarket.com/images/products/b/b6/20247/cover_ellx_24.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.4.3",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -2265,12 +2295,12 @@
       {
         "publisher": "Salvuz",
         "installed": "2.0.3",
-        "url": "https://secure.simmarket.com/salvuz-enbr-bergen-flesland-airport-msfs24.phtml",
-        "image": "https://secure.simmarket.com/images/products/5/5e/19842/Testo_del_paragrafo.png",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "2.0.3",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -2345,22 +2375,22 @@
       {
         "publisher": "Drzewiecki Design",
         "installed": "1.3.0",
-        "url": "https://secure.simmarket.com/drzewiecki-design-epwr-wroclaw-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/5/5a/18324/EPWR_MSFS_ICON.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.3",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "FL2",
         "installed": "2.1.0",
-        "url": "https://secure.simmarket.com/fly-2-high-epwr-copernicus-airport-wroclaw-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/3/37/17014/EPWR_COVER.png",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "2.1.0",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -2418,9 +2448,9 @@
         "url": "https://contrail.shop/products/lkpr-prague-airport-msfs",
         "image": "https://contrail.shop/cdn/shop/products/thumb_e097aa56-30ab-4889-8dab-c85926625985_1200x1200.jpg?v=1674668259",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.0.4",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",
@@ -2465,12 +2495,12 @@
       {
         "publisher": "AG Sim",
         "installed": "1.6.0",
-        "url": "https://secure.simmarket.com/ag-sim-wangen-lachen-airfield-lspv-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/9/90/15473/logosimmarket2.png",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.6",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "Anton Schoenenberger",
@@ -2495,12 +2525,12 @@
       {
         "publisher": "AG Sim",
         "installed": "1.5.0",
-        "url": "https://secure.simmarket.com/ag-sim-bad-ragaz-airfield-lsze-switzerland-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/2/24/16165/simmarket.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "1.5",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "Anton Schoenenberger",
@@ -2631,12 +2661,12 @@
       {
         "publisher": "MFSG",
         "installed": "2.4.1",
-        "url": "https://secure.simmarket.com/mfsg-bahrain-intl-obbi-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/3/38/18494/product.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "2.4.1",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       },
       {
         "publisher": "Taym",
@@ -2661,11 +2691,11 @@
       {
         "publisher": "MFSG",
         "installed": "1.0.0",
-        "url": "https://secure.simmarket.com/mfsg-perth-intl-ypph-msfs.phtml",
-        "image": "https://secure.simmarket.com/images/products/0/0d/19168/product_ypph.jpg",
-        "image_checked": true,
-        "comparison": "incomparable",
-        "server_version": "2.4.2",
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
         "version_state": "À vérifier"
       },
       {
@@ -2701,12 +2731,12 @@
       {
         "publisher": "sierrasim",
         "installed": "2.1.1",
-        "url": "https://secure.simmarket.com/sierrasim-simulation-la-tontouta-intl.-airport-nwww-msfs24.phtml",
-        "image": "https://secure.simmarket.com/images/products/6/61/20188/PORTADA_NWWW_MSFS2024.jpg",
-        "image_checked": true,
-        "comparison": "equal",
-        "server_version": "2.1.1",
-        "version_state": "À jour"
+        "url": "",
+        "image": "",
+        "image_checked": false,
+        "comparison": "",
+        "server_version": "",
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
