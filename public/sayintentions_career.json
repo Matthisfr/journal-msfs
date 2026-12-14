@@ -14,7 +14,7 @@
     {
       "id": "IFR-884918847",
       "aircraft": "F-FENX",
-      "when": "10 hours ago",
+      "when": "15 hours ago",
       "origin": "KORD",
       "destination": "KJFK",
       "rules": "IFR",
@@ -23,7 +23,7 @@
     {
       "id": "IFR-884915878",
       "aircraft": "F-FENX",
-      "when": "13 hours ago",
+      "when": "18 hours ago",
       "origin": "ENBR",
       "destination": "EDDN",
       "rules": "IFR",
@@ -102,7 +102,7 @@
       "duration": "1h 31m"
     }
   ],
-  "flights_checked_at": "2026-12-14T19:02:49.824406+00:00",
-  "verified_at": "2026-12-14T19:02:49.824406+00:00",
-  "checked_at": "2026-12-14T19:02:49.824406+00:00"
+  "flights_checked_at": "2026-12-14T23:40:56.696304+00:00",
+  "verified_at": "2026-12-14T23:40:56.696304+00:00",
+  "checked_at": "2026-12-14T23:40:56.696304+00:00"
 }
