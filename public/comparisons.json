@@ -519,9 +519,9 @@
         "url": "https://contrail.shop/products/flightbeam-jetstream-kphx-phoenix-sky-harbor-airport-msfs-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_cae6cd8c-fc19-4d95-b62b-5c7ebd7c69ee_1200x1200.jpg?v=1796332173",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.0.0",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       },
       {
         "publisher": "Glideslope Pro",
@@ -549,9 +549,9 @@
         "url": "https://contrail.shop/products/dreamflight-kpvd-providence-airport-msfs-2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_7839d334-0e6b-457d-8041-be3f054de806_1200x1200.jpg?v=1763072048",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.0.0",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       },
       {
         "publisher": "FL2",
@@ -779,9 +779,9 @@
         "url": "https://contrail.shop/products/slhsimdesigns-soca-cayenne-felix-eboue-msfs2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_6c674626-5a58-4613-a994-9244e18e925f_1200x1200.webp?v=1734207941",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "update",
         "server_version": "1.1.0",
-        "version_state": "À vérifier"
+        "version_state": "Mise à jour disponible"
       }
     ],
     "winner": "Non déterminé",
@@ -1275,9 +1275,9 @@
         "url": "https://secure.simmarket.com/taimodels-manchester-intl-airport-msfs.phtml",
         "image": "https://secure.simmarket.com/images/products/e/e5/18837/EGCC.png",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.8",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -2348,9 +2348,9 @@
         "url": "https://contrail.shop/products/drzewiecki-epsc-szczecin-airport-msfs-2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_d39ca6fe-6cdf-4838-89a3-311f1b0a30ae_1200x1200.jpg?v=1774897623",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.0.0",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       },
       {
         "publisher": "Papa Delta Studio",
@@ -2448,9 +2448,9 @@
         "url": "https://contrail.shop/products/lkpr-prague-airport-msfs",
         "image": "https://contrail.shop/cdn/shop/products/thumb_e097aa56-30ab-4889-8dab-c85926625985_1200x1200.jpg?v=1674668259",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.0.4",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",
