@@ -1,52 +1,14 @@
 {
   "edition": "2026-12-16",
-  "last_run": "2026-12-16T02:13:17.112422+00:00",
-  "weather_checked_at": "2026-12-16T02:13:17.112422+00:00",
-  "news_checked_at": "2026-12-16T02:13:17.112422+00:00",
+  "last_run": "2026-12-16T03:07:13.016576+00:00",
+  "weather_checked_at": "2026-12-16T03:07:13.016576+00:00",
+  "news_checked_at": "2026-12-16T03:07:13.016576+00:00",
   "weather": [
-    {
-      "icao": "ENGM",
-      "name": "Aerosoft Oslo Airport",
-      "observed_at": "2026-12-16T01:50:00+00:00",
-      "raw": "METAR ENGM 160150Z VRB01KT 1000 0800NE R19R/1200N R01R/P2000N R19L/1000N R01L/1300U -FZRA FZFG BKN002 M02/M03 Q1007",
-      "score": 157,
-      "summary": "brouillard, visibilité < 1 SM, précipitations",
-      "icon": "🌫️",
-      "phenomenon": "Brouillard",
-      "level": "Très dégradé",
-      "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF COR ENGM 152300Z 1600/1624 18005KT 9999 FEW002 PROB40 1601/1603 FZRA BECMG 1602/1604 2000 DZRA BR OVC003 BECMG 1605/1607 0300 FG VV002 PROB40 1610/1620 9999 NSW SCT002"
-    },
-    {
-      "icao": "KBDL",
-      "name": "KBDL Bradley Int'l",
-      "observed_at": "2026-12-16T01:51:00+00:00",
-      "raw": "METAR KBDL 160151Z 16007KT 1/2SM R06/2800V4000FT -RA FG VV002 14/14 A2954 RMK AO2 TWR VIS 3/4 RAB45 SLP004 PCPN VRY LGT P0001 T01440144",
-      "score": 157,
-      "summary": "brouillard, visibilité < 1 SM, précipitations",
-      "icon": "🌫️",
-      "phenomenon": "Brouillard",
-      "level": "Très dégradé",
-      "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF KBDL 152330Z 1600/1706 17005KT 5SM BR OVC004 FM160100 17005KT 1SM -RA BR OVC004 TEMPO 1601/1605 1/2SM FG OVC002 FM160800 33007KT 4SM BR BKN008 FM161300 33006KT 6SM -SHRA BR BKN010 FM161700 30014G22KT P6SM -SHRA BKN015 FM162200 28016G30KT P6SM BKN050"
-    },
-    {
-      "icao": "KHVN",
-      "name": "KHVN NEW HAVEN AIRPORT",
-      "observed_at": "2026-12-16T02:02:00+00:00",
-      "raw": "SPECI KHVN 160202Z 16007KT 1/2SM R02/4000V6000FT FG VV002 13/13 A2955 RMK AO2 RAE0155 P0000 T01330128",
-      "score": 157,
-      "summary": "brouillard, visibilité < 1 SM, précipitations",
-      "icon": "🌫️",
-      "phenomenon": "Brouillard",
-      "level": "Très dégradé",
-      "source_url": "https://aviationweather.gov/"
-    },
     {
       "icao": "EDDM",
       "name": "sim-wings Munich",
-      "observed_at": "2026-12-16T01:50:00+00:00",
-      "raw": "METAR EDDM 160150Z AUTO VRB01KT 0600 0300 R26R/0700U R26L/1900N FZFG VV004 M02/M02 Q1027 NOSIG",
+      "observed_at": "2026-12-16T02:50:00+00:00",
+      "raw": "METAR EDDM 160250Z AUTO VRB01KT 0700 0550 R26R/1000N R26L/1000D FZFG VV003 M02/M02 Q1027 NOSIG",
       "score": 145,
       "summary": "brouillard, visibilité < 1 SM",
       "icon": "🌫️",
@@ -58,8 +20,8 @@
     {
       "icao": "EDDS",
       "name": "EDDS Stuttgart Airport",
-      "observed_at": "2026-12-16T01:50:00+00:00",
-      "raw": "METAR EDDS 160150Z AUTO 00000KT 0800 0450 R25/0650U FZFG VV007 M00/M00 Q1026",
+      "observed_at": "2026-12-16T02:50:00+00:00",
+      "raw": "METAR EDDS 160250Z AUTO VRB01KT 0350 0300 R25/0900D FZFG VV008 M00/M01 Q1026",
       "score": 145,
       "summary": "brouillard, visibilité < 1 SM",
       "icon": "🌫️",
@@ -67,6 +29,32 @@
       "level": "Très dégradé",
       "source_url": "https://aviationweather.gov/",
       "taf_raw": "TAF EDDS 152300Z 1600/1624 VRB03KT CAVOK TEMPO 1600/1610 0500 FZFG BKN001"
+    },
+    {
+      "icao": "ESOW",
+      "name": "ESOW Stockholm Vasteras Airport",
+      "observed_at": "2026-12-16T02:50:00+00:00",
+      "raw": "METAR ESOW 160250Z AUTO 19005KT 0300 R01/1100N R19/1200N FG OVC001/// 02/02 Q1011",
+      "score": 145,
+      "summary": "brouillard, visibilité < 1 SM",
+      "icon": "🌫️",
+      "phenomenon": "Brouillard",
+      "level": "Très dégradé",
+      "source_url": "https://aviationweather.gov/",
+      "taf_raw": "TAF ESOW 151130Z 1512/1516 18010KT 9000 -SN SCT005 BKN015 TEMPO 1512/1514 4000 -FZRA BKN004 BECMG 1514/1515 4000 BR OVC004 BECMG 1515/1516 1200 BCFG"
+    },
+    {
+      "icao": "ESSA",
+      "name": "ESSA Stockholm-Arlanda Airport",
+      "observed_at": "2026-12-16T02:50:00+00:00",
+      "raw": "METAR ESSA 160250Z 23008KT 0400 R01L/1400N R19R/1400N R01R/1300N R19L/1600N FZFG VV002 M00/M00 Q1011 NOSIG",
+      "score": 145,
+      "summary": "brouillard, visibilité < 1 SM",
+      "icon": "🌫️",
+      "phenomenon": "Brouillard",
+      "level": "Très dégradé",
+      "source_url": "https://aviationweather.gov/",
+      "taf_raw": "TAF ESSA 160230Z 1603/1703 23010KT 0300 FZFG OVC003 TEMPO 1603/1606 3000 BR BKN005 BECMG 1606/1608 17006KT 2500 -RA BKN005 TEMPO 1608/1703 4000 RA BR BKN002"
     },
     {
       "icao": "FKYS",
@@ -84,8 +72,8 @@
     {
       "icao": "KPWM",
       "name": "AeroDesigns - KPWM Portland Jetport",
-      "observed_at": "2026-12-16T01:51:00+00:00",
-      "raw": "METAR KPWM 160151Z 20006KT 1/2SM FG VV002 13/13 A2956 RMK AO2 SLP008 T01280128",
+      "observed_at": "2026-12-16T02:51:00+00:00",
+      "raw": "METAR KPWM 160251Z 16005KT 1/2SM FG VV002 12/12 A2956 RMK AO2 SLP010 T01170117 55006",
       "score": 145,
       "summary": "brouillard, visibilité < 1 SM",
       "icon": "🌫️",
@@ -97,8 +85,8 @@
     {
       "icao": "LDZA",
       "name": "Zagreb Airport / MZLZ - Franjo Tudjman",
-      "observed_at": "2026-12-16T02:00:00+00:00",
-      "raw": "METAR LDZA 160200Z 22002KT 0200 R04/0450 R22/P2000 FZFG VV001 M02/M03 Q1032 NOSIG",
+      "observed_at": "2026-12-16T03:00:00+00:00",
+      "raw": "METAR LDZA 160300Z 20003KT 0600 R04/1800 R22/1900 FZFG VV001 M02/M03 Q1031 BECMG 0200",
       "score": 145,
       "summary": "brouillard, visibilité < 1 SM",
       "icon": "🌫️",
@@ -110,34 +98,47 @@
     {
       "icao": "LFLB",
       "name": "LFLB Chambéry Savoie Mont-Blanc Airport",
-      "observed_at": "2026-12-16T02:00:00+00:00",
-      "raw": "METAR LFLB 160200Z AUTO 16004KT 0450 R18/0550N R36/0600N FG VV/// 03/03 Q1030",
+      "observed_at": "2026-12-16T03:00:00+00:00",
+      "raw": "METAR LFLB 160300Z AUTO VRB02KT 0550 0500 R18/0650D R36/0800N FG VV/// 02/02 Q1030 NOSIG",
       "score": 145,
       "summary": "brouillard, visibilité < 1 SM",
       "icon": "🌫️",
       "phenomenon": "Brouillard",
       "level": "Très dégradé",
       "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF LFLB 151400Z 1515/1615 VRB03KT CAVOK BECMG 1516/1518 3000 BR BKN003 TEMPO 1517/1610 0500 FG VV/// BECMG 1610/1612 CAVOK"
+      "taf_raw": "TAF LFLB 160200Z 1603/1703 VRB03KT 6000 BKN004 TEMPO 1603/1610 0400 FG VV/// TEMPO 1612/1618 NSC PROB40 1612/1617 CAVOK TEMPO 1619/1703 0400 FG VV///"
     },
     {
-      "icao": "LFLL",
-      "name": "LFLL Lyon Airport",
-      "observed_at": "2026-12-16T02:00:00+00:00",
-      "raw": "METAR LFLL 160200Z VRB03KT 0650 0300N R35L/0650N R17R/0375N R35R/0750N R17L/0900D FG NSC 01/01 Q1028 NOSIG",
+      "icao": "LFST",
+      "name": "LFST Strasbourg-Entzheim Airport",
+      "observed_at": "2026-12-16T03:00:00+00:00",
+      "raw": "METAR LFST 160300Z AUTO 21002KT 0650 0550NE R23/0800U R05/0800U FG VV/// 02/01 Q1028 TEMPO 0300 FG VV///",
       "score": 145,
       "summary": "brouillard, visibilité < 1 SM",
       "icon": "🌫️",
       "phenomenon": "Brouillard",
       "level": "Très dégradé",
       "source_url": "https://aviationweather.gov/",
-      "taf_raw": "TAF AMD LFLL 160042Z 1600/1706 15005KT 6000 NSC PROB40 TEMPO 1600/1605 VRB02KT 0600 FG BECMG 1605/1607 18015KT CAVOK TEMPO 1612/1703 18020G30KT"
+      "taf_raw": "TAF LFST 152300Z 1600/1624 20003KT 6000 NSC BECMG 1600/1601 3000 BR OVC003 TEMPO 1601/1612 0300 FG VV/// TEMPO 1613/1617 6000 NSW FEW003 TEMPO 1621/1624 0300 FG VV///"
+    },
+    {
+      "icao": "LHBP",
+      "name": "LHBP Budapest Airport",
+      "observed_at": "2026-12-16T03:00:00+00:00",
+      "raw": "METAR LHBP 160300Z 09003KT 0500 R13R/0650N R13L/0650N FG VV002 03/03 Q1031 NOSIG",
+      "score": 145,
+      "summary": "brouillard, visibilité < 1 SM",
+      "icon": "🌫️",
+      "phenomenon": "Brouillard",
+      "level": "Très dégradé",
+      "source_url": "https://aviationweather.gov/",
+      "taf_raw": "TAF LHBP 152315Z 1600/1624 15004KT 3500 BR OVC005 TEMPO 1600/1610 0500 DZ FG VV001 TEMPO 1610/1617 7000 NSW PROB30 TEMPO 1610/1617 SCT008 BECMG 1614/1617 09006KT TEMPO 1617/1624 0500 -DZ FG VV001"
     }
   ],
   "weather_coverage": {
     "eligible": 504,
-    "received": 426,
-    "fresh": 426
+    "received": 428,
+    "fresh": 428
   },
   "news": [
     {
@@ -150,7 +151,7 @@
       "url": "https://fselite.net/content/fsltl-launches-useful-new-installer/",
       "summary": "15 décembre 2026 - FSLTL lance son propre programme d'installation, rendant l'installation et les futures mises à jour plus faciles et plus rapides. Actualités MSFS MSFS 2024 var HYVOR_TALK_WEBSITE = 3490 ; window.addEventListener('load', function() { hyvorTalkCommentCounts.load({ \"website-id\": HYVOR_TALK_WEBSITE, }) });",
       "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
-      "new": true
+      "new": false
     },
     {
       "id": "msfs_fselite_news-content-flightcontrolreplay-6-december-update-improves-third-party-aircraft-support",
@@ -293,7 +294,7 @@
       "date": "2026-12-10",
       "source": "Forum officiel Microsoft Flight Simulator",
       "url": "https://forums.flightsimulator.com/t/blog-weekly-briefing-for-2026-12-10/782701",
-      "summary": "Le dernier briefing hebdomadaire est maintenant disponible ! Lisez la suite pour plus d'informations sur : Les versions Expert Series 03 d'Embraer Praetor 600 SU17 (MSFS 2020) et SU7.3 (MSFS 2024) sortent des gagnants du concours de capture d'écran d'extension Dune Ornithopter Et plus encore !…",
+      "summary": "Le dernier briefing hebdomadaire est maintenant disponible ! Lisez la suite pour plus d'informations sur : Les versions Expert Series 03 d'Embraer Praetor 600 SU17 (MSFS 2020) et SU7.3 (MSFS 2024) sortent des gagnants du concours de capture d'écran Dune Ornithopter Expansion Et plus encore !…",
       "impact": "Consulter la publication officielle pour les détails et la compatibilité avec les add-ons.",
       "new": false
     },
@@ -348,7 +349,7 @@
       "date": "2026-12-09",
       "source": "Forum officiel Microsoft Flight Simulator",
       "url": "https://forums.flightsimulator.com/t/release-notes-microsoft-flight-simulator-2024-sim-update-7-3-1-9-36-0/782559",
-      "summary": "NOTES DE VERSION Sim Update 7.3 - 1.9.36.0 Si vous jouez sur PC, des packages obsolètes dans votre dossier de communauté peuvent avoir un impact inattendu sur les performances et le comportement du titre. Si vous souffrez de problèmes de stabilité ou de chargement long…",
+      "summary": "NOTES DE VERIFICATION Sim Update 7.3 - 1.9.36.0 Si vous jouez sur PC, des packages obsolètes dans votre dossier de communauté peuvent avoir un impact inattendu sur les performances et le comportement du titre. Si vous souffrez de problèmes de stabilité ou de chargement long…",
       "impact": "Consulter la publication officielle pour les détails et la compatibilité avec les add-ons.",
       "new": false
     },
@@ -471,7 +472,7 @@
       "date": "2026-12-08",
       "source": "FSElite — MSFS",
       "url": "https://fselite.net/content/beyondatc-leaves-early-access-on-14-december/",
-      "summary": "08 décembre 2026 – BeyondATC 1.0 apporte la gestion VFR et d'urgence à la version principale, avec des raccourcis d'arrivée et des mises en attente pour les pilotes IFR. Actualités MSFS MSFS 2024 XPL11 XPL12 Suivant » 1 à 15 messages sur 193 .cls-1{fill:#f57f20;}.cls-1,.cls-2{Stroke-width:0px;}.cls-2{fill:#103a5e;} Célébration de la simulation de vol depuis 2016. © FSElite Me",
+      "summary": "08 décembre 2026 – BeyondATC 1.0 apporte le VFR et la gestion d'urgence à la version principale, avec des raccourcis d'arrivée et des mises en attente pour les pilotes IFR. Actualités MSFS MSFS 2024 XPL11 XPL12 Suivant » 1 à 15 messages sur 193 .cls-1{fill:#f57f20;}.cls-1,.cls-2{Stroke-width:0px;}.cls-2{fill:#103a5e;} Célébration de la simulation de vol depuis 2016. © FSElite Me",
       "impact": "Vérifier l'annonce auprès de FSDreamTeam avant de conclure à une nouvelle version.",
       "new": false
     },
@@ -600,45 +601,45 @@
   ],
   "note": "Collecte quotidienne automatique : METAR/TAF NOAA, flux officiel MSFS, versions GitHub publiées, audit des scènes répertoriées, extraction des versions des boutiques publiques reconnues et surveillance des sites publics. Les versions non publiées ou inaccessibles restent UNKNOWN ; une page modifiée n’est pas une mise à jour confirmée.",
   "version_coverage": {
-    "verified_today": 243,
+    "verified_today": 240,
     "eligible": 317,
-    "unavailable": 32,
+    "unavailable": 36,
     "no_version": 12,
     "inconsistent": 9,
     "not_automatable": 1,
     "no_source": 284,
-    "source_older": 22,
+    "source_older": 21,
     "total_checked": 603,
     "with_source": 318,
     "missing_source": 285,
-    "updates_confirmed": 14,
+    "updates_confirmed": 12,
     "inventory_total": 603,
     "official_url_known": 318,
     "without_official_url": 285,
     "manual_source": 1,
-    "unverified": 360,
-    "audited_at": "2026-12-16T02:13:17.112422+00:00"
+    "unverified": 363,
+    "audited_at": "2026-12-16T03:07:13.016576+00:00"
   },
-  "versions_checked_at": "2026-12-16T02:13:17.112422+00:00",
-  "releases_checked_at": "2026-12-16T02:13:17.112422+00:00",
+  "versions_checked_at": "2026-12-16T03:07:13.016576+00:00",
+  "releases_checked_at": "2026-12-16T03:07:13.016576+00:00",
   "software_coverage": {
     "total": 20,
     "verified": 7,
     "changed": 0,
-    "checked_at": "2026-12-16T02:17:06.374538+00:00",
+    "checked_at": "2026-12-16T03:11:44.746908+00:00",
     "unverified": 13
   },
   "airac_cycle": "2612",
-  "winctrl_airbus_checked_at": "2026-12-16T02:17:14.293442+00:00",
+  "winctrl_airbus_checked_at": "2026-12-16T03:11:52.852673+00:00",
   "version_coverage_previous": {
-    "audited_at": "2026-12-16T01:36:28.107325+00:00",
-    "verified_today": 248,
-    "unverified": 355,
+    "audited_at": "2026-12-16T02:13:17.112422+00:00",
+    "verified_today": 243,
+    "unverified": 360,
     "no_source": 284,
-    "unavailable": 30,
+    "unavailable": 32,
     "no_version": 12,
-    "source_older": 20,
-    "inconsistent": 8,
+    "source_older": 22,
+    "inconsistent": 9,
     "not_automatable": 1,
     "inventory_total": 603
   }

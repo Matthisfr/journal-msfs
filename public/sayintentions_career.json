@@ -14,7 +14,7 @@
     {
       "id": "IFR-884934099",
       "aircraft": "F-FENX",
-      "when": "21 hours ago",
+      "when": "22 hours ago",
       "origin": "KGRR",
       "destination": "KSAV",
       "rules": "IFR",
@@ -102,7 +102,7 @@
       "duration": "1h 53m"
     }
   ],
-  "flights_checked_at": "2026-12-16T02:17:43.358340+00:00",
-  "verified_at": "2026-12-16T02:17:43.358340+00:00",
-  "checked_at": "2026-12-16T02:17:43.358340+00:00"
+  "flights_checked_at": "2026-12-16T03:12:19.590963+00:00",
+  "verified_at": "2026-12-16T03:12:19.590963+00:00",
+  "checked_at": "2026-12-16T03:12:19.590963+00:00"
 }
