@@ -3,18 +3,27 @@
   "profile_url": "https://pilots.sayintentions.ai/u/Mathis",
   "username": "Mathis",
   "rank": "Senior 1st Officer",
-  "flight_hours": 110,
-  "ifr_hours": 108,
+  "flight_hours": 113,
+  "ifr_hours": 111,
   "vfr_hours": 2,
-  "total_flights": 65,
-  "airports_visited": 62,
+  "total_flights": 66,
+  "airports_visited": 64,
   "source": "profil public Gate 404 (navigateur Chromium)",
   "rank_badge": "sayintentions-rank.svg",
   "recent_flights": [
     {
-      "id": "IFR-884918847",
+      "id": "IFR-884934099",
       "aircraft": "F-FENX",
       "when": "19 hours ago",
+      "origin": "KGRR",
+      "destination": "KSAV",
+      "rules": "IFR",
+      "duration": "2h 25m"
+    },
+    {
+      "id": "IFR-884918847",
+      "aircraft": "F-FENX",
+      "when": "yesterday",
       "origin": "KORD",
       "destination": "KJFK",
       "rules": "IFR",
@@ -23,7 +32,7 @@
     {
       "id": "IFR-884915878",
       "aircraft": "F-FENX",
-      "when": "22 hours ago",
+      "when": "yesterday",
       "origin": "ENBR",
       "destination": "EDDN",
       "rules": "IFR",
@@ -41,7 +50,7 @@
     {
       "id": "IFR-884852438",
       "aircraft": "F-FENX",
-      "when": "3 days ago",
+      "when": "4 days ago",
       "origin": "EDDC",
       "destination": "EGLL",
       "rules": "IFR",
@@ -50,7 +59,7 @@
     {
       "id": "IFR-884793726",
       "aircraft": "F-FENX",
-      "when": "6 days ago",
+      "when": "1 week ago",
       "origin": "EDDB",
       "destination": "LIRF",
       "rules": "IFR",
@@ -91,18 +100,9 @@
       "destination": "LFMN",
       "rules": "IFR",
       "duration": "1h 53m"
-    },
-    {
-      "id": "IFR-884556865",
-      "aircraft": "F-FENX",
-      "when": "2 weeks ago",
-      "origin": "LFML",
-      "destination": "LFPO",
-      "rules": "IFR",
-      "duration": "1h 31m"
     }
   ],
-  "flights_checked_at": "2026-12-15T04:03:42.443649+00:00",
-  "verified_at": "2026-12-15T04:03:42.443649+00:00",
-  "checked_at": "2026-12-15T04:03:42.443649+00:00"
+  "flights_checked_at": "2026-12-16T00:37:40.949683+00:00",
+  "verified_at": "2026-12-16T00:37:40.949683+00:00",
+  "checked_at": "2026-12-16T00:37:40.949683+00:00"
 }

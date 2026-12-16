@@ -1,118 +1,58 @@
 {
   "state": "ok",
   "username": "Matthis",
-  "retrieved_at": "2026-12-15T04:03:15.328475+00:00",
+  "retrieved_at": "2026-12-16T00:36:54.550536+00:00",
   "origin": {
-    "icao": "KORD",
-    "name": "CHICAGO O'HARE INTL"
+    "icao": "KGRR",
+    "name": "FORD INTL"
   },
   "destination": {
-    "icao": "KJFK",
-    "name": "JOHN F KENNEDY INTL"
+    "icao": "KSAV",
+    "name": "SAVANNAH/HILTON HEAD INTL"
   },
   "flight_number": "2809",
   "aircraft": "A320",
-  "route": "DCT DUFEE DCT LOGGR DCT HAAKK DCT DOXXY DCT SOSIC DCT JHW Q476 WLKES PUCKY1",
+  "route": "DCT PLAIN DCT OCASE DCT WLLSN DCT TYDOE DCT",
   "altitude": "37000",
-  "enroute_time": "01:33:29",
-  "scheduled_departure": "2026-12-14T15:45:00Z",
-  "scheduled_arrival": "2026-12-14T17:50:00Z",
-  "generated_at": "2026-12-14T15:10:26Z",
+  "enroute_time": "01:57:32",
+  "scheduled_departure": "2026-12-15T12:15:00Z",
+  "scheduled_arrival": "2026-12-15T14:30:00Z",
+  "generated_at": "2026-12-15T11:41:08Z",
   "route_points": [
     {
-      "lat": 42.112472,
-      "lon": -87.063333,
-      "name": "DUFEE"
+      "lat": 41.777753,
+      "lon": -85.206675,
+      "name": "PLAIN"
     },
     {
-      "lat": 42.144325,
-      "lon": -86.111506,
-      "name": "LOGGR"
-    },
-    {
-      "lat": 42.133333,
-      "lon": -85.033333,
-      "name": "HAAKK"
-    },
-    {
-      "lat": 42.1225,
-      "lon": -84.473611,
-      "name": "DOXXY"
-    },
-    {
-      "lat": 42.159838,
-      "lon": -84.140465,
+      "lat": 40.853726,
+      "lon": -84.916625,
       "name": "TOC"
     },
     {
-      "lat": 42.229753,
-      "lon": -83.490828,
-      "name": "SOSIC"
+      "lat": 38.399736,
+      "lon": -84.184811,
+      "name": "OCASE"
     },
     {
-      "lat": 42.188608,
-      "lon": -79.121308,
-      "name": "JHW"
+      "lat": 35.161011,
+      "lon": -82.618164,
+      "name": "WLLSN"
     },
     {
-      "lat": 41.865011,
-      "lon": -77.852606,
-      "name": "HOXIE"
-    },
-    {
-      "lat": 41.785758,
-      "lon": -77.551922,
-      "name": "DMACK"
-    },
-    {
-      "lat": 41.679047,
-      "lon": -77.152756,
-      "name": "STENT"
-    },
-    {
-      "lat": 41.527383,
-      "lon": -76.596494,
-      "name": "MAGIO"
-    },
-    {
-      "lat": 41.276593,
-      "lon": -75.702144,
+      "lat": 33.617787,
+      "lon": -81.914344,
       "name": "TOD"
     },
     {
-      "lat": 41.272936,
-      "lon": -75.689333,
-      "name": "WLKES"
+      "lat": 32.821375,
+      "lon": -81.561636,
+      "name": "TYDOE"
     },
     {
-      "lat": 41.152925,
-      "lon": -75.331408,
-      "name": "JENNO"
-    },
-    {
-      "lat": 41.071189,
-      "lon": -75.089894,
-      "name": "HARTY"
-    },
-    {
-      "lat": 40.995886,
-      "lon": -74.869225,
-      "name": "NWTON"
-    },
-    {
-      "lat": 40.906739,
-      "lon": -74.120856,
-      "name": "PUCKY"
-    },
-    {
-      "lat": 40.783389,
-      "lon": -73.868611,
-      "name": "VADDR"
-    },
-    {
-      "lat": 40.639928,
-      "lon": -73.778692,
-      "name": "KJFK"
+      "lat": 32.127583,
+      "lon": -81.202139,
+      "name": "KSAV"
     }
   ]
 }
