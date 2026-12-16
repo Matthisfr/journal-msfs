@@ -429,9 +429,9 @@
         "url": "https://contrail.shop/products/taimodels-kmci-kansas-city-airport-msfs2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/kmci_thumb_90e6d973-45bc-43ea-b091-3e453939fba0_1200x1200.png?v=1783371517",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.1.0",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       },
       {
         "publisher": "TropicalSim",
@@ -499,9 +499,9 @@
         "url": "https://contrail.shop/products/kmsy-new-orleans-intl",
         "image": "https://contrail.shop/cdn/shop/products/thumb_69b61627-6cc0-4ac0-8216-59293d30783b_1200x1200.jpg?v=1674666388",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.0.7",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -779,9 +779,9 @@
         "url": "https://contrail.shop/products/slhsimdesigns-soca-cayenne-felix-eboue-msfs2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_6c674626-5a58-4613-a994-9244e18e925f_1200x1200.webp?v=1734207941",
         "image_checked": true,
-        "comparison": "update",
+        "comparison": "",
         "server_version": "1.1.0",
-        "version_state": "Mise à jour disponible"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -929,9 +929,9 @@
         "url": "https://contrail.shop/products/taimodels-vobl-kempegowda-airport-msfs2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/vobl_thumb_d35bd6d0-ea45-422e-9379-3e047a4163c3_1200x1200.png?v=1778611821",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.1.0",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -1235,9 +1235,9 @@
         "url": "https://contrail.shop/products/pyreegue-egbb-birmingham-msfs-2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_b0a5d998-f8d1-487b-8ec8-5a04237e8a90_1200x1200.jpg?v=1760431205",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.0.9",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",
@@ -2614,9 +2614,9 @@
         "url": "https://contrail.shop/products/ltbs-dalaman-intl-msfs",
         "image": "https://contrail.shop/cdn/shop/files/thumb_f9e855fc-a33c-4bb4-967a-e719c99211e9_1200x1200.jpg?v=1769416457",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.7.0",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",
