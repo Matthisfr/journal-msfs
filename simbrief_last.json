@@ -1,0 +1,58 @@
+{
+  "state": "ok",
+  "username": "Matthis",
+  "retrieved_at": "2026-12-19T06:03:57.105731+00:00",
+  "origin": {
+    "icao": "KGRR",
+    "name": "FORD INTL"
+  },
+  "destination": {
+    "icao": "KSAV",
+    "name": "SAVANNAH/HILTON HEAD INTL"
+  },
+  "flight_number": "2809",
+  "aircraft": "A320",
+  "route": "DCT PLAIN DCT OCASE DCT WLLSN DCT TYDOE DCT",
+  "altitude": "37000",
+  "enroute_time": "01:57:32",
+  "scheduled_departure": "2026-12-15T12:15:00Z",
+  "scheduled_arrival": "2026-12-15T14:30:00Z",
+  "generated_at": "2026-12-15T11:41:08Z",
+  "route_points": [
+    {
+      "lat": 41.777753,
+      "lon": -85.206675,
+      "name": "PLAIN"
+    },
+    {
+      "lat": 40.853726,
+      "lon": -84.916625,
+      "name": "TOC"
+    },
+    {
+      "lat": 38.399736,
+      "lon": -84.184811,
+      "name": "OCASE"
+    },
+    {
+      "lat": 35.161011,
+      "lon": -82.618164,
+      "name": "WLLSN"
+    },
+    {
+      "lat": 33.617787,
+      "lon": -81.914344,
+      "name": "TOD"
+    },
+    {
+      "lat": 32.821375,
+      "lon": -81.561636,
+      "name": "TYDOE"
+    },
+    {
+      "lat": 32.127583,
+      "lon": -81.202139,
+      "name": "KSAV"
+    }
+  ]
+}
