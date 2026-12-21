@@ -1,58 +1,133 @@
 {
   "state": "ok",
   "username": "Matthis",
-  "retrieved_at": "2026-12-20T06:07:38.766507+00:00",
+  "retrieved_at": "2026-12-21T06:04:40.236184+00:00",
   "origin": {
-    "icao": "KGRR",
-    "name": "FORD INTL"
+    "icao": "CYQB",
+    "name": "JEAN LESAGE INTL"
   },
   "destination": {
-    "icao": "KSAV",
-    "name": "SAVANNAH/HILTON HEAD INTL"
+    "icao": "KIAD",
+    "name": "WASHINGTON DULLES INTL"
   },
   "flight_number": "2809",
   "aircraft": "A320",
-  "route": "DCT PLAIN DCT OCASE DCT WLLSN DCT TYDOE DCT",
-  "altitude": "37000",
-  "enroute_time": "01:57:32",
-  "scheduled_departure": "2026-12-15T12:15:00Z",
-  "scheduled_arrival": "2026-12-15T14:30:00Z",
-  "generated_at": "2026-12-15T11:41:08Z",
+  "route": "DCT PENTU Q824 CATOG DCT EPTUL DCT SYR J59 PSB WAYNZ2",
+  "altitude": "36000",
+  "enroute_time": "01:42:59",
+  "scheduled_departure": "2026-12-20T10:45:00Z",
+  "scheduled_arrival": "2026-12-20T12:50:00Z",
+  "generated_at": "2026-12-20T10:14:43Z",
   "route_points": [
     {
-      "lat": 41.777753,
-      "lon": -85.206675,
-      "name": "PLAIN"
+      "lat": 46.562222,
+      "lon": -71.721667,
+      "name": "PENTU"
     },
     {
-      "lat": 40.853726,
-      "lon": -84.916625,
+      "lat": 46.459872,
+      "lon": -71.909336,
+      "name": "APLAK"
+    },
+    {
+      "lat": 46.074289,
+      "lon": -72.605142,
+      "name": "URVAS"
+    },
+    {
+      "lat": 45.917167,
+      "lon": -72.883758,
+      "name": "CATOG"
+    },
+    {
+      "lat": 45.462296,
+      "lon": -73.442998,
       "name": "TOC"
     },
     {
-      "lat": 38.399736,
-      "lon": -84.184811,
-      "name": "OCASE"
+      "lat": 45.076944,
+      "lon": -73.907222,
+      "name": "EPTUL"
     },
     {
-      "lat": 35.161011,
-      "lon": -82.618164,
-      "name": "WLLSN"
+      "lat": 43.160519,
+      "lon": -76.204558,
+      "name": "SYR"
     },
     {
-      "lat": 33.617787,
-      "lon": -81.914344,
+      "lat": 42.871872,
+      "lon": -76.443075,
+      "name": "AUDIL"
+    },
+    {
+      "lat": 42.657692,
+      "lon": -76.618361,
+      "name": "EXTOL"
+    },
+    {
+      "lat": 42.219733,
+      "lon": -76.972381,
+      "name": "CNTER"
+    },
+    {
+      "lat": 41.372144,
+      "lon": -77.641314,
+      "name": "ZUUCS"
+    },
+    {
+      "lat": 40.96887,
+      "lon": -77.952453,
       "name": "TOD"
     },
     {
-      "lat": 32.821375,
-      "lon": -81.561636,
-      "name": "TYDOE"
+      "lat": 40.916258,
+      "lon": -77.992717,
+      "name": "PSB"
     },
     {
-      "lat": 32.127583,
-      "lon": -81.202139,
-      "name": "KSAV"
+      "lat": 40.51755,
+      "lon": -77.875283,
+      "name": "JARAF"
+    },
+    {
+      "lat": 40.082936,
+      "lon": -77.748892,
+      "name": "PRIVO"
+    },
+    {
+      "lat": 39.914008,
+      "lon": -77.700217,
+      "name": "DAFIX"
+    },
+    {
+      "lat": 39.742383,
+      "lon": -77.651025,
+      "name": "WAYNZ"
+    },
+    {
+      "lat": 39.506831,
+      "lon": -77.596761,
+      "name": "MAPEL"
+    },
+    {
+      "lat": 39.266,
+      "lon": -77.360167,
+      "name": "MOWAT"
+    },
+    {
+      "lat": 39.164333,
+      "lon": -77.357667,
+      "name": "HUSEL"
+    },
+    {
+      "lat": 38.908,
+      "lon": -77.357,
+      "name": "YACKK"
+    },
+    {
+      "lat": 38.947456,
+      "lon": -77.459928,
+      "name": "KIAD"
     }
   ]
 }
