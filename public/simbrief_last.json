@@ -1,7 +1,7 @@
 {
   "state": "ok",
   "username": "Matthis",
-  "retrieved_at": "2026-12-21T06:04:40.236184+00:00",
+  "retrieved_at": "2026-12-22T06:01:02.413936+00:00",
   "origin": {
     "icao": "CYQB",
     "name": "JEAN LESAGE INTL"
@@ -13,11 +13,11 @@
   "flight_number": "2809",
   "aircraft": "A320",
   "route": "DCT PENTU Q824 CATOG DCT EPTUL DCT SYR J59 PSB WAYNZ2",
-  "altitude": "36000",
-  "enroute_time": "01:42:59",
-  "scheduled_departure": "2026-12-20T10:45:00Z",
-  "scheduled_arrival": "2026-12-20T12:50:00Z",
-  "generated_at": "2026-12-20T10:14:43Z",
+  "altitude": "38000",
+  "enroute_time": "01:35:52",
+  "scheduled_departure": "2026-12-21T10:05:00Z",
+  "scheduled_arrival": "2026-12-21T12:10:00Z",
+  "generated_at": "2026-12-21T09:33:56Z",
   "route_points": [
     {
       "lat": 46.562222,
@@ -40,8 +40,8 @@
       "name": "CATOG"
     },
     {
-      "lat": 45.462296,
-      "lon": -73.442998,
+      "lat": 45.233848,
+      "lon": -73.719236,
       "name": "TOC"
     },
     {
@@ -75,8 +75,8 @@
       "name": "ZUUCS"
     },
     {
-      "lat": 40.96887,
-      "lon": -77.952453,
+      "lat": 40.983287,
+      "lon": -77.941407,
       "name": "TOD"
     },
     {
@@ -105,24 +105,9 @@
       "name": "WAYNZ"
     },
     {
-      "lat": 39.506831,
-      "lon": -77.596761,
-      "name": "MAPEL"
-    },
-    {
-      "lat": 39.266,
-      "lon": -77.360167,
-      "name": "MOWAT"
-    },
-    {
-      "lat": 39.164333,
-      "lon": -77.357667,
-      "name": "HUSEL"
-    },
-    {
-      "lat": 38.908,
-      "lon": -77.357,
-      "name": "YACKK"
+      "lat": 39.616078,
+      "lon": -77.621881,
+      "name": "SULII"
     },
     {
       "lat": 38.947456,

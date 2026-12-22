@@ -3,18 +3,27 @@
   "profile_url": "https://pilots.sayintentions.ai/u/Mathis",
   "username": "Mathis",
   "rank": "Senior 1st Officer",
-  "flight_hours": 113,
-  "ifr_hours": 111,
+  "flight_hours": 115,
+  "ifr_hours": 113,
   "vfr_hours": 2,
-  "total_flights": 66,
-  "airports_visited": 64,
+  "total_flights": 67,
+  "airports_visited": 66,
   "source": "profil public Gate 404 (navigateur Chromium)",
   "rank_badge": "sayintentions-rank.svg",
   "recent_flights": [
     {
+      "id": "IFR-885057636",
+      "aircraft": "F-FENX",
+      "when": "yesterday",
+      "origin": "CYQB",
+      "destination": "KIAD",
+      "rules": "IFR",
+      "duration": "2h 13m"
+    },
+    {
       "id": "IFR-884934099",
       "aircraft": "F-FENX",
-      "when": "6 days ago",
+      "when": "1 week ago",
       "origin": "KGRR",
       "destination": "KSAV",
       "rules": "IFR",
@@ -23,7 +32,7 @@
     {
       "id": "IFR-884918847",
       "aircraft": "F-FENX",
-      "when": "6 days ago",
+      "when": "1 week ago",
       "origin": "KORD",
       "destination": "KJFK",
       "rules": "IFR",
@@ -59,7 +68,7 @@
     {
       "id": "IFR-884793726",
       "aircraft": "F-FENX",
-      "when": "1 week ago",
+      "when": "2 weeks ago",
       "origin": "EDDB",
       "destination": "LIRF",
       "rules": "IFR",
@@ -68,7 +77,7 @@
     {
       "id": "IFR-884778817",
       "aircraft": "F-FENX",
-      "when": "1 week ago",
+      "when": "2 weeks ago",
       "origin": "EDDL",
       "destination": "LFMN",
       "rules": "IFR",
@@ -91,18 +100,9 @@
       "destination": "LEPA",
       "rules": "IFR",
       "duration": "2h 10m"
-    },
-    {
-      "id": "IFR-884607490",
-      "aircraft": "F-FENX",
-      "when": "3 weeks ago",
-      "origin": "LQSA",
-      "destination": "LFMN",
-      "rules": "IFR",
-      "duration": "1h 53m"
     }
   ],
-  "flights_checked_at": "2026-12-21T06:05:01.818753+00:00",
-  "verified_at": "2026-12-21T06:05:01.818753+00:00",
-  "checked_at": "2026-12-21T06:05:01.818753+00:00"
+  "flights_checked_at": "2026-12-22T06:01:22.244387+00:00",
+  "verified_at": "2026-12-22T06:01:22.244387+00:00",
+  "checked_at": "2026-12-22T06:01:22.244387+00:00"
 }
