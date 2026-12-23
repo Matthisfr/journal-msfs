@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T05:56:09.653865+00:00",
+  "generated_at": "2026-12-23T09:38:34.841396+00:00",
   "stores": {
     "Contrail": 873,
     "iniBuilds": 1305,
@@ -7,9 +7,9 @@
   },
   "catalog_errors": {},
   "counts": {
-    "source_found": 142,
-    "needs_research": 461,
-    "pages_verified": 174
+    "source_found": 90,
+    "needs_research": 513,
+    "pages_verified": 116
   },
   "airports": [
     {
@@ -27,7 +27,7 @@
           "url": "https://inibuilds.com/products/inibuilds-cape-town-fact-msfs-24",
           "edition": "2020+2024",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:00.041291+00:00",
+          "checked_at": "2026-12-23T09:38:29.896949+00:00",
           "state": "verified"
         }
       ],
@@ -39,7 +39,7 @@
         "url": "https://inibuilds.com/products/inibuilds-cape-town-fact-msfs-24",
         "edition": "2020+2024",
         "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:00.041291+00:00",
+        "checked_at": "2026-12-23T09:38:29.896949+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -59,7 +59,7 @@
           "url": "https://inibuilds.com/products/gaffer-simulations-king-shaka-fale-msfs",
           "edition": "2020",
           "version": "1.23",
-          "checked_at": "2026-12-22T05:56:00.025367+00:00",
+          "checked_at": "2026-12-23T09:38:29.852581+00:00",
           "state": "verified"
         }
       ],
@@ -71,7 +71,7 @@
         "url": "https://inibuilds.com/products/gaffer-simulations-king-shaka-fale-msfs",
         "edition": "2020",
         "version": "1.23",
-        "checked_at": "2026-12-22T05:56:00.025367+00:00",
+        "checked_at": "2026-12-23T09:38:29.852581+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -91,7 +91,7 @@
           "url": "https://inibuilds.com/products/inibuilds-johannesburg-faor-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.2",
-          "checked_at": "2026-12-22T05:56:00.056450+00:00",
+          "checked_at": "2026-12-23T09:38:29.865111+00:00",
           "state": "verified"
         }
       ],
@@ -103,7 +103,7 @@
         "url": "https://inibuilds.com/products/inibuilds-johannesburg-faor-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.2",
-        "checked_at": "2026-12-22T05:56:00.056450+00:00",
+        "checked_at": "2026-12-23T09:38:29.865111+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -134,7 +134,7 @@
           "url": "https://contrail.shop/products/netdesign-daag-algiers-intl-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "2.4.0",
-          "checked_at": "2026-12-22T05:55:59.994508+00:00",
+          "checked_at": "2026-12-23T09:38:29.819448+00:00",
           "state": "verified"
         },
         {
@@ -145,7 +145,7 @@
           "url": "https://inibuilds.com/products/netdesign-algiers-daag-msfs",
           "edition": "2020",
           "version": "2.4.0",
-          "checked_at": "2026-12-22T05:56:00.031523+00:00",
+          "checked_at": "2026-12-23T09:38:29.909100+00:00",
           "state": "verified"
         }
       ],
@@ -157,7 +157,7 @@
         "url": "https://contrail.shop/products/netdesign-daag-algiers-intl-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "2.4.0",
-        "checked_at": "2026-12-22T05:55:59.994508+00:00",
+        "checked_at": "2026-12-23T09:38:29.819448+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -177,7 +177,7 @@
           "url": "https://contrail.shop/products/daat-aguenar-tamanrasset-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "2.2.0",
-          "checked_at": "2026-12-22T05:56:00.011306+00:00",
+          "checked_at": "2026-12-23T09:38:29.818221+00:00",
           "state": "verified"
         },
         {
@@ -188,7 +188,7 @@
           "url": "https://inibuilds.com/products/netdesign-aguenar-daat-msfs",
           "edition": "2020",
           "version": "2.2.0",
-          "checked_at": "2026-12-22T05:56:00.022077+00:00",
+          "checked_at": "2026-12-23T09:38:29.926062+00:00",
           "state": "verified"
         }
       ],
@@ -200,7 +200,7 @@
         "url": "https://contrail.shop/products/daat-aguenar-tamanrasset-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "2.2.0",
-        "checked_at": "2026-12-22T05:56:00.011306+00:00",
+        "checked_at": "2026-12-23T09:38:29.818221+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -220,7 +220,7 @@
           "url": "https://contrail.shop/products/datg-in-guezzam-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "2.0.1",
-          "checked_at": "2026-12-22T05:55:59.996344+00:00",
+          "checked_at": "2026-12-23T09:38:29.837322+00:00",
           "state": "verified"
         },
         {
@@ -231,7 +231,7 @@
           "url": "https://inibuilds.com/products/netdesign-in-guezzam-datg-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "2.0.1",
-          "checked_at": "2026-12-22T05:56:00.359113+00:00",
+          "checked_at": "2026-12-23T09:38:30.047879+00:00",
           "state": "verified"
         }
       ],
@@ -243,7 +243,7 @@
         "url": "https://contrail.shop/products/datg-in-guezzam-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "2.0.1",
-        "checked_at": "2026-12-22T05:55:59.996344+00:00",
+        "checked_at": "2026-12-23T09:38:29.837322+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -285,7 +285,7 @@
           "url": "https://inibuilds.com/products/sim-design-group-cairo-heca-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.3",
-          "checked_at": "2026-12-22T05:56:00.363529+00:00",
+          "checked_at": "2026-12-23T09:38:30.041743+00:00",
           "state": "verified"
         }
       ],
@@ -297,7 +297,7 @@
         "url": "https://inibuilds.com/products/sim-design-group-cairo-heca-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.3",
-        "checked_at": "2026-12-22T05:56:00.363529+00:00",
+        "checked_at": "2026-12-23T09:38:30.041743+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -361,7 +361,7 @@
           "url": "https://inibuilds.com/products/inibuilds-addis-ababa-bole-haab-msfs-2024",
           "edition": "2020+2024",
           "version": "1.0.1",
-          "checked_at": "2026-12-22T05:56:00.375293+00:00",
+          "checked_at": "2026-12-23T09:38:30.069392+00:00",
           "state": "verified"
         }
       ],
@@ -373,7 +373,7 @@
         "url": "https://inibuilds.com/products/inibuilds-addis-ababa-bole-haab-msfs-2024",
         "edition": "2020+2024",
         "version": "1.0.1",
-        "checked_at": "2026-12-22T05:56:00.375293+00:00",
+        "checked_at": "2026-12-23T09:38:30.069392+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -415,7 +415,7 @@
           "url": "https://inibuilds.com/products/inibuilds-nairobi-jomo-kenyatta-hkjk-msfs",
           "edition": "2020",
           "version": "1.0.1",
-          "checked_at": "2026-12-22T05:56:00.370037+00:00",
+          "checked_at": "2026-12-23T09:38:30.086914+00:00",
           "state": "verified"
         }
       ],
@@ -427,7 +427,7 @@
         "url": "https://inibuilds.com/products/inibuilds-nairobi-jomo-kenyatta-hkjk-msfs",
         "edition": "2020",
         "version": "1.0.1",
-        "checked_at": "2026-12-22T05:56:00.370037+00:00",
+        "checked_at": "2026-12-23T09:38:30.086914+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -458,7 +458,7 @@
           "url": "https://contrail.shop/products/vuelosimple-fmmi-ivato-international-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.2",
-          "checked_at": "2026-12-22T05:56:00.353587+00:00",
+          "checked_at": "2026-12-23T09:38:30.071018+00:00",
           "state": "verified"
         },
         {
@@ -469,7 +469,7 @@
           "url": "https://inibuilds.com/products/vuelosimple-ivato-fmmi-msfs",
           "edition": "2020",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:00.389082+00:00",
+          "checked_at": "2026-12-23T09:38:30.121824+00:00",
           "state": "verified"
         }
       ],
@@ -481,7 +481,7 @@
         "url": "https://contrail.shop/products/vuelosimple-fmmi-ivato-international-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.2",
-        "checked_at": "2026-12-22T05:56:00.353587+00:00",
+        "checked_at": "2026-12-23T09:38:30.071018+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -512,7 +512,7 @@
           "url": "https://inibuilds.com/products/prealsoft-casablanca-gmmn-msfs",
           "edition": "2020",
           "version": "1.2.1",
-          "checked_at": "2026-12-22T05:56:00.393273+00:00",
+          "checked_at": "2026-12-23T09:38:30.099624+00:00",
           "state": "verified"
         }
       ],
@@ -524,7 +524,7 @@
         "url": "https://inibuilds.com/products/prealsoft-casablanca-gmmn-msfs",
         "edition": "2020",
         "version": "1.2.1",
-        "checked_at": "2026-12-22T05:56:00.393273+00:00",
+        "checked_at": "2026-12-23T09:38:30.099624+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -544,7 +544,7 @@
           "url": "https://inibuilds.com/products/perfectsoft-marrakech-menara-gmmx-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:00.396163+00:00",
+          "checked_at": "2026-12-23T09:38:30.136852+00:00",
           "state": "verified"
         }
       ],
@@ -556,7 +556,7 @@
         "url": "https://inibuilds.com/products/perfectsoft-marrakech-menara-gmmx-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:00.396163+00:00",
+        "checked_at": "2026-12-23T09:38:30.136852+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -675,7 +675,7 @@
           "url": "https://contrail.shop/products/mk-studios-roah-naha-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.2",
-          "checked_at": "2026-12-22T05:56:00.739938+00:00",
+          "checked_at": "2026-12-23T09:38:30.266468+00:00",
           "state": "verified"
         },
         {
@@ -686,7 +686,7 @@
           "url": "https://inibuilds.com/products/mk-studios-naha-roah-msfs",
           "edition": "2020",
           "version": "1.0.2",
-          "checked_at": "2026-12-22T05:56:00.685003+00:00",
+          "checked_at": "2026-12-23T09:38:30.244785+00:00",
           "state": "verified"
         }
       ],
@@ -698,7 +698,7 @@
         "url": "https://contrail.shop/products/mk-studios-roah-naha-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.2",
-        "checked_at": "2026-12-22T05:56:00.739938+00:00",
+        "checked_at": "2026-12-23T09:38:30.266468+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -718,7 +718,7 @@
           "url": "https://contrail.shop/products/htkj-kilimanjaro-intl-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:00.697291+00:00",
+          "checked_at": "2026-12-23T09:38:30.272511+00:00",
           "state": "verified"
         },
         {
@@ -729,7 +729,7 @@
           "url": "https://inibuilds.com/products/vuelosimple-kilimanjaro-htkj-msfs",
           "edition": "2020",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:00.681376+00:00",
+          "checked_at": "2026-12-23T09:38:30.263339+00:00",
           "state": "verified"
         }
       ],
@@ -741,7 +741,7 @@
         "url": "https://contrail.shop/products/htkj-kilimanjaro-intl-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:00.697291+00:00",
+        "checked_at": "2026-12-23T09:38:30.272511+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -783,7 +783,7 @@
           "url": "https://inibuilds.com/products/prealsoft-tunis-carthage-dtta-msfs",
           "edition": "2020",
           "version": "1.00",
-          "checked_at": "2026-12-22T05:56:00.695812+00:00",
+          "checked_at": "2026-12-23T09:38:30.301196+00:00",
           "state": "verified"
         }
       ],
@@ -795,7 +795,7 @@
         "url": "https://inibuilds.com/products/prealsoft-tunis-carthage-dtta-msfs",
         "edition": "2020",
         "version": "1.00",
-        "checked_at": "2026-12-22T05:56:00.695812+00:00",
+        "checked_at": "2026-12-23T09:38:30.301196+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -848,7 +848,7 @@
           "url": "https://contrail.shop/products/fsimstudios-cyhz-halifax-stanfield-intl-v2-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "2.2.0",
-          "checked_at": "2026-12-22T05:56:00.711018+00:00",
+          "checked_at": "2026-12-23T09:38:30.323512+00:00",
           "state": "verified"
         },
         {
@@ -859,7 +859,7 @@
           "url": "https://inibuilds.com/products/fsimstudios-halifax-stanfield-cyhz-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "2.0.0",
-          "checked_at": "2026-12-22T05:56:00.727995+00:00",
+          "checked_at": "2026-12-23T09:38:30.349496+00:00",
           "state": "verified"
         },
         {
@@ -879,7 +879,7 @@
         "url": "https://contrail.shop/products/fsimstudios-cyhz-halifax-stanfield-intl-v2-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "2.2.0",
-        "checked_at": "2026-12-22T05:56:00.711018+00:00",
+        "checked_at": "2026-12-23T09:38:30.323512+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -910,7 +910,7 @@
           "url": "https://contrail.shop/products/cylw-kelowna-intl",
           "edition": "MSFS (édition non précisée)",
           "version": "1.2.0",
-          "checked_at": "2026-12-22T05:56:00.717997+00:00",
+          "checked_at": "2026-12-23T09:38:30.350371+00:00",
           "state": "verified"
         },
         {
@@ -921,7 +921,7 @@
           "url": "https://contrail.shop/products/cylw-kelowna-international-airport-p3d",
           "edition": "unknown",
           "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:01.001170+00:00",
+          "checked_at": "2026-12-23T09:38:30.492520+00:00",
           "state": "verified"
         }
       ],
@@ -933,7 +933,7 @@
         "url": "https://contrail.shop/products/cylw-kelowna-intl",
         "edition": "MSFS (édition non précisée)",
         "version": "1.2.0",
-        "checked_at": "2026-12-22T05:56:00.717997+00:00",
+        "checked_at": "2026-12-23T09:38:30.350371+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -964,7 +964,7 @@
           "url": "https://contrail.shop/products/taimodels-cyqb-quebec-city-airport-msfs2020-2024",
           "edition": "2020+2024",
           "version": "1.3.0",
-          "checked_at": "2026-12-22T05:56:01.012908+00:00",
+          "checked_at": "2026-12-23T09:38:30.481106+00:00",
           "state": "verified"
         }
       ],
@@ -976,7 +976,7 @@
         "url": "https://contrail.shop/products/taimodels-cyqb-quebec-city-airport-msfs2020-2024",
         "edition": "2020+2024",
         "version": "1.3.0",
-        "checked_at": "2026-12-22T05:56:01.012908+00:00",
+        "checked_at": "2026-12-23T09:38:30.481106+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1018,7 +1018,7 @@
           "url": "https://contrail.shop/products/cyul-montreal-trudeau-international-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.3.2",
-          "checked_at": "2026-12-22T05:56:01.027816+00:00",
+          "checked_at": "2026-12-23T09:38:30.477528+00:00",
           "state": "verified"
         },
         {
@@ -1029,7 +1029,7 @@
           "url": "https://inibuilds.com/products/mk-studios-montreal-cyul-msfs",
           "edition": "2020",
           "version": "1.3.2",
-          "checked_at": "2026-12-22T05:56:01.053941+00:00",
+          "checked_at": "2026-12-23T09:38:30.508890+00:00",
           "state": "verified"
         }
       ],
@@ -1041,7 +1041,7 @@
         "url": "https://contrail.shop/products/cyul-montreal-trudeau-international-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.3.2",
-        "checked_at": "2026-12-22T05:56:01.027816+00:00",
+        "checked_at": "2026-12-23T09:38:30.477528+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1072,7 +1072,7 @@
           "url": "https://contrail.shop/products/cywg-winnipeg-international-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.3.0",
-          "checked_at": "2026-12-22T05:56:01.007732+00:00",
+          "checked_at": "2026-12-23T09:38:30.509815+00:00",
           "state": "verified"
         },
         {
@@ -1083,7 +1083,7 @@
           "url": "https://inibuilds.com/products/fsimstudios-winnipeg-cywg-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.2.0",
-          "checked_at": "2026-12-22T05:56:01.057095+00:00",
+          "checked_at": "2026-12-23T09:38:30.542211+00:00",
           "state": "verified"
         }
       ],
@@ -1095,7 +1095,7 @@
         "url": "https://contrail.shop/products/cywg-winnipeg-international-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.3.0",
-        "checked_at": "2026-12-22T05:56:01.007732+00:00",
+        "checked_at": "2026-12-23T09:38:30.509815+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1126,7 +1126,7 @@
           "url": "https://contrail.shop/products/cyyc-calgary-international-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.2.0",
-          "checked_at": "2026-12-22T05:56:01.043757+00:00",
+          "checked_at": "2026-12-23T09:38:30.569130+00:00",
           "state": "verified"
         },
         {
@@ -1137,7 +1137,7 @@
           "url": "https://inibuilds.com/products/fsimstudios-calgary-cyyc-msfs",
           "edition": "2020",
           "version": "1.2.0",
-          "checked_at": "2026-12-22T05:56:01.086828+00:00",
+          "checked_at": "2026-12-23T09:38:30.596139+00:00",
           "state": "verified"
         }
       ],
@@ -1149,7 +1149,7 @@
         "url": "https://contrail.shop/products/cyyc-calgary-international-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.2.0",
-        "checked_at": "2026-12-22T05:56:01.043757+00:00",
+        "checked_at": "2026-12-23T09:38:30.569130+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1191,7 +1191,7 @@
           "url": "https://contrail.shop/products/czba-burlington-airpark-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:01.303184+00:00",
+          "checked_at": "2026-12-23T09:38:30.687608+00:00",
           "state": "verified"
         }
       ],
@@ -1203,7 +1203,7 @@
         "url": "https://contrail.shop/products/czba-burlington-airpark-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:01.303184+00:00",
+        "checked_at": "2026-12-23T09:38:30.687608+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1234,7 +1234,7 @@
           "url": "https://inibuilds.com/products/sierrasim-simulation-la-aurora-mggt-msfs-2024",
           "edition": "2020+2024",
           "version": "2.2.2",
-          "checked_at": "2026-12-22T05:56:01.336428+00:00",
+          "checked_at": "2026-12-23T09:38:30.729104+00:00",
           "state": "verified"
         },
         {
@@ -1245,7 +1245,7 @@
           "url": "https://inibuilds.com/products/sierrasim-simulation-la-aurora-mggt-msfs-2020",
           "edition": "2020",
           "version": "2.2.2",
-          "checked_at": "2026-12-22T05:56:01.393471+00:00",
+          "checked_at": "2026-12-23T09:38:30.699622+00:00",
           "state": "verified"
         }
       ],
@@ -1257,7 +1257,7 @@
         "url": "https://inibuilds.com/products/sierrasim-simulation-la-aurora-mggt-msfs-2024",
         "edition": "2020+2024",
         "version": "2.2.2",
-        "checked_at": "2026-12-22T05:56:01.336428+00:00",
+        "checked_at": "2026-12-23T09:38:30.729104+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1321,7 +1321,7 @@
           "url": "https://contrail.shop/products/mmox-oaxaca-international-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:01.296728+00:00",
+          "checked_at": "2026-12-23T09:38:30.725449+00:00",
           "state": "verified"
         }
       ],
@@ -1333,7 +1333,7 @@
         "url": "https://contrail.shop/products/mmox-oaxaca-international-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:01.296728+00:00",
+        "checked_at": "2026-12-23T09:38:30.725449+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1397,7 +1397,7 @@
           "url": "https://inibuilds.com/products/teikof-studio-scarlett-martinez-mpsm-msfs",
           "edition": "2020",
           "version": "1.0.3",
-          "checked_at": "2026-12-22T05:56:01.344199+00:00",
+          "checked_at": "2026-12-23T09:38:30.721991+00:00",
           "state": "verified"
         }
       ],
@@ -1409,7 +1409,7 @@
         "url": "https://inibuilds.com/products/teikof-studio-scarlett-martinez-mpsm-msfs",
         "edition": "2020",
         "version": "1.0.3",
-        "checked_at": "2026-12-22T05:56:01.344199+00:00",
+        "checked_at": "2026-12-23T09:38:30.721991+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1429,7 +1429,7 @@
           "url": "https://inibuilds.com/products/dominicdesignteam-tocumen-mpto-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.3.0",
-          "checked_at": "2026-12-22T05:56:01.362476+00:00",
+          "checked_at": "2026-12-23T09:38:30.762197+00:00",
           "state": "verified"
         }
       ],
@@ -1441,7 +1441,7 @@
         "url": "https://inibuilds.com/products/dominicdesignteam-tocumen-mpto-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.3.0",
-        "checked_at": "2026-12-22T05:56:01.362476+00:00",
+        "checked_at": "2026-12-23T09:38:30.762197+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1461,7 +1461,7 @@
           "url": "https://contrail.shop/products/pksim-mslp-el-salvador-international-airport-msfs-2024",
           "edition": "2020+2024",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:01.355472+00:00",
+          "checked_at": "2026-12-23T09:38:30.782037+00:00",
           "state": "verified"
         },
         {
@@ -1472,7 +1472,7 @@
           "url": "https://inibuilds.com/products/pksim-el-salvador-mslp-for-msfs-2024",
           "edition": "2020+2024",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:01.464681+00:00",
+          "checked_at": "2026-12-23T09:38:30.812714+00:00",
           "state": "verified"
         }
       ],
@@ -1484,7 +1484,7 @@
         "url": "https://contrail.shop/products/pksim-mslp-el-salvador-international-airport-msfs-2024",
         "edition": "2020+2024",
         "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:01.355472+00:00",
+        "checked_at": "2026-12-23T09:38:30.782037+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1504,7 +1504,7 @@
           "url": "https://inibuilds.com/products/inibuilds-hooper-heliport-58ca-msfs",
           "edition": "2020",
           "version": "1.01",
-          "checked_at": "2026-12-22T05:56:01.671604+00:00",
+          "checked_at": "2026-12-23T09:38:30.906062+00:00",
           "state": "verified"
         },
         {
@@ -1515,7 +1515,7 @@
           "url": "https://inibuilds.com/products/inibuilds-hooper-heliport-58ca-xp",
           "edition": "unknown",
           "version": "1.00",
-          "checked_at": "2026-12-22T05:56:01.642668+00:00",
+          "checked_at": "2026-12-23T09:38:31.078804+00:00",
           "state": "verified"
         }
       ],
@@ -1527,7 +1527,7 @@
         "url": "https://inibuilds.com/products/inibuilds-hooper-heliport-58ca-msfs",
         "edition": "2020",
         "version": "1.01",
-        "checked_at": "2026-12-22T05:56:01.671604+00:00",
+        "checked_at": "2026-12-23T09:38:30.906062+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1547,7 +1547,7 @@
           "url": "https://inibuilds.com/products/dominicdesignteam-albuquerque-kabq-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:01.677054+00:00",
+          "checked_at": "2026-12-23T09:38:30.924306+00:00",
           "state": "verified"
         }
       ],
@@ -1559,7 +1559,7 @@
         "url": "https://inibuilds.com/products/dominicdesignteam-albuquerque-kabq-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:01.677054+00:00",
+        "checked_at": "2026-12-23T09:38:30.924306+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1579,7 +1579,7 @@
           "url": "https://inibuilds.com/products/fly2high-aspen-pitkin-county-kase-msfs",
           "edition": "2020",
           "version": "2.0.0",
-          "checked_at": "2026-12-22T05:56:01.657404+00:00",
+          "checked_at": "2026-12-23T09:38:30.936646+00:00",
           "state": "verified"
         }
       ],
@@ -1591,7 +1591,7 @@
         "url": "https://inibuilds.com/products/fly2high-aspen-pitkin-county-kase-msfs",
         "edition": "2020",
         "version": "2.0.0",
-        "checked_at": "2026-12-22T05:56:01.657404+00:00",
+        "checked_at": "2026-12-23T09:38:30.936646+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1622,7 +1622,7 @@
           "url": "https://inibuilds.com/products/dominicdesignteam-austin-bergstrom-kaus-for-msfs",
           "edition": "2020",
           "version": "1.2.0",
-          "checked_at": "2026-12-22T05:56:01.756385+00:00",
+          "checked_at": "2026-12-23T09:38:30.913039+00:00",
           "state": "verified"
         }
       ],
@@ -1634,7 +1634,7 @@
         "url": "https://inibuilds.com/products/dominicdesignteam-austin-bergstrom-kaus-for-msfs",
         "edition": "2020",
         "version": "1.2.0",
-        "checked_at": "2026-12-22T05:56:01.756385+00:00",
+        "checked_at": "2026-12-23T09:38:30.913039+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1665,7 +1665,7 @@
           "url": "https://contrail.shop/products/kbdl-hartford-bradley-international",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.3",
-          "checked_at": "2026-12-22T05:56:01.631223+00:00",
+          "checked_at": "2026-12-23T09:38:30.962078+00:00",
           "state": "verified"
         }
       ],
@@ -1677,7 +1677,7 @@
         "url": "https://contrail.shop/products/kbdl-hartford-bradley-international",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.3",
-        "checked_at": "2026-12-22T05:56:01.631223+00:00",
+        "checked_at": "2026-12-23T09:38:30.962078+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1697,7 +1697,7 @@
           "url": "https://inibuilds.com/products/fly2high-birmingham-shuttlesworth-kbhm-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.2.1",
-          "checked_at": "2026-12-22T05:56:01.667326+00:00",
+          "checked_at": "2026-12-23T09:38:31.002534+00:00",
           "state": "verified"
         }
       ],
@@ -1709,7 +1709,7 @@
         "url": "https://inibuilds.com/products/fly2high-birmingham-shuttlesworth-kbhm-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.2.1",
-        "checked_at": "2026-12-22T05:56:01.667326+00:00",
+        "checked_at": "2026-12-23T09:38:31.002534+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1729,7 +1729,7 @@
           "url": "https://inibuilds.com/products/dominicdesignteam-nashville-kbna-msfs",
           "edition": "2020",
           "version": "1.4.0",
-          "checked_at": "2026-12-22T05:56:01.855539+00:00",
+          "checked_at": "2026-12-23T09:38:31.006302+00:00",
           "state": "verified"
         }
       ],
@@ -1741,7 +1741,7 @@
         "url": "https://inibuilds.com/products/dominicdesignteam-nashville-kbna-msfs",
         "edition": "2020",
         "version": "1.4.0",
-        "checked_at": "2026-12-22T05:56:01.855539+00:00",
+        "checked_at": "2026-12-23T09:38:31.006302+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1761,7 +1761,7 @@
           "url": "https://contrail.shop/products/kboi-boise-air-terminal-gowen-field-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:01.955857+00:00",
+          "checked_at": "2026-12-23T09:38:31.113921+00:00",
           "state": "verified"
         },
         {
@@ -1772,7 +1772,7 @@
           "url": "https://inibuilds.com/products/verticalsim-boise-air-terminal-kboi-msfs",
           "edition": "2020",
           "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:01.961854+00:00",
+          "checked_at": "2026-12-23T09:38:31.140161+00:00",
           "state": "verified"
         }
       ],
@@ -1784,7 +1784,7 @@
         "url": "https://contrail.shop/products/kboi-boise-air-terminal-gowen-field-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:01.955857+00:00",
+        "checked_at": "2026-12-23T09:38:31.113921+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1804,7 +1804,7 @@
           "url": "https://contrail.shop/products/kbos-boston-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "2.1.0",
-          "checked_at": "2026-12-22T05:56:01.986249+00:00",
+          "checked_at": "2026-12-23T09:38:31.190850+00:00",
           "state": "verified"
         }
       ],
@@ -1816,7 +1816,7 @@
         "url": "https://contrail.shop/products/kbos-boston-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "2.1.0",
-        "checked_at": "2026-12-22T05:56:01.986249+00:00",
+        "checked_at": "2026-12-23T09:38:31.190850+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1847,7 +1847,7 @@
           "url": "https://inibuilds.com/products/inibuilds-buffalo-kbuf-msfs",
           "edition": "2020",
           "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:02.001691+00:00",
+          "checked_at": "2026-12-23T09:38:31.166694+00:00",
           "state": "verified"
         },
         {
@@ -1858,7 +1858,7 @@
           "url": "https://inibuilds.com/products/inibuilds-buffalo-niagara-kbuf-xp",
           "edition": "unknown",
           "version": "1.02",
-          "checked_at": "2026-12-22T05:56:01.975744+00:00",
+          "checked_at": "2026-12-23T09:38:31.145879+00:00",
           "state": "verified"
         }
       ],
@@ -1870,7 +1870,7 @@
         "url": "https://inibuilds.com/products/inibuilds-buffalo-kbuf-msfs",
         "edition": "2020",
         "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:02.001691+00:00",
+        "checked_at": "2026-12-23T09:38:31.166694+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1890,7 +1890,7 @@
           "url": "https://contrail.shop/products/latinvfr-kbwi-baltimore-washington-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.3",
-          "checked_at": "2026-12-22T05:56:01.988008+00:00",
+          "checked_at": "2026-12-23T09:38:31.183003+00:00",
           "state": "verified"
         }
       ],
@@ -1902,7 +1902,7 @@
         "url": "https://contrail.shop/products/latinvfr-kbwi-baltimore-washington-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.3",
-        "checked_at": "2026-12-22T05:56:01.988008+00:00",
+        "checked_at": "2026-12-23T09:38:31.183003+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1922,7 +1922,7 @@
           "url": "https://contrail.shop/products/taimodels-kbzn-bozeman-yellowstone-airport-msfs2020-2024",
           "edition": "2020+2024",
           "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:02.089592+00:00",
+          "checked_at": "2026-12-23T09:38:31.208703+00:00",
           "state": "verified"
         }
       ],
@@ -1934,7 +1934,7 @@
         "url": "https://contrail.shop/products/taimodels-kbzn-bozeman-yellowstone-airport-msfs2020-2024",
         "edition": "2020+2024",
         "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:02.089592+00:00",
+        "checked_at": "2026-12-23T09:38:31.208703+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1954,7 +1954,7 @@
           "url": "https://contrail.shop/products/kcdk-ceydar-key-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.7.0",
-          "checked_at": "2026-12-22T05:56:02.186136+00:00",
+          "checked_at": "2026-12-23T09:38:31.262313+00:00",
           "state": "verified"
         },
         {
@@ -1965,7 +1965,7 @@
           "url": "https://inibuilds.com/products/pilots-cedar-key-kcdk-msfs",
           "edition": "2020",
           "version": "1.7.0",
-          "checked_at": "2026-12-22T05:56:02.309182+00:00",
+          "checked_at": "2026-12-23T09:38:31.345834+00:00",
           "state": "verified"
         }
       ],
@@ -1977,7 +1977,7 @@
         "url": "https://contrail.shop/products/kcdk-ceydar-key-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.7.0",
-        "checked_at": "2026-12-22T05:56:02.186136+00:00",
+        "checked_at": "2026-12-23T09:38:31.262313+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -1997,7 +1997,7 @@
           "url": "https://inibuilds.com/products/dc-scenery-design-essex-county-kcdw-msfs-2024",
           "edition": "2020+2024",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:02.344961+00:00",
+          "checked_at": "2026-12-23T09:38:31.359491+00:00",
           "state": "verified"
         },
         {
@@ -2008,7 +2008,7 @@
           "url": "https://inibuilds.com/products/dc-scenery-design-essex-county-kcdw-msfs",
           "edition": "2020",
           "version": "1.10",
-          "checked_at": "2026-12-22T05:56:02.298280+00:00",
+          "checked_at": "2026-12-23T09:38:31.374754+00:00",
           "state": "verified"
         }
       ],
@@ -2020,7 +2020,7 @@
         "url": "https://inibuilds.com/products/dc-scenery-design-essex-county-kcdw-msfs-2024",
         "edition": "2020+2024",
         "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:02.344961+00:00",
+        "checked_at": "2026-12-23T09:38:31.359491+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2040,7 +2040,7 @@
           "url": "https://inibuilds.com/products/dominicdesignteam-charleston-kchs-msfs",
           "edition": "2020",
           "version": "1.4.0",
-          "checked_at": "2026-12-22T05:56:02.323634+00:00",
+          "checked_at": "2026-12-23T09:38:31.378446+00:00",
           "state": "verified"
         }
       ],
@@ -2052,7 +2052,7 @@
         "url": "https://inibuilds.com/products/dominicdesignteam-charleston-kchs-msfs",
         "edition": "2020",
         "version": "1.4.0",
-        "checked_at": "2026-12-22T05:56:02.323634+00:00",
+        "checked_at": "2026-12-23T09:38:31.378446+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2138,7 +2138,7 @@
           "url": "https://contrail.shop/products/kdca-washington-national-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.5.0",
-          "checked_at": "2026-12-22T05:56:02.345579+00:00",
+          "checked_at": "2026-12-23T09:38:31.685333+00:00",
           "state": "verified"
         },
         {
@@ -2149,7 +2149,7 @@
           "url": "https://inibuilds.com/products/drzewiecki-design-washington-national-kdca-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.5.0",
-          "checked_at": "2026-12-22T05:56:02.276598+00:00",
+          "checked_at": "2026-12-23T09:38:31.403592+00:00",
           "state": "verified"
         }
       ],
@@ -2161,7 +2161,7 @@
         "url": "https://contrail.shop/products/kdca-washington-national-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.5.0",
-        "checked_at": "2026-12-22T05:56:02.345579+00:00",
+        "checked_at": "2026-12-23T09:38:31.685333+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2192,7 +2192,7 @@
           "url": "https://inibuilds.com/products/inibuilds-dallas-fort-worth-kdfw-msfs-2024",
           "edition": "2020+2024",
           "version": "1.0.4",
-          "checked_at": "2026-12-22T05:56:02.442510+00:00",
+          "checked_at": "2026-12-23T09:38:31.392131+00:00",
           "state": "verified"
         }
       ],
@@ -2204,7 +2204,7 @@
         "url": "https://inibuilds.com/products/inibuilds-dallas-fort-worth-kdfw-msfs-2024",
         "edition": "2020+2024",
         "version": "1.0.4",
-        "checked_at": "2026-12-22T05:56:02.442510+00:00",
+        "checked_at": "2026-12-23T09:38:31.392131+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2235,7 +2235,7 @@
           "url": "https://contrail.shop/products/verticalsim-kdjt-donald-j-trump-international-airport-msfs-2020-2024",
           "edition": "2020+2024",
           "version": "1.0.3",
-          "checked_at": "2026-12-22T05:56:02.484409+00:00",
+          "checked_at": "2026-12-23T09:38:31.454899+00:00",
           "state": "verified"
         },
         {
@@ -2246,7 +2246,7 @@
           "url": "https://inibuilds.com/products/verticalsim-donald-j-trump-kdjt-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.3",
-          "checked_at": "2026-12-22T05:56:02.652492+00:00",
+          "checked_at": "2026-12-23T09:38:31.542762+00:00",
           "state": "verified"
         }
       ],
@@ -2258,7 +2258,7 @@
         "url": "https://contrail.shop/products/verticalsim-kdjt-donald-j-trump-international-airport-msfs-2020-2024",
         "edition": "2020+2024",
         "version": "1.0.3",
-        "checked_at": "2026-12-22T05:56:02.484409+00:00",
+        "checked_at": "2026-12-23T09:38:31.454899+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2278,7 +2278,7 @@
           "url": "https://inibuilds.com/products/inibuilds-detroit-kdtw-msfs",
           "edition": "2020",
           "version": "1.03",
-          "checked_at": "2026-12-22T05:56:02.649526+00:00",
+          "checked_at": "2026-12-23T09:38:31.561604+00:00",
           "state": "verified"
         }
       ],
@@ -2290,7 +2290,7 @@
         "url": "https://inibuilds.com/products/inibuilds-detroit-kdtw-msfs",
         "edition": "2020",
         "version": "1.03",
-        "checked_at": "2026-12-22T05:56:02.649526+00:00",
+        "checked_at": "2026-12-23T09:38:31.561604+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2310,7 +2310,7 @@
           "url": "https://inibuilds.com/products/dominicdesignteam-el-paso-kelp-msfs",
           "edition": "2020",
           "version": "1.2.0",
-          "checked_at": "2026-12-22T05:56:02.676756+00:00",
+          "checked_at": "2026-12-23T09:38:31.613969+00:00",
           "state": "verified"
         }
       ],
@@ -2322,7 +2322,7 @@
         "url": "https://inibuilds.com/products/dominicdesignteam-el-paso-kelp-msfs",
         "edition": "2020",
         "version": "1.2.0",
-        "checked_at": "2026-12-22T05:56:02.676756+00:00",
+        "checked_at": "2026-12-23T09:38:31.613969+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2342,7 +2342,7 @@
           "url": "https://contrail.shop/products/kewr-newark-liberty-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:02.599438+00:00",
+          "checked_at": "2026-12-23T09:38:31.587366+00:00",
           "state": "verified"
         },
         {
@@ -2365,7 +2365,7 @@
         "url": "https://contrail.shop/products/kewr-newark-liberty-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:02.599438+00:00",
+        "checked_at": "2026-12-23T09:38:31.587366+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2385,7 +2385,7 @@
           "url": "https://inibuilds.com/products/final-approach-simulations-newark-liberty-kewr-msfs",
           "edition": "2020",
           "version": "1.6.0",
-          "checked_at": "2026-12-22T05:56:02.659084+00:00",
+          "checked_at": "2026-12-23T09:38:31.602457+00:00",
           "state": "verified"
         }
       ],
@@ -2397,7 +2397,7 @@
         "url": "https://inibuilds.com/products/final-approach-simulations-newark-liberty-kewr-msfs",
         "edition": "2020",
         "version": "1.6.0",
-        "checked_at": "2026-12-22T05:56:02.659084+00:00",
+        "checked_at": "2026-12-23T09:38:31.602457+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2417,7 +2417,7 @@
           "url": "https://inibuilds.com/products/fly2high-fresno-yosemite-kfat-msfs",
           "edition": "2020",
           "version": "2.5.0",
-          "checked_at": "2026-12-22T05:56:02.837390+00:00",
+          "checked_at": "2026-12-23T09:38:31.637240+00:00",
           "state": "verified"
         }
       ],
@@ -2429,7 +2429,7 @@
         "url": "https://inibuilds.com/products/fly2high-fresno-yosemite-kfat-msfs",
         "edition": "2020",
         "version": "2.5.0",
-        "checked_at": "2026-12-22T05:56:02.837390+00:00",
+        "checked_at": "2026-12-23T09:38:31.637240+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2449,7 +2449,7 @@
           "url": "https://contrail.shop/products/kfll-fort-lauderdale-hollywood-intl",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.4",
-          "checked_at": "2026-12-22T05:56:02.801501+00:00",
+          "checked_at": "2026-12-23T09:38:31.764883+00:00",
           "state": "verified"
         }
       ],
@@ -2461,7 +2461,7 @@
         "url": "https://contrail.shop/products/kfll-fort-lauderdale-hollywood-intl",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.4",
-        "checked_at": "2026-12-22T05:56:02.801501+00:00",
+        "checked_at": "2026-12-23T09:38:31.764883+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2481,7 +2481,7 @@
           "url": "https://contrail.shop/products/mk-studios-kfll-fort-lauderdale-hollywood-airport-msfs-2024",
           "edition": "2020+2024",
           "version": "1.1.1",
-          "checked_at": "2026-12-22T05:56:02.935222+00:00",
+          "checked_at": "2026-12-23T09:38:31.765620+00:00",
           "state": "verified"
         },
         {
@@ -2492,7 +2492,7 @@
           "url": "https://inibuilds.com/products/mk-studios-fort-lauderdale-hollywood-kfll-msfs-2024",
           "edition": "2020+2024",
           "version": "1.1.1",
-          "checked_at": "2026-12-22T05:56:02.990805+00:00",
+          "checked_at": "2026-12-23T09:38:31.818873+00:00",
           "state": "verified"
         }
       ],
@@ -2504,7 +2504,7 @@
         "url": "https://contrail.shop/products/mk-studios-kfll-fort-lauderdale-hollywood-airport-msfs-2024",
         "edition": "2020+2024",
         "version": "1.1.1",
-        "checked_at": "2026-12-22T05:56:02.935222+00:00",
+        "checked_at": "2026-12-23T09:38:31.765620+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2557,7 +2557,7 @@
           "url": "https://contrail.shop/products/taimodels-kgrr-grand-rapids-airport-msfs-2020-2024",
           "edition": "2020+2024",
           "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:02.994114+00:00",
+          "checked_at": "2026-12-23T09:38:31.812361+00:00",
           "state": "verified"
         },
         {
@@ -2568,7 +2568,7 @@
           "url": "https://inibuilds.com/products/taimodels-grand-rapids-gerald-r-ford-kgrr-for-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:02.978740+00:00",
+          "checked_at": "2026-12-23T09:38:31.927601+00:00",
           "state": "verified"
         }
       ],
@@ -2580,7 +2580,7 @@
         "url": "https://contrail.shop/products/taimodels-kgrr-grand-rapids-airport-msfs-2020-2024",
         "edition": "2020+2024",
         "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:02.994114+00:00",
+        "checked_at": "2026-12-23T09:38:31.812361+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2600,7 +2600,7 @@
           "url": "https://contrail.shop/products/fly2high-khou-william-hobby-airport-msfs2024",
           "edition": "2020+2024",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:02.993295+00:00",
+          "checked_at": "2026-12-23T09:38:31.835281+00:00",
           "state": "verified"
         },
         {
@@ -2611,7 +2611,7 @@
           "url": "https://inibuilds.com/products/fly2high-william-p-hobby-khou-msfs-2024",
           "edition": "2020+2024",
           "version": "0.1.0",
-          "checked_at": "2026-12-22T05:56:02.999276+00:00",
+          "checked_at": "2026-12-23T09:38:31.841802+00:00",
           "state": "verified"
         }
       ],
@@ -2623,7 +2623,7 @@
         "url": "https://contrail.shop/products/fly2high-khou-william-hobby-airport-msfs2024",
         "edition": "2020+2024",
         "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:02.993295+00:00",
+        "checked_at": "2026-12-23T09:38:31.835281+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2643,7 +2643,7 @@
           "url": "https://contrail.shop/products/fly2high-khvn-tweed-new-haven-airport-msfs2024",
           "edition": "2020+2024",
           "version": "1.5.1",
-          "checked_at": "2026-12-22T05:56:03.112185+00:00",
+          "checked_at": "2026-12-23T09:38:31.899881+00:00",
           "state": "verified"
         },
         {
@@ -2654,7 +2654,7 @@
           "url": "https://inibuilds.com/products/fly2high-tweed-new-haven-khvn-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.5.1",
-          "checked_at": "2026-12-22T05:56:03.205427+00:00",
+          "checked_at": "2026-12-23T09:38:31.981156+00:00",
           "state": "verified"
         }
       ],
@@ -2666,7 +2666,7 @@
         "url": "https://contrail.shop/products/fly2high-khvn-tweed-new-haven-airport-msfs2024",
         "edition": "2020+2024",
         "version": "1.5.1",
-        "checked_at": "2026-12-22T05:56:03.112185+00:00",
+        "checked_at": "2026-12-23T09:38:31.899881+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2719,7 +2719,7 @@
           "url": "https://inibuilds.com/products/dominicdesignteam-indianapolis-v2-kind-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "2.4.0",
-          "checked_at": "2026-12-22T05:56:03.291545+00:00",
+          "checked_at": "2026-12-23T09:38:32.001559+00:00",
           "state": "verified"
         },
         {
@@ -2730,7 +2730,7 @@
           "url": "https://inibuilds.com/products/dominicdesignteam-indianapolis-kind-msfs",
           "edition": "2020",
           "version": "1.00",
-          "checked_at": "2026-12-22T05:56:03.276289+00:00",
+          "checked_at": "2026-12-23T09:38:32.035972+00:00",
           "state": "verified"
         }
       ],
@@ -2742,7 +2742,7 @@
         "url": "https://inibuilds.com/products/dominicdesignteam-indianapolis-v2-kind-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "2.4.0",
-        "checked_at": "2026-12-22T05:56:03.291545+00:00",
+        "checked_at": "2026-12-23T09:38:32.001559+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2762,7 +2762,7 @@
           "url": "https://contrail.shop/products/dreamflight-kjac-jackson-hole-airport-msfs",
           "edition": "2020+2024",
           "version": "2.0.0",
-          "checked_at": "2026-12-22T05:56:03.296358+00:00",
+          "checked_at": "2026-12-23T09:38:32.022855+00:00",
           "state": "verified"
         }
       ],
@@ -2774,7 +2774,7 @@
         "url": "https://contrail.shop/products/dreamflight-kjac-jackson-hole-airport-msfs",
         "edition": "2020+2024",
         "version": "2.0.0",
-        "checked_at": "2026-12-22T05:56:03.296358+00:00",
+        "checked_at": "2026-12-23T09:38:32.022855+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2794,7 +2794,7 @@
           "url": "https://inibuilds.com/products/fly2high-jackson-medgar-wiley-evers-kjan-msfs",
           "edition": "2020",
           "version": "0.0.5",
-          "checked_at": "2026-12-22T05:56:03.286323+00:00",
+          "checked_at": "2026-12-23T09:38:32.071742+00:00",
           "state": "verified"
         }
       ],
@@ -2806,7 +2806,7 @@
         "url": "https://inibuilds.com/products/fly2high-jackson-medgar-wiley-evers-kjan-msfs",
         "edition": "2020",
         "version": "0.0.5",
-        "checked_at": "2026-12-22T05:56:03.286323+00:00",
+        "checked_at": "2026-12-23T09:38:32.071742+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2826,7 +2826,7 @@
           "url": "https://inibuilds.com/products/fly2high-jacksonville-kjax-msfs",
           "edition": "2020",
           "version": "2.0.0",
-          "checked_at": "2026-12-22T05:56:03.279205+00:00",
+          "checked_at": "2026-12-23T09:38:32.083199+00:00",
           "state": "verified"
         }
       ],
@@ -2838,7 +2838,7 @@
         "url": "https://inibuilds.com/products/fly2high-jacksonville-kjax-msfs",
         "edition": "2020",
         "version": "2.0.0",
-        "checked_at": "2026-12-22T05:56:03.279205+00:00",
+        "checked_at": "2026-12-23T09:38:32.083199+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2858,7 +2858,7 @@
           "url": "https://inibuilds.com/products/inibuilds-new-york-john-f-kennedy-kjfk-msfs-2024",
           "edition": "2020+2024",
           "version": "1.1.1",
-          "checked_at": "2026-12-22T05:56:03.295433+00:00",
+          "checked_at": "2026-12-23T09:38:32.143061+00:00",
           "state": "verified"
         },
         {
@@ -2869,7 +2869,7 @@
           "url": "https://inibuilds.com/products/inibuilds-new-york-john-f-kennedy-kjfk-msfs",
           "edition": "2020",
           "version": "1.2.0",
-          "checked_at": "2026-12-22T05:56:03.501765+00:00",
+          "checked_at": "2026-12-23T09:38:32.162337+00:00",
           "state": "verified"
         }
       ],
@@ -2881,7 +2881,7 @@
         "url": "https://inibuilds.com/products/inibuilds-new-york-john-f-kennedy-kjfk-msfs-2024",
         "edition": "2020+2024",
         "version": "1.1.1",
-        "checked_at": "2026-12-22T05:56:03.295433+00:00",
+        "checked_at": "2026-12-23T09:38:32.143061+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2901,7 +2901,7 @@
           "url": "https://contrail.shop/products/flytampa-klas-las-vegas-v3-msfs-2024",
           "edition": "2020+2024",
           "version": "3.2.0",
-          "checked_at": "2026-12-22T05:56:03.458537+00:00",
+          "checked_at": "2026-12-23T09:38:32.191643+00:00",
           "state": "verified"
         }
       ],
@@ -2913,7 +2913,7 @@
         "url": "https://contrail.shop/products/flytampa-klas-las-vegas-v3-msfs-2024",
         "edition": "2020+2024",
         "version": "3.2.0",
-        "checked_at": "2026-12-22T05:56:03.458537+00:00",
+        "checked_at": "2026-12-23T09:38:32.191643+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -2943,9 +2943,9 @@
           "vendor": "iniBuilds",
           "url": "https://inibuilds.com/products/inibuilds-los-angeles-klax-msfs-2024",
           "edition": "2020+2024",
-          "version": null,
-          "state": "unavailable",
-          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
+          "version": "1.0.4",
+          "checked_at": "2026-12-23T09:38:32.219380+00:00",
+          "state": "verified"
         },
         {
           "score": 24,
@@ -2959,9 +2959,18 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": null,
-      "state": "needs_research",
-      "simmarket_search_count": 0
+      "selected": {
+        "score": 29,
+        "store": "iniBuilds",
+        "title": "iniBuilds Los Angeles (KLAX) for MSFS-2024",
+        "vendor": "iniBuilds",
+        "url": "https://inibuilds.com/products/inibuilds-los-angeles-klax-msfs-2024",
+        "edition": "2020+2024",
+        "version": "1.0.4",
+        "checked_at": "2026-12-23T09:38:32.219380+00:00",
+        "state": "verified"
+      },
+      "state": "source_found"
     },
     {
       "folder": "mkstudios-airport-klga-laguardia",
@@ -2978,7 +2987,7 @@
           "url": "https://contrail.shop/products/mk-studios-klga-new-york-laguardia-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:03.628207+00:00",
+          "checked_at": "2026-12-23T09:38:32.238769+00:00",
           "state": "verified"
         },
         {
@@ -3001,7 +3010,7 @@
         "url": "https://contrail.shop/products/mk-studios-klga-new-york-laguardia-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:03.628207+00:00",
+        "checked_at": "2026-12-23T09:38:32.238769+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3043,7 +3052,7 @@
           "url": "https://contrail.shop/products/taimodels-kmci-kansas-city-airport-msfs2020-2024",
           "edition": "2020+2024",
           "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:03.599732+00:00",
+          "checked_at": "2026-12-23T09:38:32.263865+00:00",
           "state": "verified"
         }
       ],
@@ -3055,7 +3064,7 @@
         "url": "https://contrail.shop/products/taimodels-kmci-kansas-city-airport-msfs2020-2024",
         "edition": "2020+2024",
         "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:03.599732+00:00",
+        "checked_at": "2026-12-23T09:38:32.263865+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3086,7 +3095,7 @@
           "url": "https://contrail.shop/products/kmdw-chicago-midway-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.3.0",
-          "checked_at": "2026-12-22T05:56:03.637520+00:00",
+          "checked_at": "2026-12-23T09:38:32.305172+00:00",
           "state": "verified"
         },
         {
@@ -3109,7 +3118,7 @@
         "url": "https://contrail.shop/products/kmdw-chicago-midway-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.3.0",
-        "checked_at": "2026-12-22T05:56:03.637520+00:00",
+        "checked_at": "2026-12-23T09:38:32.305172+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3140,7 +3149,7 @@
           "url": "https://contrail.shop/products/aerodesigns-kmht-manchester-boston-regional-airport-msfs-2020-2024",
           "edition": "2020+2024",
           "version": "1.0.1",
-          "checked_at": "2026-12-22T05:56:03.648413+00:00",
+          "checked_at": "2026-12-23T09:38:32.334199+00:00",
           "state": "verified"
         },
         {
@@ -3150,9 +3159,9 @@
           "vendor": "AeroDesigns",
           "url": "https://inibuilds.com/products/aerodesigns-manchester-boston-regional-kmht-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.0.1",
-          "checked_at": "2026-12-22T05:56:03.664454+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
       "selected": {
@@ -3163,7 +3172,7 @@
         "url": "https://contrail.shop/products/aerodesigns-kmht-manchester-boston-regional-airport-msfs-2020-2024",
         "edition": "2020+2024",
         "version": "1.0.1",
-        "checked_at": "2026-12-22T05:56:03.648413+00:00",
+        "checked_at": "2026-12-23T09:38:32.334199+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3194,7 +3203,7 @@
           "url": "https://contrail.shop/products/mk-studios-kmia-miami-intl-airport-msfs-2024",
           "edition": "2020+2024",
           "version": "1.0.3",
-          "checked_at": "2026-12-22T05:56:03.762704+00:00",
+          "checked_at": "2026-12-23T09:38:32.386042+00:00",
           "state": "verified"
         },
         {
@@ -3217,7 +3226,7 @@
         "url": "https://contrail.shop/products/mk-studios-kmia-miami-intl-airport-msfs-2024",
         "edition": "2020+2024",
         "version": "1.0.3",
-        "checked_at": "2026-12-22T05:56:03.762704+00:00",
+        "checked_at": "2026-12-23T09:38:32.386042+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3248,7 +3257,7 @@
           "url": "https://contrail.shop/products/kmsp-minneapolis-saint-paul-intl-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.5",
-          "checked_at": "2026-12-22T05:56:04.054945+00:00",
+          "checked_at": "2026-12-23T09:38:32.389994+00:00",
           "state": "verified"
         }
       ],
@@ -3260,7 +3269,7 @@
         "url": "https://contrail.shop/products/kmsp-minneapolis-saint-paul-intl-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.5",
-        "checked_at": "2026-12-22T05:56:04.054945+00:00",
+        "checked_at": "2026-12-23T09:38:32.389994+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3303,7 +3312,7 @@
           "url": "https://contrail.shop/products/kmsy-new-orleans-intl",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.7",
-          "checked_at": "2026-12-22T05:56:03.927532+00:00",
+          "checked_at": "2026-12-23T09:38:32.412020+00:00",
           "state": "verified"
         }
       ],
@@ -3315,7 +3324,7 @@
         "url": "https://contrail.shop/products/kmsy-new-orleans-intl",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.7",
-        "checked_at": "2026-12-22T05:56:03.927532+00:00",
+        "checked_at": "2026-12-23T09:38:32.412020+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3369,7 +3378,7 @@
           "url": "https://contrail.shop/products/koma-omaha-eppley-airfield-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "2.0.1",
-          "checked_at": "2026-12-22T05:56:03.920814+00:00",
+          "checked_at": "2026-12-23T09:38:32.487886+00:00",
           "state": "verified"
         },
         {
@@ -3392,7 +3401,7 @@
         "url": "https://contrail.shop/products/koma-omaha-eppley-airfield-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "2.0.1",
-        "checked_at": "2026-12-22T05:56:03.920814+00:00",
+        "checked_at": "2026-12-23T09:38:32.487886+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3412,7 +3421,7 @@
           "url": "https://contrail.shop/products/kont-ontario-international-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:04.012028+00:00",
+          "checked_at": "2026-12-23T09:38:32.493900+00:00",
           "state": "verified"
         },
         {
@@ -3435,7 +3444,7 @@
         "url": "https://contrail.shop/products/kont-ontario-international-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:04.012028+00:00",
+        "checked_at": "2026-12-23T09:38:32.493900+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3478,7 +3487,7 @@
           "url": "https://contrail.shop/products/korf-norfolk-intl",
           "edition": "MSFS (édition non précisée)",
           "version": "1.2.0",
-          "checked_at": "2026-12-22T05:56:04.054212+00:00",
+          "checked_at": "2026-12-23T09:38:32.506199+00:00",
           "state": "verified"
         }
       ],
@@ -3490,7 +3499,7 @@
         "url": "https://contrail.shop/products/korf-norfolk-intl",
         "edition": "MSFS (édition non précisée)",
         "version": "1.2.0",
-        "checked_at": "2026-12-22T05:56:04.054212+00:00",
+        "checked_at": "2026-12-23T09:38:32.506199+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3521,7 +3530,7 @@
           "url": "https://contrail.shop/products/iblueyonder-kpdx-portland-intl-v2-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "2.4.0",
-          "checked_at": "2026-12-22T05:56:04.099080+00:00",
+          "checked_at": "2026-12-23T09:38:32.548523+00:00",
           "state": "verified"
         }
       ],
@@ -3533,7 +3542,7 @@
         "url": "https://contrail.shop/products/iblueyonder-kpdx-portland-intl-v2-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "2.4.0",
-        "checked_at": "2026-12-22T05:56:04.099080+00:00",
+        "checked_at": "2026-12-23T09:38:32.548523+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3564,7 +3573,7 @@
           "url": "https://contrail.shop/products/kphl-philadelphia-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.4.0",
-          "checked_at": "2026-12-22T05:56:04.148908+00:00",
+          "checked_at": "2026-12-23T09:38:32.568585+00:00",
           "state": "verified"
         },
         {
@@ -3574,9 +3583,9 @@
           "vendor": "MK-STUDIOS",
           "url": "https://inibuilds.com/products/mk-studios-philadelphia-kphl-msfs",
           "edition": "2020",
-          "version": "1.4.0",
-          "checked_at": "2026-12-22T05:56:04.200278+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
       "selected": {
@@ -3587,7 +3596,7 @@
         "url": "https://contrail.shop/products/kphl-philadelphia-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.4.0",
-        "checked_at": "2026-12-22T05:56:04.148908+00:00",
+        "checked_at": "2026-12-23T09:38:32.568585+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3607,7 +3616,7 @@
           "url": "https://contrail.shop/products/flightbeam-jetstream-kphx-phoenix-sky-harbor-airport-msfs-2024",
           "edition": "2020+2024",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:04.294621+00:00",
+          "checked_at": "2026-12-23T09:38:32.636300+00:00",
           "state": "verified"
         }
       ],
@@ -3619,7 +3628,7 @@
         "url": "https://contrail.shop/products/flightbeam-jetstream-kphx-phoenix-sky-harbor-airport-msfs-2024",
         "edition": "2020+2024",
         "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:04.294621+00:00",
+        "checked_at": "2026-12-23T09:38:32.636300+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3650,7 +3659,7 @@
           "url": "https://contrail.shop/products/verticalsim-kpie-st-petersburg-clearwater-intl-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.3",
-          "checked_at": "2026-12-22T05:56:04.291497+00:00",
+          "checked_at": "2026-12-23T09:38:32.629869+00:00",
           "state": "verified"
         },
         {
@@ -3673,7 +3682,7 @@
         "url": "https://contrail.shop/products/verticalsim-kpie-st-petersburg-clearwater-intl-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.3",
-        "checked_at": "2026-12-22T05:56:04.291497+00:00",
+        "checked_at": "2026-12-23T09:38:32.629869+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3693,7 +3702,7 @@
           "url": "https://contrail.shop/products/dreamflight-kpvd-providence-airport-msfs-2020-2024",
           "edition": "2020+2024",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:04.365094+00:00",
+          "checked_at": "2026-12-23T09:38:32.670162+00:00",
           "state": "verified"
         }
       ],
@@ -3705,7 +3714,7 @@
         "url": "https://contrail.shop/products/dreamflight-kpvd-providence-airport-msfs-2020-2024",
         "edition": "2020+2024",
         "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:04.365094+00:00",
+        "checked_at": "2026-12-23T09:38:32.670162+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3724,23 +3733,14 @@
           "vendor": "Fly2High",
           "url": "https://inibuilds.com/products/fly2high-providence-kpvd-msfs",
           "edition": "2020",
-          "version": "4.5.0",
-          "checked_at": "2026-12-22T05:56:04.393484+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 21,
-        "store": "iniBuilds",
-        "title": "Fly2High Providence (KPVD) for MSFS-2020",
-        "vendor": "Fly2High",
-        "url": "https://inibuilds.com/products/fly2high-providence-kpvd-msfs",
-        "edition": "2020",
-        "version": "4.5.0",
-        "checked_at": "2026-12-22T05:56:04.393484+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "inibuilds-airport-kpvd-providence",
@@ -3780,7 +3780,7 @@
           "url": "https://contrail.shop/products/kpwm-portland-intl-jetport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:04.404199+00:00",
+          "checked_at": "2026-12-23T09:38:32.720018+00:00",
           "state": "verified"
         },
         {
@@ -3803,7 +3803,7 @@
         "url": "https://contrail.shop/products/kpwm-portland-intl-jetport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:04.404199+00:00",
+        "checked_at": "2026-12-23T09:38:32.720018+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3845,7 +3845,7 @@
           "url": "https://contrail.shop/products/krnt-renton-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.3.0",
-          "checked_at": "2026-12-22T05:56:04.523607+00:00",
+          "checked_at": "2026-12-23T09:38:32.727604+00:00",
           "state": "verified"
         },
         {
@@ -3868,7 +3868,7 @@
         "url": "https://contrail.shop/products/krnt-renton-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.3.0",
-        "checked_at": "2026-12-22T05:56:04.523607+00:00",
+        "checked_at": "2026-12-23T09:38:32.727604+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3888,7 +3888,7 @@
           "url": "https://contrail.shop/products/verticalsim-krsw-southwest-florida-intl-airport-msfs-2020-2024",
           "edition": "2020+2024",
           "version": "2.0.0",
-          "checked_at": "2026-12-22T05:56:04.515001+00:00",
+          "checked_at": "2026-12-23T09:38:32.773888+00:00",
           "state": "verified"
         },
         {
@@ -3911,7 +3911,7 @@
         "url": "https://contrail.shop/products/verticalsim-krsw-southwest-florida-intl-airport-msfs-2020-2024",
         "edition": "2020+2024",
         "version": "2.0.0",
-        "checked_at": "2026-12-22T05:56:04.515001+00:00",
+        "checked_at": "2026-12-23T09:38:32.773888+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -3942,7 +3942,7 @@
           "url": "https://contrail.shop/products/ksan-san-diego-intl",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.6",
-          "checked_at": "2026-12-22T05:56:04.614323+00:00",
+          "checked_at": "2026-12-23T09:38:32.821864+00:00",
           "state": "verified"
         }
       ],
@@ -3954,7 +3954,7 @@
         "url": "https://contrail.shop/products/ksan-san-diego-intl",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.6",
-        "checked_at": "2026-12-22T05:56:04.614323+00:00",
+        "checked_at": "2026-12-23T09:38:32.821864+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -4020,7 +4020,7 @@
           "url": "https://contrail.shop/products/gaya-ksba-santa-barbara-municipal-airport-msfs-2024",
           "edition": "2020+2024",
           "version": "1.0.1",
-          "checked_at": "2026-12-22T05:56:04.760780+00:00",
+          "checked_at": "2026-12-23T09:38:32.871960+00:00",
           "state": "verified"
         },
         {
@@ -4043,7 +4043,7 @@
         "url": "https://contrail.shop/products/gaya-ksba-santa-barbara-municipal-airport-msfs-2024",
         "edition": "2020+2024",
         "version": "1.0.1",
-        "checked_at": "2026-12-22T05:56:04.760780+00:00",
+        "checked_at": "2026-12-23T09:38:32.871960+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -4074,7 +4074,7 @@
           "url": "https://contrail.shop/products/mk-studios-ksea-seattle-tacoma-airport-msfs-2020-2024",
           "edition": "2020+2024",
           "version": "1.0.2",
-          "checked_at": "2026-12-22T05:56:04.743484+00:00",
+          "checked_at": "2026-12-23T09:38:32.875532+00:00",
           "state": "verified"
         },
         {
@@ -4097,7 +4097,7 @@
         "url": "https://contrail.shop/products/mk-studios-ksea-seattle-tacoma-airport-msfs-2020-2024",
         "edition": "2020+2024",
         "version": "1.0.2",
-        "checked_at": "2026-12-22T05:56:04.743484+00:00",
+        "checked_at": "2026-12-23T09:38:32.875532+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -4117,7 +4117,7 @@
           "url": "https://contrail.shop/products/taimodels-ksfb-orlando-sanford-airport-msfs2020-2024",
           "edition": "2020+2024",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:04.775392+00:00",
+          "checked_at": "2026-12-23T09:38:32.974433+00:00",
           "state": "verified"
         }
       ],
@@ -4129,7 +4129,7 @@
         "url": "https://contrail.shop/products/taimodels-ksfb-orlando-sanford-airport-msfs2020-2024",
         "edition": "2020+2024",
         "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:04.775392+00:00",
+        "checked_at": "2026-12-23T09:38:32.974433+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -4149,7 +4149,7 @@
           "url": "https://contrail.shop/products/flightbeam-ksfo-san-francisco-captains-edition-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.3.5",
-          "checked_at": "2026-12-22T05:56:04.899582+00:00",
+          "checked_at": "2026-12-23T09:38:32.923284+00:00",
           "state": "verified"
         }
       ],
@@ -4161,7 +4161,7 @@
         "url": "https://contrail.shop/products/flightbeam-ksfo-san-francisco-captains-edition-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.3.5",
-        "checked_at": "2026-12-22T05:56:04.899582+00:00",
+        "checked_at": "2026-12-23T09:38:32.923284+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -4236,7 +4236,7 @@
           "url": "https://contrail.shop/products/ksrq-sarasota-bradenton-intl",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:04.807416+00:00",
+          "checked_at": "2026-12-23T09:38:32.908145+00:00",
           "state": "verified"
         },
         {
@@ -4259,7 +4259,7 @@
         "url": "https://contrail.shop/products/ksrq-sarasota-bradenton-intl",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:04.807416+00:00",
+        "checked_at": "2026-12-23T09:38:32.908145+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -4290,7 +4290,7 @@
           "url": "https://contrail.shop/products/ksyr-syracuse-hancock-intl-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:04.795992+00:00",
+          "checked_at": "2026-12-23T09:38:32.973584+00:00",
           "state": "verified"
         },
         {
@@ -4313,7 +4313,7 @@
         "url": "https://contrail.shop/products/ksyr-syracuse-hancock-intl-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:04.795992+00:00",
+        "checked_at": "2026-12-23T09:38:32.973584+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -4333,7 +4333,7 @@
           "url": "https://contrail.shop/products/ktnp-twentynine-palms-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.1",
-          "checked_at": "2026-12-22T05:56:04.964773+00:00",
+          "checked_at": "2026-12-23T09:38:33.038817+00:00",
           "state": "verified"
         }
       ],
@@ -4345,7 +4345,7 @@
         "url": "https://contrail.shop/products/ktnp-twentynine-palms-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.1",
-        "checked_at": "2026-12-22T05:56:04.964773+00:00",
+        "checked_at": "2026-12-23T09:38:33.038817+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -4365,7 +4365,7 @@
           "url": "https://contrail.shop/products/verticalsim-ktpa-tampa-international-airport-msfs",
           "edition": "MSFS (édition non précisée)",
           "version": "1.5.0",
-          "checked_at": "2026-12-22T05:56:05.013790+00:00",
+          "checked_at": "2026-12-23T09:38:33.025167+00:00",
           "state": "verified"
         },
         {
@@ -4388,7 +4388,7 @@
         "url": "https://contrail.shop/products/verticalsim-ktpa-tampa-international-airport-msfs",
         "edition": "MSFS (édition non précisée)",
         "version": "1.5.0",
-        "checked_at": "2026-12-22T05:56:05.013790+00:00",
+        "checked_at": "2026-12-23T09:38:33.025167+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -4408,7 +4408,7 @@
           "url": "https://contrail.shop/products/ktpf-peter-o-knight-airport",
           "edition": "MSFS (édition non précisée)",
           "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:05.035649+00:00",
+          "checked_at": "2026-12-23T09:38:33.088720+00:00",
           "state": "verified"
         }
       ],
@@ -4420,7 +4420,7 @@
         "url": "https://contrail.shop/products/ktpf-peter-o-knight-airport",
         "edition": "MSFS (édition non précisée)",
         "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:05.035649+00:00",
+        "checked_at": "2026-12-23T09:38:33.088720+00:00",
         "state": "verified"
       },
       "state": "source_found"
@@ -4439,9 +4439,9 @@
           "vendor": "Fly2High",
           "url": "https://contrail.shop/products/fly2high-ktul-tulsa-airport-msfs2024",
           "edition": "2020+2024",
-          "version": "3.1.0",
-          "checked_at": "2026-12-22T05:56:05.066590+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 23,
@@ -4455,18 +4455,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 28,
-        "store": "Contrail",
-        "title": "KTUL - Tulsa Airport MSFS24",
-        "vendor": "Fly2High",
-        "url": "https://contrail.shop/products/fly2high-ktul-tulsa-airport-msfs2024",
-        "edition": "2020+2024",
-        "version": "3.1.0",
-        "checked_at": "2026-12-22T05:56:05.066590+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "feelthere-airport-ktus-tucson",
@@ -4493,23 +4484,14 @@
           "vendor": "Sim-Wings",
           "url": "https://contrail.shop/products/panc-ted-stevens-anchorage-intl-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:05.130177+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "PANC - Ted Stevens Anchorage Intl. MSFS",
-        "vendor": "Sim-Wings",
-        "url": "https://contrail.shop/products/panc-ted-stevens-anchorage-intl-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:05.130177+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "nss-airport-phdh-dillingham",
@@ -4525,9 +4507,9 @@
           "vendor": "Northern Sky Studio",
           "url": "https://contrail.shop/products/northern-sky-studios-phdh-dillingham-airfield-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:05.065293+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 21,
@@ -4541,18 +4523,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "PHDH - Dillingham Airfield MSFS",
-        "vendor": "Northern Sky Studio",
-        "url": "https://contrail.shop/products/northern-sky-studios-phdh-dillingham-airfield-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:05.065293+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "nss-airport-phli-lihue",
@@ -5031,23 +5004,14 @@
           "vendor": "SoFly",
           "url": "https://inibuilds.com/products/sofly-mataveri-scip-msfs",
           "edition": "2020",
-          "version": "2.0.1",
-          "checked_at": "2026-12-22T05:56:05.520608+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 21,
-        "store": "iniBuilds",
-        "title": "SoFly Mataveri (SCIP) for MSFS-2020",
-        "vendor": "SoFly",
-        "url": "https://inibuilds.com/products/sofly-mataveri-scip-msfs",
-        "edition": "2020",
-        "version": "2.0.1",
-        "checked_at": "2026-12-22T05:56:05.520608+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "simulacionextrema-airport-scjo-canal-bajo",
@@ -5187,23 +5151,14 @@
           "vendor": "Sierrasim Simulation",
           "url": "https://inibuilds.com/products/sierrasim-simulation-olaya-herrera-skmd-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "2.5.2",
-          "checked_at": "2026-12-22T05:56:05.517524+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 23,
-        "store": "iniBuilds",
-        "title": "Sierrasim Simulation Olaya Herrera (SKMD) for MSFS",
-        "vendor": "Sierrasim Simulation",
-        "url": "https://inibuilds.com/products/sierrasim-simulation-olaya-herrera-skmd-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "2.5.2",
-        "checked_at": "2026-12-22T05:56:05.517524+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "teikofstudio-airport-skpe-matecana",
@@ -5567,9 +5522,9 @@
           "vendor": "WF Scenery Studio",
           "url": "https://contrail.shop/products/zspd-shanghai-pudong-p3d",
           "edition": "unknown",
-          "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:05.579550+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
       "selected": null,
@@ -5772,23 +5727,14 @@
           "vendor": "Project MAX",
           "url": "https://inibuilds.com/products/project-max-sultan-hasanuddin-waaa-msfs",
           "edition": "2020",
-          "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:05.773176+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 21,
-        "store": "iniBuilds",
-        "title": "Project MAX Sultan Hasanuddin (WAAA) for MSFS-2020",
-        "vendor": "Project MAX",
-        "url": "https://inibuilds.com/products/project-max-sultan-hasanuddin-waaa-msfs",
-        "edition": "2020",
-        "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:05.773176+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "aerosoft-airport-wadd-ngurah-rai",
@@ -5895,9 +5841,9 @@
           "vendor": "Drzewiecki Design",
           "url": "https://contrail.shop/products/rjaa-tokyo-narita-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.3.0",
-          "checked_at": "2026-12-22T05:56:05.748028+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 23,
@@ -5911,18 +5857,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "RJAA - Tokyo Narita MSFS",
-        "vendor": "Drzewiecki Design",
-        "url": "https://contrail.shop/products/rjaa-tokyo-narita-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.3.0",
-        "checked_at": "2026-12-22T05:56:05.748028+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "technobrain-airport-rjbb-kansai",
@@ -5982,9 +5919,9 @@
           "vendor": "VueloSimple",
           "url": "https://contrail.shop/products/vrmm-velana-airport-maldives-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.2.0",
-          "checked_at": "2026-12-22T05:56:05.732209+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 21,
@@ -5998,18 +5935,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "VRMM - Velana Airport Maldives MSFS",
-        "vendor": "VueloSimple",
-        "url": "https://contrail.shop/products/vrmm-velana-airport-maldives-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.2.0",
-        "checked_at": "2026-12-22T05:56:05.732209+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "kui-airport-zmck-chinggis-khaan",
@@ -6195,9 +6123,9 @@
           "vendor": "Cloudsurf Asia Simulations",
           "url": "https://contrail.shop/products/rpvm-mactan-cebu-intl-airport-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.1.1",
-          "checked_at": "2026-12-22T05:56:05.886022+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 21,
@@ -6211,18 +6139,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "RPVM - Mactan Cebu Airport MSFS",
-        "vendor": "Cloudsurf Asia Simulations",
-        "url": "https://contrail.shop/products/rpvm-mactan-cebu-intl-airport-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.1.1",
-        "checked_at": "2026-12-22T05:56:05.886022+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "cloudsurfasiasimulations-airport-rpvp-puerto-princesa",
@@ -6597,9 +6516,9 @@
           "vendor": "SLH Sim Designs",
           "url": "https://contrail.shop/products/tffa-la-desirade-airport-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:06.039210+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 21,
@@ -6613,18 +6532,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "TFFA - La Désirade Airport MSFS",
-        "vendor": "SLH Sim Designs",
-        "url": "https://contrail.shop/products/tffa-la-desirade-airport-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:06.039210+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "slhsimdesigns-airport-tffr-pointe-a-pitre",
@@ -6674,9 +6584,9 @@
           "vendor": "VueloSimple",
           "url": "https://contrail.shop/products/mwcr-owen-roberts-airport",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.0.3",
-          "checked_at": "2026-12-22T05:56:06.116132+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 21,
@@ -6690,18 +6600,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "MWCR - Owen Roberts Airport MSFS",
-        "vendor": "VueloSimple",
-        "url": "https://contrail.shop/products/mwcr-owen-roberts-airport",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.0.3",
-        "checked_at": "2026-12-22T05:56:06.116132+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "finalapproach-airport-mkjs-sangster",
@@ -6807,23 +6708,14 @@
           "vendor": "MXI Design",
           "url": "https://inibuilds.com/products/mxi-design-tirana-nene-tereza-lati-msfs",
           "edition": "2020",
-          "version": "1.00",
-          "checked_at": "2026-12-22T05:56:06.238401+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 21,
-        "store": "iniBuilds",
-        "title": "MXI Design Tirana Nene Tereza (LATI) for MSFS-2020",
-        "vendor": "MXI Design",
-        "url": "https://inibuilds.com/products/mxi-design-tirana-nene-tereza-lati-msfs",
-        "edition": "2020",
-        "version": "1.00",
-        "checked_at": "2026-12-22T05:56:06.238401+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "slv-airport-lati-tirana",
@@ -6953,9 +6845,9 @@
           "vendor": "M'M Simulations",
           "url": "https://contrail.shop/products/mm-simulations-eddg-munster-osnabruck-airport-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.0.5",
-          "checked_at": "2026-12-22T05:56:06.297639+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 23,
@@ -6969,18 +6861,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "EDDG - Münster Osnabrück Airport MSFS",
-        "vendor": "M'M Simulations",
-        "url": "https://contrail.shop/products/mm-simulations-eddg-munster-osnabruck-airport-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.0.5",
-        "checked_at": "2026-12-22T05:56:06.297639+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "simwings-airport-eddh-hamburg",
@@ -7076,9 +6959,9 @@
           "vendor": "MK Studios",
           "url": "https://contrail.shop/products/mk-studios-eddl-dusseldorf-airport-msfs-2020-2024",
           "edition": "2020+2024",
-          "version": "1.1.1",
-          "checked_at": "2026-12-22T05:56:06.390438+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 23,
@@ -7092,18 +6975,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 28,
-        "store": "Contrail",
-        "title": "EDDL - Dusseldorf Airport MSFS20/24",
-        "vendor": "MK Studios",
-        "url": "https://contrail.shop/products/mk-studios-eddl-dusseldorf-airport-msfs-2020-2024",
-        "edition": "2020+2024",
-        "version": "1.1.1",
-        "checked_at": "2026-12-22T05:56:06.390438+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "simwings-airport-eddm-munich",
@@ -7491,9 +7365,9 @@
           "vendor": "MaccoSim",
           "url": "https://contrail.shop/products/egbb-birmingham",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:06.536586+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 21,
@@ -7507,18 +7381,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "EGBB - Birmingham MSFS",
-        "vendor": "MaccoSim",
-        "url": "https://contrail.shop/products/egbb-birmingham",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:06.536586+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "pyreegue-airport-egbb-birmingham",
@@ -7863,23 +7728,14 @@
           "vendor": "MK-STUDIOS",
           "url": "https://inibuilds.com/products/mk-studios-cork-eick-msfs",
           "edition": "2020",
-          "version": "1.4.0",
-          "checked_at": "2026-12-22T05:56:06.730834+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 21,
-        "store": "iniBuilds",
-        "title": "MK-STUDIOS Cork (EICK) for MSFS-2020",
-        "vendor": "MK-STUDIOS",
-        "url": "https://inibuilds.com/products/mk-studios-cork-eick-msfs",
-        "edition": "2020",
-        "version": "1.4.0",
-        "checked_at": "2026-12-22T05:56:06.730834+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "mkstudios-airport-eidw-dublin",
@@ -7895,9 +7751,9 @@
           "vendor": "MK Studios",
           "url": "https://contrail.shop/products/eidw-dublin-airport-v2-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "2.3.3",
-          "checked_at": "2026-12-22T05:56:06.717553+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 21,
@@ -7911,18 +7767,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 30,
-        "store": "Contrail",
-        "title": "EIDW - Dublin Airport v2 MSFS",
-        "vendor": "MK Studios",
-        "url": "https://contrail.shop/products/eidw-dublin-airport-v2-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "2.3.3",
-        "checked_at": "2026-12-22T05:56:06.717553+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "mkstudios-airport-einn-shannon",
@@ -7995,9 +7842,9 @@
           "vendor": "Digital Design",
           "url": "https://contrail.shop/products/lows-salzburg-airport",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.2.1",
-          "checked_at": "2026-12-22T05:56:06.778117+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 21,
@@ -8011,18 +7858,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "LOWS - Salzburg Airport MSFS",
-        "vendor": "Digital Design",
-        "url": "https://contrail.shop/products/lows-salzburg-airport",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.2.1",
-        "checked_at": "2026-12-22T05:56:06.778117+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "rdpresets-airport-lows-salzburg",
@@ -8621,9 +8459,9 @@
           "vendor": "MK Studios",
           "url": "https://contrail.shop/products/mkstudios-gcts-tenerife-south-airport-v2-msfs2024",
           "edition": "2020+2024",
-          "version": "2.0.1",
-          "checked_at": "2026-12-22T05:56:07.063901+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 26,
@@ -8637,18 +8475,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 33,
-        "store": "Contrail",
-        "title": "GCTS - Tenerife South Airport v2 MSFS24",
-        "vendor": "MK Studios",
-        "url": "https://contrail.shop/products/mkstudios-gcts-tenerife-south-airport-v2-msfs2024",
-        "edition": "2020+2024",
-        "version": "2.0.1",
-        "checked_at": "2026-12-22T05:56:07.063901+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "simwings-airport-gcts-tenerife-sur",
@@ -8835,23 +8664,14 @@
           "vendor": "LVFR",
           "url": "https://contrail.shop/products/lemd-madrid-barajas-intl",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.0.10",
-          "checked_at": "2026-12-22T05:56:07.134766+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "LEMD - Madrid Barajas Intl. MSFS",
-        "vendor": "LVFR",
-        "url": "https://contrail.shop/products/lemd-madrid-barajas-intl",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.0.10",
-        "checked_at": "2026-12-22T05:56:07.134766+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "barellimsfsaddon-airport-lemg-malaga",
@@ -8946,9 +8766,9 @@
           "vendor": "MK Studios",
           "url": "https://contrail.shop/products/leso-san-sebastian-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.2.0",
-          "checked_at": "2026-12-22T05:56:07.141339+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 21,
@@ -8962,18 +8782,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "LESO - San Sebastian MSFS",
-        "vendor": "MK Studios",
-        "url": "https://contrail.shop/products/leso-san-sebastian-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.2.0",
-        "checked_at": "2026-12-22T05:56:07.141339+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "mkstudios-airport-lezl-seville",
@@ -9000,23 +8811,14 @@
           "vendor": "MK-STUDIOS",
           "url": "https://inibuilds.com/products/mk-studios-seville-lezl-msfs",
           "edition": "2020",
-          "version": "1.3.0",
-          "checked_at": "2026-12-22T05:56:07.220819+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 21,
-        "store": "iniBuilds",
-        "title": "MK-STUDIOS Seville (LEZL) for MSFS-2020",
-        "vendor": "MK-STUDIOS",
-        "url": "https://inibuilds.com/products/mk-studios-seville-lezl-msfs",
-        "edition": "2020",
-        "version": "1.3.0",
-        "checked_at": "2026-12-22T05:56:07.220819+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "drzewieckidesign-airport-eetn-tallinn",
@@ -9100,9 +8902,9 @@
           "vendor": "M'M Simulations",
           "url": "https://contrail.shop/products/mm-simulations-efou-oulu-airport-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.2.0",
-          "checked_at": "2026-12-22T05:56:07.235181+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 23,
@@ -9111,23 +8913,14 @@
           "vendor": "M'M Simulations",
           "url": "https://inibuilds.com/products/mm-simulations-oulu-efou-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.2.0",
-          "checked_at": "2026-12-22T05:56:07.305860+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "EFOU - Oulu Airport MSFS",
-        "vendor": "M'M Simulations",
-        "url": "https://contrail.shop/products/mm-simulations-efou-oulu-airport-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.2.0",
-        "checked_at": "2026-12-22T05:56:07.235181+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "mkstudios-airport-efro-rovaniemi",
@@ -9268,23 +9061,14 @@
           "vendor": "Flightbeam",
           "url": "https://contrail.shop/products/lfbo-toulouse-blagnac-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:07.422610+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "LFBO - Toulouse-Blagnac MSFS",
-        "vendor": "Flightbeam",
-        "url": "https://contrail.shop/products/lfbo-toulouse-blagnac-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:07.422610+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "francevfr-airport-lfbp-pau-pyrenees",
@@ -9892,23 +9676,14 @@
           "vendor": "FlyTampa",
           "url": "https://contrail.shop/products/lgav-athens-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "2.2.0",
-          "checked_at": "2026-12-22T05:56:07.556460+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "LGAV - Athens MSFS",
-        "vendor": "FlyTampa",
-        "url": "https://contrail.shop/products/lgav-athens-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "2.2.0",
-        "checked_at": "2026-12-22T05:56:07.556460+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "atelic-airport-lgko-kos",
@@ -9924,9 +9699,9 @@
           "vendor": "Atelic",
           "url": "https://contrail.shop/products/atelic-lgko-kos-airport-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.1.1",
-          "checked_at": "2026-12-22T05:56:07.523213+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 23,
@@ -9940,18 +9715,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "LGKO - Kos International Airport MSFS",
-        "vendor": "Atelic",
-        "url": "https://contrail.shop/products/atelic-lgko-kos-airport-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.1.1",
-        "checked_at": "2026-12-22T05:56:07.523213+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "gaya-airport-lgkr-corfu",
@@ -9978,9 +9744,9 @@
           "vendor": "Gaya Simulations",
           "url": "https://inibuilds.com/products/gaya-simulations-corfu-lgkr-msfs",
           "edition": "2020+2024",
-          "version": "1.0.3",
-          "checked_at": "2026-12-22T05:56:07.627217+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 23,
@@ -9991,18 +9757,9 @@
           "edition": "2020"
         }
       ],
-      "selected": {
-        "score": 26,
-        "store": "iniBuilds",
-        "title": "Gaya Simulations Corfu (LGKR) for MSFS-2024",
-        "vendor": "Gaya Simulations",
-        "url": "https://inibuilds.com/products/gaya-simulations-corfu-lgkr-msfs",
-        "edition": "2020+2024",
-        "version": "1.0.3",
-        "checked_at": "2026-12-22T05:56:07.627217+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "mmsimulations-airport-lgkv-kavala",
@@ -10300,23 +10057,14 @@
           "vendor": "MXI Design",
           "url": "https://inibuilds.com/products/mxi-design-zakynthos-lgza-msfs",
           "edition": "2020",
-          "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:07.759295+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 21,
-        "store": "iniBuilds",
-        "title": "MXI Design Zakynthos Dionysios Solomos (LGZA) for MSFS-2020",
-        "vendor": "MXI Design",
-        "url": "https://inibuilds.com/products/mxi-design-zakynthos-lgza-msfs",
-        "edition": "2020",
-        "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:07.759295+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "fsimstudios-airport-bggh-nuuk",
@@ -10343,23 +10091,14 @@
           "vendor": "FSimStudios",
           "url": "https://inibuilds.com/products/fsimstudios-nuuk-bggh-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:07.848305+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 23,
-        "store": "iniBuilds",
-        "title": "FSimStudios Nuuk (BGGH) for MSFS",
-        "vendor": "FSimStudios",
-        "url": "https://inibuilds.com/products/fsimstudios-nuuk-bggh-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:07.848305+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "fsimstudios-airport-bgjn-ilulissat",
@@ -10386,23 +10125,14 @@
           "vendor": "FSimStudios",
           "url": "https://inibuilds.com/products/fsimstudios-ilulissat-airport-bgjn-msfs-2024",
           "edition": "2020+2024",
-          "version": "1.0",
-          "checked_at": "2026-12-22T05:56:07.817399+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 26,
-        "store": "iniBuilds",
-        "title": "FSimStudios Ilulissat (BGJN) for MSFS-2024",
-        "vendor": "FSimStudios",
-        "url": "https://inibuilds.com/products/fsimstudios-ilulissat-airport-bgjn-msfs-2024",
-        "edition": "2020+2024",
-        "version": "1.0",
-        "checked_at": "2026-12-22T05:56:07.817399+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "mkstudios-airport-bgsf-kangerlussuaq",
@@ -10452,23 +10182,14 @@
           "vendor": "FlyTampa",
           "url": "https://contrail.shop/products/flytampa-eham-amsterdam-msfs",
           "edition": "2020+2024",
-          "version": "1.3.2",
-          "checked_at": "2026-12-22T05:56:07.817983+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 28,
-        "store": "Contrail",
-        "title": "EHAM - Amsterdam MSFS20/24",
-        "vendor": "FlyTampa",
-        "url": "https://contrail.shop/products/flytampa-eham-amsterdam-msfs",
-        "edition": "2020+2024",
-        "version": "1.3.2",
-        "checked_at": "2026-12-22T05:56:07.817983+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "stsimulations-airport-ehbk-maastricht",
@@ -10530,9 +10251,9 @@
           "vendor": "SoFly",
           "url": "https://contrail.shop/products/sofly-lhbp-budapest-airport-msfs2024",
           "edition": "2020+2024",
-          "version": "1.1.1",
-          "checked_at": "2026-12-22T05:56:07.869013+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 23,
@@ -10541,23 +10262,14 @@
           "vendor": "SoFly",
           "url": "https://inibuilds.com/products/sofly-budapest-lhbp-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.1.1",
-          "checked_at": "2026-12-22T05:56:07.904756+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 28,
-        "store": "Contrail",
-        "title": "LHBP - Budapest Airport MSFS24",
-        "vendor": "SoFly",
-        "url": "https://contrail.shop/products/sofly-lhbp-budapest-airport-msfs2024",
-        "edition": "2020+2024",
-        "version": "1.1.1",
-        "checked_at": "2026-12-22T05:56:07.869013+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "mkstudios-airport-ekvg-vagar",
@@ -10573,9 +10285,9 @@
           "vendor": "MK Studios",
           "url": "https://contrail.shop/products/mkstudios-ekvg-vagar-airport-v2-msfs2024",
           "edition": "2020+2024",
-          "version": "2.0.0",
-          "checked_at": "2026-12-22T05:56:07.951132+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 26,
@@ -10589,18 +10301,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 33,
-        "store": "Contrail",
-        "title": "EKVG - Vagar Airport v2 MSFS24",
-        "vendor": "MK Studios",
-        "url": "https://contrail.shop/products/mkstudios-ekvg-vagar-airport-v2-msfs2024",
-        "edition": "2020+2024",
-        "version": "2.0.0",
-        "checked_at": "2026-12-22T05:56:07.951132+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "pyreegue-airport-egaa-belfast",
@@ -10707,23 +10410,14 @@
           "vendor": "SimPixel",
           "url": "https://inibuilds.com/products/simpixel-bari-libd-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.2.2",
-          "checked_at": "2026-12-22T05:56:08.100646+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 23,
-        "store": "iniBuilds",
-        "title": "SimPixel Bari (LIBD) for MSFS",
-        "vendor": "SimPixel",
-        "url": "https://inibuilds.com/products/simpixel-bari-libd-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.2.2",
-        "checked_at": "2026-12-22T05:56:08.100646+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "supersonic-airport-libd-bari",
@@ -10933,23 +10627,14 @@
           "vendor": "Atelic",
           "url": "https://inibuilds.com/products/atelic-venice-lipz-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.0.4",
-          "checked_at": "2026-12-22T05:56:08.250442+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 23,
-        "store": "iniBuilds",
-        "title": "Atelic Venice (LIPZ) for MSFS",
-        "vendor": "Atelic",
-        "url": "https://inibuilds.com/products/atelic-venice-lipz-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.0.4",
-        "checked_at": "2026-12-22T05:56:08.250442+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "barellimsfsaddon-airport-lipz-venice-marco-polo",
@@ -10987,9 +10672,9 @@
           "vendor": "MK Studios",
           "url": "https://contrail.shop/products/mk-studios-lirf-rome-fiumicino-v2-msfs-2020-2024",
           "edition": "2020+2024",
-          "version": "2.0.2",
-          "checked_at": "2026-12-22T05:56:08.230504+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 23,
@@ -11003,18 +10688,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 33,
-        "store": "Contrail",
-        "title": "LIRF - Rome Fiumicino v2 MSFS20/24",
-        "vendor": "MK Studios",
-        "url": "https://contrail.shop/products/mk-studios-lirf-rome-fiumicino-v2-msfs-2020-2024",
-        "edition": "2020+2024",
-        "version": "2.0.2",
-        "checked_at": "2026-12-22T05:56:08.230504+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "rdpresets-airport-lirn-naples",
@@ -11153,23 +10829,14 @@
           "vendor": "M'M Simulations",
           "url": "https://inibuilds.com/products/mm-simulations-vilnius-eyvi-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.1.3",
-          "checked_at": "2026-12-22T05:56:08.261646+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 23,
-        "store": "iniBuilds",
-        "title": "M'M Simulations Vilnius (EYVI) for MSFS",
-        "vendor": "M'M Simulations",
-        "url": "https://inibuilds.com/products/mm-simulations-vilnius-eyvi-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.1.3",
-        "checked_at": "2026-12-22T05:56:08.261646+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "atelic-airport-ellx-luxembourg",
@@ -11230,9 +10897,9 @@
           "vendor": "SoFly",
           "url": "https://contrail.shop/products/sofly-lwoh-ohrid-airport-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.0.2",
-          "checked_at": "2026-12-22T05:56:08.294131+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 21,
@@ -11246,18 +10913,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "LWOH - Ohrid Airport MSFS",
-        "vendor": "SoFly",
-        "url": "https://contrail.shop/products/sofly-lwoh-ohrid-airport-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.0.2",
-        "checked_at": "2026-12-22T05:56:08.294131+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "aerosoft-airport-lwsk-skopje",
@@ -11432,23 +11090,14 @@
           "vendor": "M'M Simulations",
           "url": "https://inibuilds.com/products/mm-simulations-harstad-narvik-enev-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.2.1",
-          "checked_at": "2026-12-22T05:56:08.530768+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 23,
-        "store": "iniBuilds",
-        "title": "M'M Simulations Harstad Narvik (ENEV) for MSFS",
-        "vendor": "M'M Simulations",
-        "url": "https://inibuilds.com/products/mm-simulations-harstad-narvik-enev-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.2.1",
-        "checked_at": "2026-12-22T05:56:08.530768+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "aerosoft-airport-engm-oslo",
@@ -11667,7 +11316,7 @@
           "edition": "2020+2024",
           "version": null,
           "state": "unavailable",
-          "reason": "ValueError: Version non publiée ou format non reconnu"
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 23,
@@ -11676,23 +11325,14 @@
           "vendor": "Drzewiecki Design",
           "url": "https://inibuilds.com/products/drzewiecki-design-katowice-epkt-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:08.667537+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 23,
-        "store": "iniBuilds",
-        "title": "Drzewiecki Design Katowice (EPKT) for MSFS",
-        "vendor": "Drzewiecki Design",
-        "url": "https://inibuilds.com/products/drzewiecki-design-katowice-epkt-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:08.667537+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "drzewieckidesign-airport-eplb-lublin",
@@ -11719,23 +11359,14 @@
           "vendor": "Drzewiecki Design",
           "url": "https://inibuilds.com/products/drzewiecki-design-lublin-eplb-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.3.0",
-          "checked_at": "2026-12-22T05:56:08.671698+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 23,
-        "store": "iniBuilds",
-        "title": "Drzewiecki Design Lublin (EPLB) for MSFS",
-        "vendor": "Drzewiecki Design",
-        "url": "https://inibuilds.com/products/drzewiecki-design-lublin-eplb-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.3.0",
-        "checked_at": "2026-12-22T05:56:08.671698+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "drzewieckidesign-airport-eprz-rzeszow-jasionka",
@@ -12024,9 +11655,9 @@
           "vendor": "MLD Scenery",
           "url": "https://contrail.shop/products/lria-iasi-international-airport-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.0.2",
-          "checked_at": "2026-12-22T05:56:08.834457+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 21,
@@ -12035,23 +11666,14 @@
           "vendor": "MLD Scenery",
           "url": "https://inibuilds.com/products/mld-scenery-iasi-lria-msfs",
           "edition": "2020",
-          "version": "1.00",
-          "checked_at": "2026-12-22T05:56:08.848077+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "LRIA - Iasi International Airport MSFS",
-        "vendor": "MLD Scenery",
-        "url": "https://contrail.shop/products/lria-iasi-international-airport-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.0.2",
-        "checked_at": "2026-12-22T05:56:08.834457+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "barellimsfsaddon-airport-lrop-bucharest",
@@ -12338,23 +11960,14 @@
           "vendor": "AG Sim",
           "url": "https://inibuilds.com/products/ag-sim-wangen-lachen-lspv-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.6.0",
-          "checked_at": "2026-12-22T05:56:08.964292+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 23,
-        "store": "iniBuilds",
-        "title": "AG Sim Wangen-Lachen (LSPV) for MSFS",
-        "vendor": "AG Sim",
-        "url": "https://inibuilds.com/products/ag-sim-wangen-lachen-lspv-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.6.0",
-        "checked_at": "2026-12-22T05:56:08.964292+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "flylogic-airport-lspv-wangen-lachen",
@@ -12415,9 +12028,9 @@
           "vendor": "AG Sim",
           "url": "https://contrail.shop/products/lsze-bad-ragaz-airfield-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.5.0",
-          "checked_at": "2026-12-22T05:56:08.953292+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 23,
@@ -12431,18 +12044,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "LSZE - Bad Ragaz Airfield MSFS",
-        "vendor": "AG Sim",
-        "url": "https://contrail.shop/products/lsze-bad-ragaz-airfield-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.5.0",
-        "checked_at": "2026-12-22T05:56:08.953292+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "flylogic-airport-lsze-bad-ragaz",
@@ -12480,9 +12084,9 @@
           "vendor": "MK Studios",
           "url": "https://contrail.shop/products/mk-studios-lszh-zurich-airport-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.1.2",
-          "checked_at": "2026-12-22T05:56:09.017402+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 23,
@@ -12496,18 +12100,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "LSZH - Zurich Airport MSFS",
-        "vendor": "MK Studios",
-        "url": "https://contrail.shop/products/mk-studios-lszh-zurich-airport-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.1.2",
-        "checked_at": "2026-12-22T05:56:09.017402+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "agsim-airport-lszm-mollis",
@@ -12591,9 +12186,9 @@
           "vendor": "AG Sim",
           "url": "https://contrail.shop/products/lszt-lommis-airfield-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.0.0",
-          "checked_at": "2026-12-22T05:56:09.105758+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 21,
@@ -12607,18 +12202,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "LSZT - Lommis Airfield MSFS",
-        "vendor": "AG Sim",
-        "url": "https://contrail.shop/products/lszt-lommis-airfield-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.0.0",
-        "checked_at": "2026-12-22T05:56:09.105758+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "agsim-airport-lszx-schanis",
@@ -12894,23 +12480,14 @@
           "vendor": "Azrsim",
           "url": "https://inibuilds.com/products/azrsim-jeddah-oejn-msfs-2024",
           "edition": "2020+2024",
-          "version": "1.0.3",
-          "checked_at": "2026-12-22T05:56:09.257613+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 26,
-        "store": "iniBuilds",
-        "title": "Azrsim Jeddah King Abdulaziz (OEJN) for MSFS-2024",
-        "vendor": "Azrsim",
-        "url": "https://inibuilds.com/products/azrsim-jeddah-oejn-msfs-2024",
-        "edition": "2020+2024",
-        "version": "1.0.3",
-        "checked_at": "2026-12-22T05:56:09.257613+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "azrsim-airport-oerk-riyadh",
@@ -13006,9 +12583,9 @@
           "vendor": "iniBuilds",
           "url": "https://inibuilds.com/products/inibuilds-dubai-omdb-msfs-2024",
           "edition": "2020+2024",
-          "version": "2.0.3",
-          "checked_at": "2026-12-22T05:56:09.367369+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 24,
@@ -13022,18 +12599,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 34,
-        "store": "iniBuilds",
-        "title": "iniBuilds Dubai V2 (OMDB) for MSFS-2024",
-        "vendor": "iniBuilds",
-        "url": "https://inibuilds.com/products/inibuilds-dubai-omdb-msfs-2024",
-        "edition": "2020+2024",
-        "version": "2.0.3",
-        "checked_at": "2026-12-22T05:56:09.367369+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "homasim-airport-oiaw-ahvaz",
@@ -13140,9 +12708,9 @@
           "vendor": "iniBuilds",
           "url": "https://inibuilds.com/products/inibuilds-doha-hamad-othh-msfs-2024",
           "edition": "2020+2024",
-          "version": "1.1.1",
-          "checked_at": "2026-12-22T05:56:09.411925+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 21,
@@ -13156,18 +12724,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 29,
-        "store": "iniBuilds",
-        "title": "iniBuilds Doha Hamad (OTHH) for MSFS-2024",
-        "vendor": "iniBuilds",
-        "url": "https://inibuilds.com/products/inibuilds-doha-hamad-othh-msfs-2024",
-        "edition": "2020+2024",
-        "version": "1.1.1",
-        "checked_at": "2026-12-22T05:56:09.411925+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "orbx-airport-ybbn-brisbane",
@@ -13217,23 +12776,14 @@
           "vendor": "Shunts Scenery",
           "url": "https://contrail.shop/products/ycdr-caloundra-airport-msfs",
           "edition": "MSFS (édition non précisée)",
-          "version": "2.1.0",
-          "checked_at": "2026-12-22T05:56:09.413857+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "YCDR - Caloundra Airport MSFS",
-        "vendor": "Shunts Scenery",
-        "url": "https://contrail.shop/products/ycdr-caloundra-airport-msfs",
-        "edition": "MSFS (édition non précisée)",
-        "version": "2.1.0",
-        "checked_at": "2026-12-22T05:56:09.413857+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "auscene-airport-ylhi-lord-howe-island",
@@ -13483,23 +13033,14 @@
           "vendor": "iniBuilds",
           "url": "https://inibuilds.com/products/inibuilds-nadi-nffn-msfs",
           "edition": "2020",
-          "version": "1.0.3",
-          "checked_at": "2026-12-22T05:56:09.587056+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 24,
-        "store": "iniBuilds",
-        "title": "iniBuilds Nadi (NFFN) for MSFS-2020",
-        "vendor": "iniBuilds",
-        "url": "https://inibuilds.com/products/inibuilds-nadi-nffn-msfs",
-        "edition": "2020",
-        "version": "1.0.3",
-        "checked_at": "2026-12-22T05:56:09.587056+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "kiwiflightsim-airport-ncrg-rarotonga",
@@ -13970,9 +13511,9 @@
           "vendor": "Digital Design",
           "url": "https://contrail.shop/products/urss-sochi-international",
           "edition": "MSFS (édition non précisée)",
-          "version": "1.1.0",
-          "checked_at": "2026-12-22T05:56:09.652598+00:00",
-          "state": "verified"
+          "version": null,
+          "state": "unavailable",
+          "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         },
         {
           "score": 21,
@@ -13986,18 +13527,9 @@
           "reason": "HTTPError: HTTP Error 429: Too Many Requests"
         }
       ],
-      "selected": {
-        "score": 25,
-        "store": "Contrail",
-        "title": "URSS - Sochi International MSFS",
-        "vendor": "Digital Design",
-        "url": "https://contrail.shop/products/urss-sochi-international",
-        "edition": "MSFS (édition non précisée)",
-        "version": "1.1.0",
-        "checked_at": "2026-12-22T05:56:09.652598+00:00",
-        "state": "verified"
-      },
-      "state": "source_found"
+      "selected": null,
+      "state": "needs_research",
+      "simmarket_search_count": 0
     },
     {
       "folder": "digitaldesign-airport-uudd-moscow",
@@ -14079,5 +13611,5 @@
       "simmarket_search_count": 0
     }
   ],
-  "simmarket_checked_at": "2026-12-22T05:57:34.148008+00:00"
+  "simmarket_checked_at": "2026-12-23T09:40:30.645151+00:00"
 }
