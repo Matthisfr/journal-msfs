@@ -1,118 +1,58 @@
 {
   "state": "ok",
   "username": "Matthis",
-  "retrieved_at": "2026-12-23T09:44:40.662299+00:00",
+  "retrieved_at": "2026-12-24T06:04:28.100374+00:00",
   "origin": {
-    "icao": "CYQB",
-    "name": "JEAN LESAGE INTL"
+    "icao": "EINN",
+    "name": "SHANNON INTL"
   },
   "destination": {
-    "icao": "KIAD",
-    "name": "WASHINGTON DULLES INTL"
+    "icao": "LFPO",
+    "name": "ORLY"
   },
   "flight_number": "2809",
   "aircraft": "A320",
-  "route": "DCT PENTU Q824 CATOG DCT EPTUL DCT SYR J59 PSB WAYNZ2",
-  "altitude": "38000",
-  "enroute_time": "01:35:52",
-  "scheduled_departure": "2026-12-21T10:05:00Z",
-  "scheduled_arrival": "2026-12-21T12:10:00Z",
-  "generated_at": "2026-12-21T09:33:56Z",
+  "route": "DCT SHA DCT STU DCT SAM DCT TSU DCT",
+  "altitude": "35000",
+  "enroute_time": "01:19:42",
+  "scheduled_departure": "2026-12-23T15:10:00Z",
+  "scheduled_arrival": "2026-12-23T17:00:00Z",
+  "generated_at": "2026-12-23T14:36:18Z",
   "route_points": [
     {
-      "lat": 46.562222,
-      "lon": -71.721667,
-      "name": "PENTU"
+      "lat": 52.721,
+      "lon": -8.885222,
+      "name": "SHA"
     },
     {
-      "lat": 46.459872,
-      "lon": -71.909336,
-      "name": "APLAK"
+      "lat": 51.994686,
+      "lon": -5.040194,
+      "name": "STU"
     },
     {
-      "lat": 46.074289,
-      "lon": -72.605142,
-      "name": "URVAS"
-    },
-    {
-      "lat": 45.917167,
-      "lon": -72.883758,
-      "name": "CATOG"
-    },
-    {
-      "lat": 45.233848,
-      "lon": -73.719236,
+      "lat": 51.96228,
+      "lon": -4.915651,
       "name": "TOC"
     },
     {
-      "lat": 45.076944,
-      "lon": -73.907222,
-      "name": "EPTUL"
+      "lat": 50.95525,
+      "lon": -1.345056,
+      "name": "SAM"
     },
     {
-      "lat": 43.160519,
-      "lon": -76.204558,
-      "name": "SYR"
-    },
-    {
-      "lat": 42.871872,
-      "lon": -76.443075,
-      "name": "AUDIL"
-    },
-    {
-      "lat": 42.657692,
-      "lon": -76.618361,
-      "name": "EXTOL"
-    },
-    {
-      "lat": 42.219733,
-      "lon": -76.972381,
-      "name": "CNTER"
-    },
-    {
-      "lat": 41.372144,
-      "lon": -77.641314,
-      "name": "ZUUCS"
-    },
-    {
-      "lat": 40.983287,
-      "lon": -77.941407,
+      "lat": 49.701577,
+      "lon": 0.675839,
       "name": "TOD"
     },
     {
-      "lat": 40.916258,
-      "lon": -77.992717,
-      "name": "PSB"
+      "lat": 48.753722,
+      "lon": 2.102361,
+      "name": "TSU"
     },
     {
-      "lat": 40.51755,
-      "lon": -77.875283,
-      "name": "JARAF"
-    },
-    {
-      "lat": 40.082936,
-      "lon": -77.748892,
-      "name": "PRIVO"
-    },
-    {
-      "lat": 39.914008,
-      "lon": -77.700217,
-      "name": "DAFIX"
-    },
-    {
-      "lat": 39.742383,
-      "lon": -77.651025,
-      "name": "WAYNZ"
-    },
-    {
-      "lat": 39.616078,
-      "lon": -77.621881,
-      "name": "SULII"
-    },
-    {
-      "lat": 38.947456,
-      "lon": -77.459928,
-      "name": "KIAD"
+      "lat": 48.723333,
+      "lon": 2.379444,
+      "name": "LFPO"
     }
   ]
 }

@@ -1079,9 +1079,9 @@
         "url": "https://contrail.shop/products/atelic-eddc-dresden-airport-msfs-2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_ce0c7b23-fed4-4308-a9c7-10a450774707_1200x1200.jpg?v=1774289711",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.0.0",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       },
       {
         "publisher": "JUSTSIM",
@@ -1129,9 +1129,9 @@
         "url": "https://contrail.shop/products/mk-studios-eddl-dusseldorf-airport-msfs-2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_0e1943d5-ff21-4979-b910-6a68e7adec37_1200x1200.webp?v=1748426034",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.1.1",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Partagé",
@@ -1265,9 +1265,9 @@
         "url": "https://contrail.shop/products/egcc-manchester-airport",
         "image": "https://contrail.shop/cdn/shop/products/thumb_a3ceaa8e-7e82-4fa6-9898-06e308c9264d_1200x1200.jpg?v=1674666915",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.2.0",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       },
       {
         "publisher": "TAIMODELS",
@@ -1295,9 +1295,9 @@
         "url": "https://contrail.shop/products/eggp-liverpool-john-lennon-airport",
         "image": "https://contrail.shop/cdn/shop/products/thumb_7cce8b0b-a451-4884-8971-df00701dd622_1200x1200.jpg?v=1674664969",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.5.0",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       },
       {
         "publisher": "inibuilds",
@@ -1355,9 +1355,9 @@
         "url": "https://contrail.shop/products/lows-salzburg-airport",
         "image": "https://contrail.shop/cdn/shop/products/thumb_8e4fac6e-aa8d-4497-afd1-5a3ddacff502_1200x1200.jpg?v=1674664988",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.2.1",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       },
       {
         "publisher": "RDPresets",
@@ -1385,9 +1385,9 @@
         "url": "https://contrail.shop/products/gaya-loww-vienna-international-airport-msfs-2024",
         "image": "https://contrail.shop/cdn/shop/files/LOWW_MSFS2024_35_1200x1200.png?v=1795714438",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.0.1",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       },
       {
         "publisher": "Gaya Simulations",
@@ -1575,9 +1575,9 @@
         "url": "https://contrail.shop/products/gcts-tenerife-south-airport",
         "image": "https://contrail.shop/cdn/shop/products/thumb_e8525d76-9dfb-42ea-a2f3-1e64174838a9_1200x1200.jpg?v=1674667936",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.4.0",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",
@@ -2419,7 +2419,7 @@
         "image": "https://contrail.shop/cdn/shop/files/thumb_22d980c6-5d85-49e6-83c9-d113ab0d5d97_1200x1200.webp?v=1729290688",
         "image_checked": true,
         "comparison": "update",
-        "server_version": "1.2.1",
+        "server_version": "1.2.2",
         "version_state": "Mise à jour disponible"
       }
     ],
@@ -2528,9 +2528,9 @@
         "url": "https://contrail.shop/products/lsze-bad-ragaz-airfield-msfs",
         "image": "https://contrail.shop/cdn/shop/products/thumb_dc7b41f0-53ad-4706-bc15-c91e03754378_1200x1200.jpg?v=1674659359",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.5.0",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       },
       {
         "publisher": "Anton Schoenenberger",
@@ -2568,9 +2568,9 @@
         "url": "https://contrail.shop/products/mk-studios-lszh-zurich-airport-msfs",
         "image": "https://contrail.shop/cdn/shop/files/thumb_3d6bc5c9-3cf7-45ba-bbb8-5e1a632c5c24_1200x1200.webp?v=1733858281",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.1.2",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "MK Studios (visuel)",
@@ -2614,9 +2614,9 @@
         "url": "https://contrail.shop/products/ltbs-dalaman-intl-msfs",
         "image": "https://contrail.shop/cdn/shop/files/thumb_f9e855fc-a33c-4bb4-967a-e719c99211e9_1200x1200.jpg?v=1769416457",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.7.0",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -2644,9 +2644,9 @@
         "url": "https://contrail.shop/products/scenerytr-ltfj-istanbul-sabiha-gokcen-airport-msfs-2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_73973cf1-1228-4e94-80fc-9f289577a3e1_1200x1200.jpg?v=1770105851",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.0.5",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",
