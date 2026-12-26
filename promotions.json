@@ -1,0 +1,188 @@
+[
+  {
+    "category": "Matériel Airbus",
+    "title": "Rowsfire — A107 PRO",
+    "detail": "429,99 $ au lieu de 499,99 $ (−70 $), compatible Fenix A320/MSFS 2024. Offre jusqu’au 25 décembre heure du Pacifique.",
+    "url": "https://rowsfire.com/products/rowsfire-a107-pro-a320pro-a320-max-light-overhead-panel",
+    "end": "2026-12-25",
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "Matériel Airbus",
+    "title": "Rowsfire — Noël 2026",
+    "detail": "13 à 16 % selon quantité sur les accessoires éligibles ; compatibilité à vérifier par panneau.",
+    "url": "https://rowsfire.com/pages/christmas-sale",
+    "end": "2026-12-25",
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "Aéroport MSFS 2024",
+    "title": "CYXY — Whitehorse",
+    "icao": "CYXY",
+    "detail": "8,39 € au lieu de 11,99 € (−30 %).",
+    "url": "https://secure.simmarket.com/promotions/9181",
+    "end": "2027-01-05",
+    "owned": false,
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "Aéroport MSFS 2024",
+    "title": "OPCH — Chitral",
+    "icao": "OPCH",
+    "detail": "6,99 € au lieu de 9,99 € (−30 %).",
+    "url": "https://secure.simmarket.com/promotions/9181",
+    "end": "2027-01-05",
+    "owned": false,
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "Aéroport MSFS 2024",
+    "title": "MYAM — Marsh Harbour",
+    "icao": "MYAM",
+    "detail": "8,12 € au lieu de 12,49 € (−35 %).",
+    "url": "https://secure.simmarket.com/promotions/9187",
+    "end": "2027-01-05",
+    "owned": false,
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "Aéroport MSFS 2024",
+    "title": "NZNV — Invercargill",
+    "icao": "NZNV",
+    "detail": "6,49 € au lieu de 9,99 € (−35 %).",
+    "url": "https://secure.simmarket.com/promotions/9187",
+    "end": "2027-01-05",
+    "owned": false,
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "Aéroport MSFS 2024",
+    "title": "CYKF — Waterloo",
+    "icao": "CYKF",
+    "detail": "10,07 € au lieu de 15,49 € (−35 %).",
+    "url": "https://secure.simmarket.com/promotions/9187",
+    "end": "2027-01-05",
+    "owned": false,
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "Aéroport MSFS 2024",
+    "title": "SPST — Tarapoto",
+    "icao": "SPST",
+    "detail": "7,49 € au lieu de 9,99 € (−25 %).",
+    "url": "https://secure.simmarket.com/promotions/9196",
+    "end": "2027-01-06",
+    "owned": false,
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "Aéroport MSFS 2024",
+    "title": "SPJC — Lima V2",
+    "icao": "SPJC",
+    "detail": "8,77 € au lieu de 13,49 € (−35 %).",
+    "url": "https://secure.simmarket.com/promotions/9196",
+    "end": "2027-01-06",
+    "owned": true,
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "Aéroport MSFS 2024",
+    "title": "GCHI — El Hierro",
+    "icao": "GCHI",
+    "detail": "9,79 € au lieu de 13,99 € (−30 %).",
+    "url": "https://secure.simmarket.com/promotions/9147",
+    "end": "2027-01-06",
+    "owned": false,
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "Aéroport MSFS 2024",
+    "title": "LFAC — Calais",
+    "icao": "LFAC",
+    "detail": "7,69 € au lieu de 10,99 € (−30 %).",
+    "url": "https://secure.simmarket.com/promotions/9147",
+    "end": "2027-01-06",
+    "owned": false,
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "Aéroport MSFS 2024",
+    "title": "LSZT — Lommis",
+    "icao": "LSZT",
+    "detail": "5,99 € au lieu de 7,49 € (−20 %).",
+    "url": "https://secure.simmarket.com/promotions/9147",
+    "end": "2027-01-06",
+    "owned": true,
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "Aéroport MSFS 2024",
+    "title": "KJAC — Jackson Hole",
+    "icao": "KJAC",
+    "detail": "9,74 € au lieu de 14,99 € (−35 %).",
+    "url": "https://secure.simmarket.com/promotions/9120",
+    "end": "2027-01-01",
+    "owned": true,
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "Aéroport MSFS 2024",
+    "title": "KPVD — T.F. Green",
+    "icao": "KPVD",
+    "detail": "10,19 € au lieu de 16,99 € (−40 %).",
+    "url": "https://secure.simmarket.com/promotions/9120",
+    "end": "2027-01-01",
+    "owned": true,
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "Avion MSFS 2024",
+    "title": "RANS S6S — FlyBoy Simulations",
+    "detail": "12,94 € au lieu de 18,49 € (−30 %).",
+    "url": "https://secure.simmarket.com/promotions/9164",
+    "end": "2027-01-07",
+    "checked_at": "2026-12-22"
+  },
+  {
+    "category": "MIP A320 — Fournisseur",
+    "title": "SKALARKI — panneaux MIP A320-232",
+    "detail": "Ensemble de panneaux MIP £432 TTC (sans écrans ni instruments). Tarif catalogue, pas une promotion Black Friday confirmée.",
+    "url": "https://skalarki-electronics.com/products/a320-232-mip",
+    "kind": "catalogue"
+  },
+  {
+    "category": "MIP A320 — Fournisseur",
+    "title": "SKALARKI — MIP pilote équipé",
+    "detail": "Version CS £2 278,80 TTC, comprenant notamment écrans, commandes et panneaux. Tarif catalogue, pas une remise confirmée.",
+    "url": "https://skalarki-electronics.com/products/homeline-mip-panel-package-std",
+    "kind": "catalogue"
+  },
+  {
+    "category": "MIP A320 — Fournisseur",
+    "title": "VIER IM POTT — MIP professionnel",
+    "detail": "Ensemble de panneaux MIP professionnel : 1 962,31 € TTC (tarif catalogue, hors promotion).",
+    "url": "https://www.vier-im-pott.com/en/shop/product/a320-mip-panel-set-professional-cockpit-builder",
+    "kind": "catalogue"
+  },
+  {
+    "category": "MIP A320 — Fournisseur",
+    "title": "SIMWORX — MIP structure aluminium",
+    "detail": "Structure MIP largeur complète dès 1 499 € sans moniteurs, 1 999 € avec supports pour écrans ; compatibilité WINWING FCU proposée. Tarifs catalogue.",
+    "url": "https://sim-worx.com/a320-full-cockpit.html",
+    "kind": "catalogue"
+  },
+  {
+    "category": "MIP A320 — Fournisseur",
+    "title": "NexGenSim — MIP & Glareshield Pro",
+    "detail": "Structure MIP et glareshield à partir de 1 050 $ ; tarif catalogue.",
+    "url": "https://nexgensim.com/fr/collections/a320/all-units/",
+    "kind": "catalogue"
+  },
+  {
+    "category": "MIP A320 — Fournisseur",
+    "title": "HomeCockpits.fr — MIP complet",
+    "detail": "MIP et glareshield complets à 12 800 € TTC ; vérifier compatibilité Fenix et disponibilité avant commande. Tarif catalogue.",
+    "url": "https://www.homecockpits.fr/fr/accueil/485-mip-a320-glareshield.html",
+    "kind": "catalogue"
+  }
+]

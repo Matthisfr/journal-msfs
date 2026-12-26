@@ -1,0 +1,58 @@
+{
+  "state": "ok",
+  "username": "Matthis",
+  "retrieved_at": "2026-12-26T06:11:37.819695+00:00",
+  "origin": {
+    "icao": "EINN",
+    "name": "SHANNON INTL"
+  },
+  "destination": {
+    "icao": "LFPO",
+    "name": "ORLY"
+  },
+  "flight_number": "2809",
+  "aircraft": "A320",
+  "route": "DCT SHA DCT STU DCT SAM DCT TSU DCT",
+  "altitude": "35000",
+  "enroute_time": "01:19:42",
+  "scheduled_departure": "2026-12-23T15:10:00Z",
+  "scheduled_arrival": "2026-12-23T17:00:00Z",
+  "generated_at": "2026-12-23T14:36:18Z",
+  "route_points": [
+    {
+      "lat": 52.721,
+      "lon": -8.885222,
+      "name": "SHA"
+    },
+    {
+      "lat": 51.994686,
+      "lon": -5.040194,
+      "name": "STU"
+    },
+    {
+      "lat": 51.96228,
+      "lon": -4.915651,
+      "name": "TOC"
+    },
+    {
+      "lat": 50.95525,
+      "lon": -1.345056,
+      "name": "SAM"
+    },
+    {
+      "lat": 49.701577,
+      "lon": 0.675839,
+      "name": "TOD"
+    },
+    {
+      "lat": 48.753722,
+      "lon": 2.102361,
+      "name": "TSU"
+    },
+    {
+      "lat": 48.723333,
+      "lon": 2.379444,
+      "name": "LFPO"
+    }
+  ]
+}
