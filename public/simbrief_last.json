@@ -1,58 +1,103 @@
 {
   "state": "ok",
   "username": "Matthis",
-  "retrieved_at": "2026-12-26T06:11:37.819695+00:00",
+  "retrieved_at": "2026-12-27T06:06:08.693520+00:00",
   "origin": {
-    "icao": "EINN",
-    "name": "SHANNON INTL"
+    "icao": "LFBO",
+    "name": "BLAGNAC"
   },
   "destination": {
-    "icao": "LFPO",
-    "name": "ORLY"
+    "icao": "LFMN",
+    "name": "NICE/COTE D'AZUR"
   },
   "flight_number": "2809",
   "aircraft": "A320",
-  "route": "DCT SHA DCT STU DCT SAM DCT TSU DCT",
-  "altitude": "35000",
-  "enroute_time": "01:19:42",
-  "scheduled_departure": "2026-12-23T15:10:00Z",
-  "scheduled_arrival": "2026-12-23T17:00:00Z",
-  "generated_at": "2026-12-23T14:36:18Z",
+  "route": "AMOL7A AMOLO DCT DEGOL DCT FJR DCT MTG DCT ABLAK ABLA8R",
+  "altitude": "29000",
+  "enroute_time": "00:47:35",
+  "scheduled_departure": "2026-12-26T10:30:00Z",
+  "scheduled_arrival": "2026-12-26T11:45:00Z",
+  "generated_at": "2026-12-26T09:56:06Z",
   "route_points": [
     {
-      "lat": 52.721,
-      "lon": -8.885222,
-      "name": "SHA"
+      "lat": 43.574528,
+      "lon": 1.420639,
+      "name": "BO140"
     },
     {
-      "lat": 51.994686,
-      "lon": -5.040194,
-      "name": "STU"
+      "lat": 43.701833,
+      "lon": 1.70425,
+      "name": "BO143"
     },
     {
-      "lat": 51.96228,
-      "lon": -4.915651,
+      "lat": 43.861083,
+      "lon": 1.8675,
+      "name": "BO145"
+    },
+    {
+      "lat": 43.921556,
+      "lon": 2.021639,
+      "name": "MEDAP"
+    },
+    {
+      "lat": 43.827944,
+      "lon": 2.57875,
+      "name": "AMOLO"
+    },
+    {
+      "lat": 43.780556,
+      "lon": 2.852194,
+      "name": "DEGOL"
+    },
+    {
+      "lat": 43.701367,
+      "lon": 3.300043,
       "name": "TOC"
     },
     {
-      "lat": 50.95525,
-      "lon": -1.345056,
-      "name": "SAM"
+      "lat": 43.578361,
+      "lon": 3.974722,
+      "name": "FJR"
     },
     {
-      "lat": 49.701577,
-      "lon": 0.675839,
+      "lat": 43.401346,
+      "lon": 5.002191,
       "name": "TOD"
     },
     {
-      "lat": 48.753722,
-      "lon": 2.102361,
-      "name": "TSU"
+      "lat": 43.386306,
+      "lon": 5.086833,
+      "name": "MTG"
     },
     {
-      "lat": 48.723333,
-      "lon": 2.379444,
-      "name": "LFPO"
+      "lat": 43.501389,
+      "lon": 5.438333,
+      "name": "ABLAK"
+    },
+    {
+      "lat": 43.567778,
+      "lon": 5.674722,
+      "name": "ABILI"
+    },
+    {
+      "lat": 43.595833,
+      "lon": 6.101111,
+      "name": "AMFOU"
+    },
+    {
+      "lat": 43.503889,
+      "lon": 6.434444,
+      "name": "TIPIK"
+    },
+    {
+      "lat": 43.384583,
+      "lon": 6.606361,
+      "name": "MUS"
+    },
+    {
+      "lat": 43.665278,
+      "lon": 7.215,
+      "name": "LFMN"
     }
   ]
 }

@@ -3,18 +3,27 @@
   "profile_url": "https://pilots.sayintentions.ai/u/Mathis",
   "username": "Mathis",
   "rank": "Senior 1st Officer",
-  "flight_hours": 117,
-  "ifr_hours": 115,
+  "flight_hours": 118,
+  "ifr_hours": 116,
   "vfr_hours": 2,
-  "total_flights": 68,
+  "total_flights": 69,
   "airports_visited": 67,
   "source": "profil public Gate 404 (navigateur Chromium)",
   "rank_badge": "sayintentions-rank.svg",
   "recent_flights": [
     {
+      "id": "IFR-885158994",
+      "aircraft": "F-FENX",
+      "when": "yesterday",
+      "origin": "LFBO",
+      "destination": "LFMN",
+      "rules": "IFR",
+      "duration": "1h 23m"
+    },
+    {
       "id": "IFR-885101805",
       "aircraft": "F-FENX",
-      "when": "2 days ago",
+      "when": "3 days ago",
       "origin": "EINN",
       "destination": "LFPO",
       "rules": "IFR",
@@ -23,7 +32,7 @@
     {
       "id": "IFR-885057636",
       "aircraft": "F-FENX",
-      "when": "5 days ago",
+      "when": "6 days ago",
       "origin": "CYQB",
       "destination": "KIAD",
       "rules": "IFR",
@@ -59,7 +68,7 @@
     {
       "id": "IFR-884889790",
       "aircraft": "F-FENX",
-      "when": "1 week ago",
+      "when": "2 weeks ago",
       "origin": "EDDH",
       "destination": "LFMN",
       "rules": "IFR",
@@ -91,18 +100,9 @@
       "destination": "LFMN",
       "rules": "IFR",
       "duration": "2h 2m"
-    },
-    {
-      "id": "IFR-884756123",
-      "aircraft": "F-FENX",
-      "when": "2 weeks ago",
-      "origin": "CYVR",
-      "destination": "KBZN",
-      "rules": "IFR",
-      "duration": "1h 48m"
     }
   ],
-  "flights_checked_at": "2026-12-26T06:12:15.210443+00:00",
-  "verified_at": "2026-12-26T06:12:15.210443+00:00",
-  "checked_at": "2026-12-26T06:12:15.210443+00:00"
+  "flights_checked_at": "2026-12-27T06:06:35.102489+00:00",
+  "verified_at": "2026-12-27T06:06:35.102489+00:00",
+  "checked_at": "2026-12-27T06:06:35.102489+00:00"
 }
