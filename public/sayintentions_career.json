@@ -23,7 +23,7 @@
     {
       "id": "IFR-885101805",
       "aircraft": "F-FENX",
-      "when": "3 days ago",
+      "when": "4 days ago",
       "origin": "EINN",
       "destination": "LFPO",
       "rules": "IFR",
@@ -102,7 +102,7 @@
       "duration": "2h 2m"
     }
   ],
-  "flights_checked_at": "2026-12-27T06:06:35.102489+00:00",
-  "verified_at": "2026-12-27T06:06:35.102489+00:00",
-  "checked_at": "2026-12-27T06:06:35.102489+00:00"
+  "flights_checked_at": "2026-12-27T10:18:27.339799+00:00",
+  "verified_at": "2026-12-27T10:18:27.339799+00:00",
+  "checked_at": "2026-12-27T10:18:27.339799+00:00"
 }
