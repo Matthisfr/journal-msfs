@@ -1,1 +1,2 @@
-2026-12-28T07:01:12+01:00 — Collecte totale matinale du 28 décembre 2026 (Europe/Paris)
+2026-12-29T09:03:37+01:00
+Rattrapage 09h Europe/Paris : collecte totale du matin absente sur main et gh-pages.
