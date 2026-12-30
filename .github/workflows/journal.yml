@@ -348,6 +348,41 @@ jobs:
             fi
           fi
 
+      # La collecte météo seule peut précéder un job de publication déjà en file.
+      # Ne jamais écraser une météo plus récente avec le snapshot du push initial.
+      - name: Conserver le fichier météo le plus récent
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git fetch origin main gh-pages
+          python - <<'PY'
+          import datetime as dt, json, subprocess
+          from pathlib import Path
+          path = Path('public/weather_all.json')
+          def stamp(blob):
+              try:
+                  data = json.loads(blob)
+                  if not data.get('stations'):
+                      return None
+                  date = dt.datetime.fromisoformat(data['checked_at'].replace('Z', '+00:00'))
+                  return date if date.tzinfo else None
+              except (ValueError, KeyError, TypeError):
+                  return None
+          best = path.read_bytes() if path.exists() else b''
+          best_stamp = stamp(best)
+          for ref in ('origin/main:public/weather_all.json', 'origin/gh-pages:weather_all.json'):
+              result = subprocess.run(['git', 'show', ref], capture_output=True)
+              if result.returncode:
+                  continue
+              date = stamp(result.stdout)
+              if date is not None and (best_stamp is None or date > best_stamp):
+                  best, best_stamp = result.stdout, date
+          if best_stamp is not None:
+              path.write_bytes(best)
+              print('Météo retenue pour publication :', best_stamp.isoformat())
+          else:
+              raise RuntimeError('Aucune météo valide à publier')
+          PY
+
       # Publication de secours par branche, indépendante de actions/deploy-pages.
       - name: Publier les fichiers dans gh-pages
         if: steps.gate.outputs.run == 'true'
