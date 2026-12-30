@@ -1,6 +1,6 @@
 /* Carte météo des aéroports du Journal — observations réelles uniquement. */
 (()=>{'use strict';
-let map,layer,loading=false,rangeCircle=null,routeLine=null,routeTimeMarker=null,coordinates={};const weatherMarkers=[];const missingMarkers=[];
+let map,layer,loading=false,rangeCircle=null,routeLine=null,routeTimeMarker=null,coordinates={};const weatherMarkers=[];const missingMarkers=[];let nearbyCoverageStatus='';
 const $=id=>document.getElementById(id);
 let activeSimbriefFlight=null;
 function simbriefDuration(raw){const m=String(raw||'').match(/^(\d+):(\d{2})(?::\d{2})?$/);return m?Number(m[1])+' h '+m[2]:null}
@@ -123,10 +123,11 @@ function applyFilters(){
  if(!layer)return;
  const wx=new Set([...document.querySelectorAll('#wx-phenomena input:checked')].map(x=>x.value));
  const fc=new Set([...document.querySelectorAll('#wx-flight input:checked')].map(x=>x.value));
- layer.clearLayers();let shown=0;
- for(const x of weatherMarkers)if(fc.has(x.flight)&&x.kinds.some(k=>wx.has(k))){layer.addLayer(x.marker);shown++}
+ layer.clearLayers();let shown=0,shownNearby=0;
+ const showNearby=$('wx-nearby-enabled')?.checked!==false;
+ for(const x of weatherMarkers)if((!x.approximate||showNearby)&&fc.has(x.flight)&&x.kinds.some(k=>wx.has(k))){layer.addLayer(x.marker);shown++;if(x.approximate)shownNearby++}
  if(wx.size===7&&fc.size===4)for(const item of missingMarkers)layer.addLayer(item.marker);
- const count=$('weather-map-count');if(count)count.textContent=shown+' stations affichées sur '+weatherMarkers.length+' METAR récents · '+missingMarkers.length+' sans METAR';
+ const count=$('weather-map-count');if(count){const nearby=weatherMarkers.filter(x=>x.approximate).length;count.textContent=shown+' météos affichées (dont '+shownNearby+' approximatives) · '+(weatherMarkers.length-nearby)+' METAR locaux · '+nearby+' météos voisines · '+missingMarkers.length+' sans météo'+(nearbyCoverageStatus==='partial'?' · Cache mondial indisponible : stations du Journal seulement':nearbyCoverageStatus==='unavailable'?' · Météo voisine indisponible':'');}
 }
 document.addEventListener('change',e=>{if(e.target.closest('#wx-filters'))applyFilters()});
 document.addEventListener('click',e=>{if(e.target.closest('#wx-reset')){document.querySelectorAll('#wx-filters input[type=checkbox]').forEach(x=>x.checked=true);applyFilters()}});
@@ -349,7 +350,7 @@ async function load(){
 }
 
 function renderWeatherStations(weather,coords,names){
-  weatherMarkers.length=0;missingMarkers.length=0;
+  weatherMarkers.length=0;missingMarkers.length=0;nearbyCoverageStatus=weather.nearby_status||'';
   const valid=new Set(),bounds=[];
   for(const a of weather.stations||[]){
    const c=coords[a.icao];if(!c||!Number.isFinite(Number(c.lat))||!Number.isFinite(Number(c.lon)))continue;
@@ -359,10 +360,22 @@ function renderWeatherStations(weather,coords,names){
    marker.bindPopup('<div class="wx-popup"><h3>'+symbol.html+' '+safe(airportPopupTitle(a.icao,c,a.name,names.get(a.icao)))+'</h3>'+popupAirportActions(a.icao)+'<p><strong>Observation :</strong> '+safe(a.observed_at||'')+'</p><pre>'+safe(a.raw||'METAR absent')+'</pre><h4>Décodage du METAR</h4>'+decode(a.raw)+'</div>',{maxWidth:380,minWidth:260});
    weatherMarkers.push({marker,icao:String(a.icao||'').toUpperCase(),flight:flightCategory(a),kinds:weatherKinds(a)});marker.on('add',updateAirportLabelColors);bounds.push([Number(c.lat),Number(c.lon)]);
   }
-  // Les stations sans METAR récent restent visibles, sans météo inventée.
+  // Uniquement les bulletins voisins validés par le collecteur, affichés au point cible.
+  for(const a of weather.nearby_stations||[]){
+   const code=String(a.icao||'').trim().toUpperCase(),source=String(a.source_icao||'').trim().toUpperCase();
+   const c=coords[code],distance=Number(a.distance_nm);
+   if(valid.has(code)||!c||!names.has(code)||a.approximate!==true||!/^[A-Z0-9]{4}$/.test(source)||source===code||!a.raw||!Number.isFinite(Date.parse(a.observed_at))||typeof a.distance_nm!=='number'||!Number.isFinite(distance)||distance<0||distance>50||!Number.isFinite(Number(c.lat))||!Number.isFinite(Number(c.lon)))continue;
+   valid.add(code);
+   const symbol=weatherIcon(a);
+   const marker=L.marker([Number(c.lat),Number(c.lon)],{icon:L.divIcon({className:'wx-marker wx-nearby',html:'<span class="wx-symbol">'+symbol.html+'</span><span class="wx-icao">'+safe(code)+' <span class="wx-nearby-star" aria-label="Météo approximative" title="Météo approximative">★</span></span>',iconSize:[82,80],iconAnchor:[41,40]})});
+   const origin=source+(a.source_name&&a.source_name!==source?' — '+a.source_name:'');
+   marker.bindPopup('<div class="wx-popup"><h3>'+symbol.html+' '+safe(airportPopupTitle(code,c,names.get(code)))+'</h3><div class="wx-nearby-warning"><strong>★ MÉTÉO APPROXIMATIVE</strong><br>Pas de METAR local récent. Bulletin de la station voisine '+safe(origin)+' à '+safe(distance.toLocaleString('fr-FR',{maximumFractionDigits:1}))+' NM.<br>Les conditions locales peuvent être très différentes.</div>'+popupAirportActions(code)+'<p><strong>Observation de '+safe(source)+' :</strong> '+safe(a.observed_at||'')+'</p><pre>'+safe(a.raw)+'</pre><h4>Décodage du METAR voisin</h4>'+decode(a.raw)+'</div>',{maxWidth:380,minWidth:260});
+   weatherMarkers.push({marker,icao:code,flight:flightCategory(a),kinds:weatherKinds(a),approximate:true});marker.on('add',updateAirportLabelColors);bounds.push([Number(c.lat),Number(c.lon)]);
+  }
+  // Les stations sans METAR récent ni bulletin voisin admissible restent visibles.
   for(const [icao,c] of Object.entries(coords)){
    if(valid.has(icao)||!names.has(icao)||!Number.isFinite(Number(c.lat))||!Number.isFinite(Number(c.lon)))continue;
-   const missingMarker=L.marker([Number(c.lat),Number(c.lon)],{icon:L.divIcon({className:'wx-marker wx-missing',html:'<span class="wx-symbol">❔</span><span class="wx-icao">'+safe(icao)+'</span>',iconSize:[65,58],iconAnchor:[32,29]})}).bindPopup('<strong>'+safe(airportPopupTitle(icao,c,names.get(icao)))+'</strong>'+popupAirportActions(icao)+'<p>Aucun METAR récent disponible dans la dernière collecte.</p>');
+   const missingMarker=L.marker([Number(c.lat),Number(c.lon)],{icon:L.divIcon({className:'wx-marker wx-missing',html:'<span class="wx-symbol">❔</span><span class="wx-icao">'+safe(icao)+'</span>',iconSize:[65,58],iconAnchor:[32,29]})}).bindPopup('<strong>'+safe(airportPopupTitle(icao,c,names.get(icao)))+'</strong>'+popupAirportActions(icao)+'<p>Aucun METAR local récent ni bulletin voisin admissible dans un rayon de 50 NM.</p>');
    missingMarkers.push({marker:missingMarker,icao:String(icao).toUpperCase()});missingMarker.on('add',updateAirportLabelColors);
   }
   applyFilters();

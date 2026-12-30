@@ -5,7 +5,10 @@ Aucune version de scène inventée, aucun appel à un modèle payant.
 from __future__ import annotations
 import datetime as dt
 import email.utils
+import gzip
 import html
+import io
+import math
 import json
 import re
 import sys
@@ -23,6 +26,8 @@ USER_AGENT = 'LeJournalMSFS/1.0 (noncommercial aviation weather dashboard)'
 API = 'https://aviationweather.gov/api/data/'
 OFFICIAL_RSS = 'https://forums.flightsimulator.com/c/official/news-and-announcements/141.rss'
 MAX_METAR_AGE = dt.timedelta(hours=3)
+NEARBY_MAX_NM = 50
+GLOBAL_METAR_CACHE = 'https://aviationweather.gov/data/cache/metars.cache.xml.gz'
 
 def iso(value):
     if not value: return None
@@ -85,6 +90,109 @@ def severity(m):
     level='Très dégradé' if score>=110 else 'Dégradé' if score>=50 else 'À surveiller' if score>=20 else 'Faible contrainte'
     return score,', '.join(notes) if notes else phenomenon,icon,phenomenon,level
 
+def airport_location(row):
+    """Coordonnées vérifiables, en degrés décimaux."""
+    try:
+        lat,lon=float(row.get('lat')),float(row.get('lon'))
+        if -90<=lat<=90 and -180<=lon<=180: return (lat,lon)
+    except (TypeError,ValueError,AttributeError): pass
+    return None
+
+def distance_nm(a,b):
+    lat1,lon1,lat2,lon2=map(math.radians,(*a,*b))
+    h=math.sin((lat2-lat1)/2)**2+math.cos(lat1)*math.cos(lat2)*math.sin((lon2-lon1)/2)**2
+    return 3440.065*2*math.asin(math.sqrt(max(0,min(1,h))))
+
+def recent_observation(value):
+    observed=iso(value)
+    return observed if observed and NOW-MAX_METAR_AGE<=observed<=NOW+dt.timedelta(minutes=10) else None
+
+def parse_global_metars(xml):
+    """Cache METAR XML officiel AWC : un bulletin réel récent par station."""
+    reports={}
+    for node in ET.fromstring(xml).iter():
+        if node.tag.rsplit('}',1)[-1]!='METAR': continue
+        fields={child.tag.rsplit('}',1)[-1]:child.text for child in node}
+        code=str(fields.get('station_id') or '').strip().upper()
+        raw=str(fields.get('raw_text') or '').strip()
+        observed=recent_observation(fields.get('observation_time'))
+        coords=airport_location({'lat':fields.get('latitude'),'lon':fields.get('longitude')})
+        if not re.fullmatch('[A-Z0-9]{4}',code) or not raw or not observed or not coords: continue
+        if code in reports and reports[code][0]>=observed: continue
+        ceilings=[]
+        for child in node:
+            if child.tag.rsplit('}',1)[-1]=='sky_condition' and child.get('sky_cover') in ('BKN','OVC','VV'):
+                try: ceilings.append(int(child.get('cloud_base_ft_agl','')))
+                except ValueError: pass
+        try: ceilings.append(int(fields.get('vert_vis_ft') or ''))
+        except ValueError: pass
+        reports[code]=(observed,{'icaoId':code,'rawOb':raw,'lat':coords[0],'lon':coords[1],
+            'wxString':fields.get('wx_string'),'visib':fields.get('visibility_statute_mi'),
+            'wgst':fields.get('wind_gust_kt'),'ceil':min(ceilings) if ceilings else None})
+    return reports
+
+def load_global_metars():
+    request=urllib.request.Request(GLOBAL_METAR_CACHE,headers={'User-Agent':USER_AGENT})
+    with urllib.request.urlopen(request,timeout=40) as response:
+        blob=response.read(12_000_001)
+    if len(blob)>12_000_000: raise ValueError('Cache METAR compressé trop volumineux')
+    with gzip.GzipFile(fileobj=io.BytesIO(blob)) as archive:
+        xml=archive.read(50_000_001)
+    if len(xml)>50_000_000: raise ValueError('Cache METAR décompressé trop volumineux')
+    reports=parse_global_metars(xml)
+    if not reports: raise ValueError('Cache mondial sans METAR récent valide')
+    return reports
+
+def nearby_weather(airports, fresh, eligible):
+    """METAR voisin identifié séparément : jamais d'observation locale inventée."""
+    try:
+        coords=json.loads((PUBLIC/'airport_coordinates.json').read_text(encoding='utf-8'))
+    except (OSError,ValueError):
+        return [],'unavailable'
+    targets={str(a.get('icao') or '').strip().upper() for a in airports}
+    locations={code:location for code in targets if (location:=airport_location(coords.get(code,{})))}
+    if not any(code not in fresh for code in locations): return [],'not_needed'
+    try:
+        candidates=load_global_metars()
+        source_status='ok'
+    except (OSError,ValueError,ET.ParseError,EOFError) as e:
+        print('METAR : cache mondial indisponible, stations du Journal seulement :',str(e)[:160],file=sys.stderr)
+        candidates={}
+        source_status='partial'
+    # Un bulletin local retrouvé dans le cache reste un METAR direct, jamais approximatif.
+    for code in eligible:
+        if code not in fresh and code in candidates:
+            fresh[code]=candidates[code]
+    # Les METAR directs complètent aussi le cache si une station y manque.
+    for code,(observed,metar) in fresh.items():
+        location=airport_location(metar) or airport_location(coords.get(code,{}))
+        if not location or not str(metar.get('rawOb') or metar.get('raw') or '').strip(): continue
+        if code not in candidates or candidates[code][0]<observed:
+            candidates[code]=(observed,{**metar,'lat':location[0],'lon':location[1]})
+    nearby=[]
+    try: world=json.loads((PUBLIC/'world_airports.json').read_text(encoding='utf-8'))
+    except (OSError,ValueError): world={}
+    stations=[(code,observed,m,location) for code,(observed,m) in candidates.items() if (location:=airport_location(m))]
+    for code,location in sorted(locations.items()):
+        if code in fresh: continue
+        best=None
+        for station,observed,m,point in stations:
+            # Aucun report local n'est étiqueté voisin.
+            if station==code: continue
+            distance=distance_nm(location,point)
+            if distance>NEARBY_MAX_NM: continue
+            if best is None or (distance,station)<(best[0],best[1]):
+                best=(distance,station,observed,m)
+        if best is None: continue
+        distance,station,observed,m=best
+        world_entry=world.get(station)
+        station_name=coords.get(station,{}).get('name') or (world_entry[2] if isinstance(world_entry,list) and len(world_entry)>2 else '') or station
+        nearby.append({'icao':code,'source_icao':station,'source_name':station_name,
+            'distance_nm':round(distance,1),'observed_at':observed.isoformat(),
+            'raw':str(m.get('rawOb') or m.get('raw') or ''),'approximate':True,
+            'source_url':'https://aviationweather.gov/'})
+    return nearby,source_status
+
 def collect_weather(airports):
     icaos=sorted({a['icao'] for a in airports if re.fullmatch('[A-Z]{4}',a.get('icao','')) and a['icao']!='KLVB'})
     names={}
@@ -104,9 +212,10 @@ def collect_weather(airports):
         code=str(m.get('icaoId') or m.get('station') or '').upper()
         if code not in icaos: continue
         observed=iso(m.get('obsTime') or m.get('reportTime') or m.get('observation_time'))
-        if not observed or observed>NOW+dt.timedelta(minutes=10) or NOW-observed>MAX_METAR_AGE: continue
+        if not observed or observed>NOW+dt.timedelta(minutes=10) or NOW-observed>MAX_METAR_AGE or not str(m.get('rawOb') or m.get('raw') or '').strip(): continue
         if code in fresh and fresh[code][0]>=observed: continue
         fresh[code]=(observed,m)
+    nearby,nearby_status=nearby_weather(airports,fresh,icaos)
     ranked=[]
     for code,(observed,m) in fresh.items():
         score,summary,icon,phenomenon,level=severity(m)
@@ -115,7 +224,7 @@ def collect_weather(airports):
             'summary':summary,'icon':icon,'phenomenon':phenomenon,'level':level,
             'source_url':'https://aviationweather.gov/'})
     ranked.sort(key=lambda a:(-a['score'],a['icao']))
-    (PUBLIC/'weather_all.json').write_text(json.dumps({'checked_at':NOW.isoformat(),'stations':ranked},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (PUBLIC/'weather_all.json').write_text(json.dumps({'checked_at':NOW.isoformat(),'stations':ranked,'nearby_stations':nearby,'nearby_max_nm':NEARBY_MAX_NM,'nearby_status':nearby_status},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     top=ranked[:10]
     taf_status='no_data'
     if top:
@@ -131,7 +240,8 @@ def collect_weather(airports):
             taf_status='ok' if tafs else 'no_data'
         except (OSError,ValueError) as e: failures.append('TAF : '+str(e)[:130]);taf_status='error'
     if failures and not fresh: raise RuntimeError(' ; '.join(failures[:3]))
-    return top,{'eligible':len(icaos),'received':len({str(m.get('icaoId') or '') for m in rows}),'fresh':len(fresh)},'partial' if failures else 'ok',taf_status,failures
+    print('METAR voisins:',len(nearby),'statut:',nearby_status,'rayon max:',NEARBY_MAX_NM,'NM')
+    return top,{'eligible':len(icaos),'received':len({str(m.get('icaoId') or '') for m in rows if str(m.get('icaoId') or '') in icaos}|set(fresh)),'fresh':len(fresh),'nearby':len(nearby)},'partial' if failures else 'ok',taf_status,failures
 
 def text_from_html(value):
     return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',value or ''))).strip()
