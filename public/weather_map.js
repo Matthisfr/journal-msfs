@@ -362,15 +362,16 @@ function renderWeatherStations(weather,coords,names){
   applyFilters();
   return bounds;
 }
-let weatherStamp=null;
+let weatherStamp=null,weatherRefreshing=false;
 async function refreshWeatherIfNew(){
- if(!map||loading||document.visibilityState==='hidden')return;
+ if(!map||loading||weatherRefreshing||document.visibilityState==='hidden')return;
+ weatherRefreshing=true;
  try{
   const response=await fetch('weather_all.json',{cache:'no-store'});
   if(!response.ok)return;
   const weather=await response.json();
   const stamp=weather.checked_at||weather.updated_at||weather.generated_at;
-  if(!stamp||stamp===weatherStamp)return;
+  if(!stamp||!Number.isFinite(Date.parse(stamp))||stamp===weatherStamp||(weatherStamp&&Date.parse(stamp)<=Date.parse(weatherStamp)))return;
   const airportsResponse=await fetch('airports.json',{cache:'no-store'});
   if(!airportsResponse.ok)return;
   const airports=await airportsResponse.json();
@@ -382,10 +383,37 @@ async function refreshWeatherIfNew(){
   }
   renderWeatherStations(weather,coordinates,names);
   weatherStamp=stamp;
- }catch(error){console.warn('Actualisation METAR différée',error)}
+ }catch(error){console.warn('Actualisation METAR différée',error)}finally{weatherRefreshing=false}
 }
+let manualWeatherWatch=null,manualWeatherTimer=null,manualWeatherChecking=false;
+function stopManualWeatherWatch(message){
+ clearInterval(manualWeatherTimer);manualWeatherTimer=null;manualWeatherWatch=null;
+ const status=$('weather-refresh-status');if(status)status.textContent=message;
+}
+async function checkManualWeather(){
+ const request=manualWeatherWatch;
+ if(!request||manualWeatherChecking||document.visibilityState==='hidden')return;
+ manualWeatherChecking=true;
+ try{
+  if(!map&&!loading)await load();
+  await refreshWeatherIfNew();
+  if(manualWeatherWatch!==request)return;
+  const stamp=Date.parse(weatherStamp),baseline=Date.parse(request.baseline);
+  const isNew=Number.isFinite(stamp)&&(Number.isFinite(baseline)?stamp>baseline:stamp>=request.started);
+  if(isNew){stopManualWeatherWatch('✓ Météo actualisée : nouveaux METAR / TAF chargés.');return}
+  if(Date.now()-request.started>=15*60*1000)stopManualWeatherWatch('Aucune nouvelle collecte publiée pour le moment. Vérifiez le résultat du workflow GitHub ; la carte continuera à se mettre à jour automatiquement.');
+ }finally{manualWeatherChecking=false}
+}
+function startManualWeatherWatch(){
+ clearInterval(manualWeatherTimer);
+ manualWeatherWatch={baseline:weatherStamp,started:Date.now()};
+ const status=$('weather-refresh-status');
+ if(status)status.textContent='Dans l’onglet GitHub, cliquez sur « Run workflow », puis confirmez. Revenez ici : la carte chargera automatiquement les nouvelles données à leur publication.';
+ manualWeatherTimer=setInterval(checkManualWeather,15000);
+}
+document.addEventListener('click',e=>{if(e.target.closest?.('#weather-refresh-button'))startManualWeatherWatch()});
 setInterval(refreshWeatherIfNew,5*60*1000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshWeatherIfNew()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(manualWeatherWatch)checkManualWeather();else refreshWeatherIfNew()}});
 let lastFlightShown=false;
 async function toggleLastSimbriefFlight(){
  const button=$('weather-last-flight-toggle'),status=$('weather-last-flight-status');
