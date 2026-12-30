@@ -28,6 +28,12 @@ function airportCountrySuffix(c){
  if(!/^[A-Z]{2}$/.test(iso))return '';
  try{return ' ('+(new Intl.DisplayNames(['fr'],{type:'region'}).of(iso)||iso)+')'}catch{return ' ('+iso+')'}
 }
+// Le nom géographique de référence prime sur un titre de scène ou un code seul.
+function airportPopupTitle(icao,c,...fallbacks){
+ const code=String(icao||'').trim().toUpperCase();
+ const name=[c?.name,...fallbacks].map(value=>String(value??'').trim()).find(value=>value&&value.toUpperCase()!==code);
+ return code+(name?' — '+name:'')+airportCountrySuffix(c);
+}
 function conditions(a){
  const raw=String(a.raw||'').toUpperCase().split(/\s+RMK\b/)[0];
  const tokens=raw.split(/\s+/);
@@ -269,7 +275,7 @@ function installAirportLongPress(el){
    }
    if(!best){popup.setContent('Aucun aéroport à proximité. Zoome sur les pistes et réessaie.');return}
    const q=encodeURIComponent(best.code);
-   popup.setLatLng([best.lat,best.lon]).setContent('<div class="airport-shop-popup"><strong>'+safe(best.code)+' — '+safe((best.name||best.code)+airportCountrySuffix(coordinates[best.code]))+'</strong>'+popupAirportActions(best.code)+'<p><a href="'+safe(wishlistLink(best.code))+'" target="_blank" rel="noopener noreferrer">🛍️ Ajouter à ma liste de courses</a></p><a href="https://secure.simmarket.com/advanced_search_result.php?keywords='+q+'" target="_blank" rel="noopener noreferrer">SimMarket ↗</a> · <a href="https://flightsim.to/search?q='+q+'" target="_blank" rel="noopener noreferrer">Flightsim.to ↗</a></div>');
+   popup.setLatLng([best.lat,best.lon]).setContent('<div class="airport-shop-popup"><strong>'+safe(airportPopupTitle(best.code,coordinates[best.code],best.name))+'</strong>'+popupAirportActions(best.code)+'<p><a href="'+safe(wishlistLink(best.code))+'" target="_blank" rel="noopener noreferrer">🛍️ Ajouter à ma liste de courses</a></p><a href="https://secure.simmarket.com/advanced_search_result.php?keywords='+q+'" target="_blank" rel="noopener noreferrer">SimMarket ↗</a> · <a href="https://flightsim.to/search?q='+q+'" target="_blank" rel="noopener noreferrer">Flightsim.to ↗</a></div>');
   }catch(e){popup.setContent('Index des aéroports indisponible. Réessaie dans quelques instants.')}
  }
  el.addEventListener('touchstart',e=>{
@@ -350,13 +356,13 @@ function renderWeatherStations(weather,coords,names){
    valid.add(a.icao);
    const symbol=weatherIcon(a),label=safe(a.icao);
    const marker=L.marker([Number(c.lat),Number(c.lon)],{icon:L.divIcon({className:'wx-marker',html:'<span class="wx-symbol">'+symbol.html+'</span><span class="wx-icao">'+label+'</span>',iconSize:[82,80],iconAnchor:[41,40]})});
-   marker.bindPopup('<div class="wx-popup"><h3>'+symbol.html+' '+label+' — '+safe((names.get(a.icao)||a.name||c.name||'')+airportCountrySuffix(c))+'</h3>'+popupAirportActions(a.icao)+'<p><strong>Observation :</strong> '+safe(a.observed_at||'')+'</p><pre>'+safe(a.raw||'METAR absent')+'</pre><h4>Décodage du METAR</h4>'+decode(a.raw)+'</div>',{maxWidth:380,minWidth:260});
+   marker.bindPopup('<div class="wx-popup"><h3>'+symbol.html+' '+safe(airportPopupTitle(a.icao,c,a.name,names.get(a.icao)))+'</h3>'+popupAirportActions(a.icao)+'<p><strong>Observation :</strong> '+safe(a.observed_at||'')+'</p><pre>'+safe(a.raw||'METAR absent')+'</pre><h4>Décodage du METAR</h4>'+decode(a.raw)+'</div>',{maxWidth:380,minWidth:260});
    weatherMarkers.push({marker,icao:String(a.icao||'').toUpperCase(),flight:flightCategory(a),kinds:weatherKinds(a)});marker.on('add',updateAirportLabelColors);bounds.push([Number(c.lat),Number(c.lon)]);
   }
   // Les stations sans METAR récent restent visibles, sans météo inventée.
   for(const [icao,c] of Object.entries(coords)){
    if(valid.has(icao)||!names.has(icao)||!Number.isFinite(Number(c.lat))||!Number.isFinite(Number(c.lon)))continue;
-   const missingMarker=L.marker([Number(c.lat),Number(c.lon)],{icon:L.divIcon({className:'wx-marker wx-missing',html:'<span class="wx-symbol">❔</span><span class="wx-icao">'+safe(icao)+'</span>',iconSize:[65,58],iconAnchor:[32,29]})}).bindPopup('<strong>'+safe(icao)+' — '+safe((names.get(icao)||c.name||icao)+airportCountrySuffix(c))+'</strong>'+popupAirportActions(icao)+'<p>Aucun METAR récent disponible dans la dernière collecte.</p>');
+   const missingMarker=L.marker([Number(c.lat),Number(c.lon)],{icon:L.divIcon({className:'wx-marker wx-missing',html:'<span class="wx-symbol">❔</span><span class="wx-icao">'+safe(icao)+'</span>',iconSize:[65,58],iconAnchor:[32,29]})}).bindPopup('<strong>'+safe(airportPopupTitle(icao,c,names.get(icao)))+'</strong>'+popupAirportActions(icao)+'<p>Aucun METAR récent disponible dans la dernière collecte.</p>');
    missingMarkers.push({marker:missingMarker,icao:String(icao).toUpperCase()});missingMarker.on('add',updateAirportLabelColors);
   }
   applyFilters();
