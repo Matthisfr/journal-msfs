@@ -180,12 +180,21 @@
   }
   return '<g data-cloud-type="'+type+'"><title>'+({TCU:'TCU : cumulus bourgeonnant',CB:'CB : cumulonimbus en enclume',unspecified:'Type non précisé'})[type]+'</title>'+out+'</g>';
  }
+ // Un éclair large, entouré de blanc et d'un contour sombre pour rester
+ // lisible sur les nuages, les précipitations et le fond clair.
+ function lightningBolt(x,y,scale=1,secondary=false){
+  const shape='M13 0 L2 21 H11 L5 40 L24 15 H15 L21 0 Z';
+  return '<g transform="translate('+x+' '+y+') scale('+scale+')"><g class="wx-profile-bolt'+(secondary?' wx-profile-bolt-secondary':'')+'"><path d="'+shape+'" fill="#ffdb42" stroke="#fff9cd" stroke-width="4" stroke-linejoin="round"/><path d="'+shape+'" fill="#ffd52b" stroke="#80500c" stroke-width="1.5" stroke-linejoin="round"/></g></g>';
+ }
  function render(raw,options={}){
   return renderParsed(parse(raw),{...options,hasTrend:/\b(?:TEMPO|BECMG|PROB(?:30|40)|FM\d{4,6})\b/.test(String(raw||'').toUpperCase().split(/\s+RMK\b/)[0])});
  }
  function renderParsed(p,{approximate=false,source='',sourceLabel='',hasTrend=false}={}){
   const known=p.clouds.filter(x=>x.base!==null).sort((a,b)=>a.base-b.base),unknown=p.clouds.filter(x=>x.base===null);
-  const height=Math.max(254,Math.min(410,known.length*27+124)),top=known.some(c=>c.type)?48:22,bottom=height-28,span=bottom-top;
+  const symbolKinds=[...new Set(p.phenomena.map(q=>q.kind))];
+  const localKinds=[...new Set(p.phenomena.filter(q=>!q.vicinity).map(q=>q.kind))];
+  const localStorm=localKinds.includes('storm'),nearbyStorm=!localStorm&&symbolKinds.includes('storm');
+  const height=Math.max(254,Math.min(410,known.length*27+124))+(nearbyStorm?32:0),top=(known.some(c=>c.type)?48:22)+(nearbyStorm?32:0),bottom=height-28,span=bottom-top;
   const maxBase=Math.max(0,...known.map(c=>c.base)),step=maxBase<=10000?2000:maxBase<=25000?5000:10000,maxFt=Math.max(10000,Math.ceil(maxBase/step)*step);
   const y=ft=>bottom-ft/maxFt*span;
   let grid='',marks='',annotations='';
@@ -199,13 +208,19 @@
    marks+='<path d="M43 '+ay+'H224" stroke="#557b98" stroke-width=".8" stroke-dasharray="2 3"/>'+svgClouds(c,ay);
    annotations+='<path d="M225 '+ay+' L233 '+ly+'" stroke="#507892" stroke-width=".9" fill="none"/><text x="237" y="'+(ly-2)+'" font-weight="700">'+esc(fmt(c.base))+' ft</text><text x="237" y="'+(ly+11)+'" class="wx-profile-cloud-label">'+esc(c.kind+(c.type?' '+c.type:'')+' · '+(c.kind==='FEW'?'Peu nuageux':c.kind==='VV'?'Vis. verticale':labels[c.kind]))+'</text>';
   });
-  const symbolKinds=[...new Set(p.phenomena.map(q=>q.kind))];
-  const localKinds=[...new Set(p.phenomena.filter(q=>!q.vicinity).map(q=>q.kind))];
   let ground='';
   if(localKinds.includes('fog')||localKinds.includes('mist')||localKinds.includes('haze'))ground+='<g stroke="#829aad" stroke-linecap="round" stroke-width="'+(localKinds.includes('fog')?3:2)+'" opacity=".8"><path d="M51 '+(bottom-6)+'h162 M66 '+(bottom-12)+'h144 M48 '+(bottom-18)+'h111"/></g>';
   if(localKinds.includes('rain'))ground+='<g class="wx-profile-rain" stroke="#2387c6" stroke-width="1.8" stroke-linecap="round"><path d="M65 '+(bottom-14)+'l-5 9 M96 '+(bottom-14)+'l-5 9 M127 '+(bottom-14)+'l-5 9 M158 '+(bottom-14)+'l-5 9 M189 '+(bottom-14)+'l-5 9"/></g>';
   if(localKinds.includes('snow')||localKinds.includes('hail'))ground+='<g class="wx-profile-snow" fill="#fff" stroke="#7296b2" stroke-width=".8">'+[72,103,134,165,196].map((x,i)=>'<circle cx="'+x+'" cy="'+(bottom-8-i%2*4)+'" r="2.7"/>').join('')+'</g>';
-  if(localKinds.includes('storm'))ground+='<path class="wx-profile-storm" d="M211 '+(bottom-25)+'l-8 12h6l-4 9 13-14h-6l4-7z" fill="#e6ad18" stroke="#98690b" stroke-width=".6"/>';
+  let stormGraphic='';
+  if(localStorm){
+   const lowestReported=known.find(c=>c.type==='CB')||known[0];
+   const start=Math.max(top+5,Math.min(bottom-49,lowestReported?y(lowestReported.base)+4:bottom-56));
+   stormGraphic='<g class="wx-profile-storm" role="img" aria-label="Orage signalé sur l’aéroport"><title>Éclairs : orage signalé, positions indicatives</title>'+lightningBolt(92,start,1.10)+lightningBolt(163,Math.min(bottom-38,start+9),.80,true)+'</g>';
+  }else if(nearbyStorm){
+   // VCTS ne signifie pas un orage sur l'aérodrome : badge séparé du profil.
+   stormGraphic='<g class="wx-profile-storm-nearby" role="img" aria-label="Orage à proximité"><title>Orage à proximité, pas nécessairement sur l’aéroport</title><rect x="46" y="3" width="180" height="28" rx="6" fill="#fff2c7" stroke="#b48526"/>'+lightningBolt(55,7,.50)+'<text x="76" y="21" font-family="system-ui,sans-serif" font-size="12" font-weight="700" fill="#724c13">Orage à proximité</text></g>';
+  }
   let clear='';
   if(!known.length&&!unknown.length){
    clear='<text x="136" y="'+(top+span*.43)+'" text-anchor="middle" class="wx-profile-empty">'+(p.clear?'Pas de couche significative':'Aucune base de nuage')+'</text><text x="136" y="'+(top+span*.43+17)+'" text-anchor="middle" class="wx-profile-empty">'+(p.clear?'signalée':'renseignée')+'</text>';
@@ -215,7 +230,7 @@
   const unknownText=unknown.length?'<p class="wx-profile-note">Hauteur inconnue : '+unknown.map(c=>esc(c.kind+(c.type?' '+c.type:''))).join(', ')+'.</p>':'';
   const wind=p.wind?(p.wind.direction==='VRB'?'Variable':p.wind.direction+'°')+' / '+p.wind.speed+' kt'+(p.wind.gust!==null?' · rafales '+p.wind.gust+' kt':''):'Non renseigné';
   const param=(name,v)=>'<div><span>'+name+'</span><strong>'+esc(v??'Non renseigné')+'</strong></div>';
-  return '<section class="wx-profile"><h4>Vue de côté — météo '+(approximate?'de '+esc(source):'de l’aéroport')+(sourceLabel?' · '+esc(sourceLabel):'')+'</h4><div class="wx-profile-graphic"><svg viewBox="0 0 360 '+height+'" role="img" aria-label="Coupe schématique des bases nuageuses en pieds au-dessus de '+(approximate?'la station voisine':'l’aérodrome')+'"><rect width="360" height="'+height+'" rx="8" fill="#dcebf6"/><g fill="#34556e" font-size="10.5" font-family="system-ui,sans-serif">'+grid+'<text x="7" y="12" font-weight="700">ft</text></g><path d="M42 '+top+'V'+bottom+'" stroke="#91a9bc"/>'+clear+marks+'<g font-family="system-ui,sans-serif" font-size="11.5" fill="#173b55">'+annotations+'</g>'+ground+'<rect y="'+bottom+'" width="360" height="28" fill="#667d66"/><text x="10" y="'+(bottom+17)+'" font-family="system-ui,sans-serif" font-size="11.5" fill="#fff">Sol · hauteur au-dessus de '+(approximate?'la station':'l’aérodrome')+'</text><path d="M291 '+(bottom+10)+'h55l-5 9h-55z" fill="#454b51" stroke="#d2d6d9"/><path d="M292 '+(bottom+14.5)+'h48" stroke="#fff" stroke-dasharray="6 4"/></svg></div>'+(legend?'<div class="wx-profile-phenomena">'+legend+'</div>':'')+unknownText+'<p class="wx-profile-note">Bases à l’échelle. Silhouettes indicatives : Épaisseur et sommet des nuages inconnus. '+(known.some(c=>c.type==='TCU')?'TCU : cumulus bourgeonnants. ':'')+(known.some(c=>c.type==='CB')?'CB : cumulonimbus. ':'')+'Altitude d’origine des précipitations inconnue.'+(approximate?' Coupe de la station voisine, pas du terrain sélectionné.':'')+(hasTrend?' Tendance prévue non représentée ; voir le bulletin original.':'')+'</p><div class="wx-profile-values">'+param('💨 Vent',wind)+param('👁 Visibilité',p.visibility?.text)+param('🌡 Température',p.temp===null?null:p.temp+' °C'+(p.dew===null?'':' · rosée '+p.dew+' °C'))+param('◉ QNH',p.qnh)+'</div></section>';
+  return '<section class="wx-profile"><h4>Vue de côté — météo '+(approximate?'de '+esc(source):'de l’aéroport')+(sourceLabel?' · '+esc(sourceLabel):'')+'</h4><div class="wx-profile-graphic"><svg viewBox="0 0 360 '+height+'" role="img" aria-label="Coupe schématique des bases nuageuses en pieds au-dessus de '+(approximate?'la station voisine':'l’aérodrome')+'"><rect width="360" height="'+height+'" rx="8" fill="#dcebf6"/><g fill="#34556e" font-size="10.5" font-family="system-ui,sans-serif">'+grid+'<text x="7" y="12" font-weight="700">ft</text></g><path d="M42 '+top+'V'+bottom+'" stroke="#91a9bc"/>'+clear+marks+'<g font-family="system-ui,sans-serif" font-size="11.5" fill="#173b55">'+annotations+'</g>'+ground+stormGraphic+'<rect y="'+bottom+'" width="360" height="28" fill="#667d66"/><text x="10" y="'+(bottom+17)+'" font-family="system-ui,sans-serif" font-size="11.5" fill="#fff">Sol · hauteur au-dessus de '+(approximate?'la station':'l’aérodrome')+'</text><path d="M291 '+(bottom+10)+'h55l-5 9h-55z" fill="#454b51" stroke="#d2d6d9"/><path d="M292 '+(bottom+14.5)+'h48" stroke="#fff" stroke-dasharray="6 4"/></svg></div>'+(legend?'<div class="wx-profile-phenomena">'+legend+'</div>':'')+unknownText+'<p class="wx-profile-note">Bases à l’échelle. Silhouettes indicatives : Épaisseur et sommet des nuages inconnus. '+(known.some(c=>c.type==='TCU')?'TCU : cumulus bourgeonnants. ':'')+(known.some(c=>c.type==='CB')?'CB : cumulonimbus. ':'')+'Altitude d’origine des précipitations inconnue.'+(localStorm?' Éclairs symboliques, positions non renseignées.':'')+(approximate?' Coupe de la station voisine, pas du terrain sélectionné.':'')+(hasTrend?' Tendance prévue non représentée ; voir le bulletin original.':'')+'</p><div class="wx-profile-values">'+param('💨 Vent',wind)+param('👁 Visibilité',p.visibility?.text)+param('🌡 Température',p.temp===null?null:p.temp+' °C'+(p.dew===null?'':' · rosée '+p.dew+' °C'))+param('◉ QNH',p.qnh)+'</div></section>';
  }
  return {observation,parse,timeFromMetar,fromVatsim,fetchStation,recent,newerOrCorrected,chooseReport,parseAtis,atisObservationTime,chooseWeatherSource,renderParsed,render};
 });

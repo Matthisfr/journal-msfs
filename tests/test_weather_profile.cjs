@@ -171,3 +171,30 @@ test('ATIS : orages, CB, précipitations et remarques de piste séparées',()=>{
  assert.equal(p.parseAtis('INFO A. 1000Z. WIND CALM. VIS 10. SKC. TEMP 1, DP 0. ALTIM 29.90.').visibility.meters,null);
  assert.equal(p.atisObservationTime(data.time,'2027-01-01T00:05:00Z'),Date.parse('2026-12-31T23:50:00Z'));
 });
+test('Orage local : deux éclairs contrastés et visibles au-dessus du sol',()=>{
+ for(const raw of [
+  'FALE 311000Z 18010KT 4000 TSRA FEW025 FEW045CB 27/22 Q1014',
+  'FALE 311000Z 18010KT 9999 TS BKN002CB 27/22 Q1014',
+  'FALE 311000Z 18010KT 9999 TS 27/22 Q1014'
+ ]){
+  const html=p.render(raw);
+  assert.match(html,/class="wx-profile-storm" role="img"/);
+  assert.equal((html.match(/class="wx-profile-bolt(?: wx-profile-bolt-secondary)?"/g)||[]).length,2);
+  assert.match(html,/stroke="#80500c" stroke-width="1.5"/);
+  assert.match(html,/Éclairs symboliques/);
+  assert.doesNotMatch(html,/NaN/);
+ }
+ const atis=p.parseAtis('DURBAN ARPT, INFO A. 1000Z. WIND 180 AT 10. VIS 10 KM. THUNDERSTORM. FEW AT 2500, FEW AT 4500 CB. TEMP 27, DP 22. QNH 1014.');
+ assert.match(p.renderParsed(atis),/class="wx-profile-storm"/);
+});
+test('Orage voisin : symbole séparé ; CB seul ou tendance prévue sans éclair',()=>{
+ const nearby=p.render('LFBZ 311000Z 18010KT 9999 VCTS SCT015 BKN030 12/10 Q1014');
+ assert.match(nearby,/class="wx-profile-storm-nearby"/);
+ assert.match(nearby,/Orage à proximité<\/text>/);
+ assert.doesNotMatch(nearby,/class="wx-profile-storm"/);
+ for(const raw of ['LFBZ 311000Z 18010KT 9999 SCT030CB 12/10 Q1014','LFBZ 311000Z 18010KT 9999 SCT030 12/10 Q1014 TEMPO TSRA BKN020CB'])
+  assert.doesNotMatch(p.render(raw),/class="wx-profile-bolt/);
+ const css=require('node:fs').readFileSync(require.resolve('../public/weather_profile.css'),'utf8');
+ assert.match(css,/\.wx-icons-paused \.wx-profile-bolt\{animation:none/);
+ assert.match(css,/prefers-reduced-motion:reduce\)\{\.wx-profile-bolt\{animation:none/);
+});
