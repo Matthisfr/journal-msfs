@@ -213,7 +213,7 @@ jobs:
           node tests/test_frontend.cjs
           node --check public/weather_map.js
           node --check public/weather_profile.js
-          node --test tests/test_weather_profile.cjs tests/test_runway_map.cjs
+          node --test tests/test_weather_profile.cjs tests/test_runway_map.cjs tests/test_airport_live_worker.mjs
           node --check public/runway_map.js
 
       - name: Rechercher de nouvelles fiches produit (hebdomadaire)
@@ -435,6 +435,16 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Journal : collecte ATIS et pistes SayIntentions"
             git push origin HEAD:main
+          fi
+
+      # Le job Cloudflare publie son URL uniquement après vérification réelle.
+      # Une publication déjà en file ne doit pas revenir à la configuration vide.
+      - name: Conserver la configuration du service ATIS en direct
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git fetch origin main
+          if git cat-file -e origin/main:public/airport_live_config.json 2>/dev/null; then
+            git show origin/main:public/airport_live_config.json > public/airport_live_config.json
           fi
 
       # Publication de secours par branche, indépendante de actions/deploy-pages.

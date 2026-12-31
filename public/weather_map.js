@@ -301,7 +301,7 @@ async function load(){
   const [wr,cr,ar]=await Promise.all([fetch('weather_all.json',{cache:'no-store'}).then(async r=>r.ok?r:fetch('status.json',{cache:'no-store'})),fetch('airport_coordinates.json',{cache:'no-store'}),fetch('airports.json',{cache:'no-store'})]);
   if(!wr.ok||!cr.ok||!ar.ok)throw Error('Les données météo complètes ne sont pas encore publiées.');
   const [weather,coords,airports]=await Promise.all([wr.json(),cr.json(),ar.json()]);if(!weather.stations&&Array.isArray(weather.weather))weather.stations=weather.weather;
-  await Promise.all([loadRunwayIndex(),refreshPublishedRunways(true)]);
+  await Promise.all([loadRunwayIndex(),refreshPublishedRunways(true),loadAirportLiveConfig()]);
   const updated=$('metar-header-updated');
   if(updated){
    const stamp=weather.checked_at||weather.updated_at||weather.generated_at;
@@ -354,8 +354,57 @@ async function load(){
 
 // Actualisation locale : les données NOAA publiées restent la référence commune.
 const localReports=new Map(),airportRefreshPending=new Set(),airportRefreshMessages=new Map();
+const LIVE_REFRESH_MS=5*60*1000,airportRefreshAttempts=new Map(),airportDataPending=new Set(),airportSIStatus=new Map(),liveRunwayActivity=new Map();
+let sayintentionsEndpoint=null;
 const profile=()=>window.MSFSWeatherProfile;
 let runwayIndex={},runwayActivity={},runwayActivityPending=null,runwayActivityLastCheck=0;
+async function loadAirportLiveConfig(){
+ try{
+  const response=await fetch('airport_live_config.json',{cache:'no-store'});if(!response.ok)return;
+  const config=await response.json();if(typeof config?.sayintentions_endpoint!=='string')return;
+  const endpoint=new URL(config.sayintentions_endpoint);
+  if(endpoint.protocol==='https:'&&endpoint.hostname.endsWith('.workers.dev')&&endpoint.pathname==='/airport'&&!endpoint.username&&!endpoint.password&&!endpoint.search&&!endpoint.hash)sayintentionsEndpoint=endpoint.href;
+ }catch(_){/* GitHub Pages cache remains usable without the live service. */}
+}
+function activityFor(code){
+ const current=runwayActivity[code],live=liveRunwayActivity.get(code);
+ return live&&(!current||Date.parse(live.checked_at)>=Date.parse(current.checked_at))?live:current;
+}
+async function refreshLiveSayIntentions(code,force=false){
+ if(!sayintentionsEndpoint){
+  await refreshPublishedRunways(force);
+  airportSIStatus.set(code,'SayIntentions : dernier ATIS publié chargé.');
+  return;
+ }
+ airportSIStatus.set(code,'SayIntentions : récupération de l’ATIS…');updateAirportPopup(code);
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),22000);
+ try{
+  const endpoint=new URL(sayintentionsEndpoint);
+  endpoint.searchParams.set('icao',code);if(force)endpoint.searchParams.set('force','1');
+  const response=await fetch(endpoint.href,{cache:'no-store',credentials:'omit',headers:{Accept:'application/json'},signal:controller.signal});
+  if(!response.ok)throw Error('ATIS indisponible');
+  const result=await response.json(),a=result?.activity;
+  const stamp=Date.parse(a?.checked_at);
+  if(result?.airport!==code||!Number.isFinite(stamp)||stamp>Date.now()+300000||!Array.isArray(a?.active)||!Array.isArray(a?.arrival)||!Array.isArray(a?.departure)||typeof a?.atis!=='string'||a.atis.length>6000)throw Error('ATIS invalide');
+  const previous=activityFor(code);
+  if(!previous||stamp>=Date.parse(previous.checked_at))liveRunwayActivity.set(code,a);
+  const displayed=activityFor(code);
+  airportSIStatus.set(code,result.status==='stale'?'SayIntentions : service temporairement indisponible ; dernier ATIS conservé.':displayed?.atis?'✓ ATIS SayIntentions '+(result.status==='cached'?'récent en cache.':'actualisé.'):'SayIntentions : aucun ATIS disponible pour cet aéroport.');
+ }catch(_){
+  await refreshPublishedRunways(true);
+  airportSIStatus.set(code,'SayIntentions : actualisation indisponible ; dernier ATIS conservé.');
+ }finally{clearTimeout(timeout);updateAirportPopup(code)}
+}
+async function refreshAirportData(code,force=false){
+ if(!/^[A-Z0-9]{4}$/.test(code)||!markerItem(code)||airportDataPending.has(code))return;
+ const previous=airportRefreshAttempts.get(code);
+ if(!force&&previous!==undefined&&Date.now()-previous<LIVE_REFRESH_MS)return;
+ airportRefreshAttempts.set(code,Date.now());airportDataPending.add(code);
+ try{
+  updateAirportPopup(code);
+  await Promise.allSettled([refreshAirportWeather(code),refreshLiveSayIntentions(code,force)]);
+ }finally{airportDataPending.delete(code);updateAirportPopup(code)}
+}
 async function loadRunwayIndex(){
  try{const response=await fetch('airport_runways.json',{cache:'no-store'});if(response.ok){const data=await response.json();if(data?.airports&&typeof data.airports==='object')runwayIndex=data.airports}}
  catch(error){console.warn('Index pistes indisponible',error)}
@@ -378,7 +427,7 @@ function runwaySection(item){
  const module=window.MSFSRunways;
  if(!module)return '';
  const a=item.report,wind=a?profile()?.parse(a.raw)?.wind:null;
- return module.render(runwayIndex[item.icao],runwayActivity[item.icao],wind,{icao:item.icao,approximate:a?.approximate===true});
+ return module.render(runwayIndex[item.icao],activityFor(item.icao),wind,{icao:item.icao,approximate:a?.approximate===true,liveConfigured:!!sayintentionsEndpoint});
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&map)refreshPublishedRunways(true)});
 setInterval(()=>{if(map&&document.visibilityState!=='hidden'&&[...weatherMarkers,...missingMarkers].some(x=>x.marker.isPopupOpen()))refreshPublishedRunways()},60000);
@@ -394,8 +443,8 @@ function weatherMarkerIcon(code,report){
  return L.divIcon({className:'wx-marker'+(report.approximate?' wx-nearby':''),html:'<span class="wx-symbol">'+symbol.html+'</span><span class="wx-icao">'+safe(code)+(report.approximate?' <span class="wx-nearby-star" aria-label="Météo approximative" title="Météo approximative">★</span>':'')+'</span>',iconSize:[82,80],iconAnchor:[41,40]});
 }
 function airportWeatherActions(code){
- const pending=airportRefreshPending.has(code);
- return popupAirportActions(code).replace('</div>','<button type="button" class="wx-airport-refresh" data-wx-refresh-airport="'+safe(code)+'"'+(pending?' disabled':'')+'>'+(pending?'⏳ Recherche…':'↻ Actualiser la météo')+'</button></div>')+'<p class="wx-refresh-status" role="status" aria-live="polite">'+safe(airportRefreshMessages.get(code)||'')+'</p>';
+ const pending=airportRefreshPending.has(code)||airportDataPending.has(code);
+ return popupAirportActions(code).replace('</div>','<button type="button" class="wx-airport-refresh" data-wx-refresh-airport="'+safe(code)+'"'+(pending?' disabled':'')+'>'+(pending?'⏳ Recherche…':'↻ Tout actualiser')+'</button></div>')+'<div class="wx-refresh-status" role="status" aria-live="polite">'+[airportRefreshMessages.get(code),airportSIStatus.get(code)].filter(Boolean).map(x=>'<div>'+safe(x)+'</div>').join('')+'</div>';
 }
 function airportWeatherPopup(item){
  const code=item.icao,a=item.report,c=coordinates[code];
@@ -420,7 +469,7 @@ function createMapItem(code,c,name,report){
  setItemWeather(item,report);
  item.marker.bindPopup(()=>airportWeatherPopup(item),popupOptions());
  item.marker.on('add',updateAirportLabelColors);
- item.marker.on('popupopen',()=>{Object.assign(item.marker.getPopup().options,popupOptions());item.marker.getPopup().update();refreshPublishedRunways()});
+ item.marker.on('popupopen',()=>{Object.assign(item.marker.getPopup().options,popupOptions());item.marker.getPopup().update();refreshPublishedRunways();return refreshAirportData(code)});
  (report?weatherMarkers:missingMarkers).push(item);
  return item;
 }
@@ -470,9 +519,9 @@ async function refreshAirportWeather(code){
  }catch(error){
   console.warn('Actualisation individuelle impossible',code,error);
   airportRefreshMessages.set(code,'Actualisation indisponible pour le moment. Les données précédentes sont conservées.');
- }finally{airportRefreshPending.delete(code);updateAirportPopup(code);refreshPublishedRunways(true)}
+ }finally{airportRefreshPending.delete(code);updateAirportPopup(code)}
 }
-document.addEventListener('click',e=>{const btn=e.target.closest?.('[data-wx-refresh-airport]');if(btn){e.preventDefault();refreshAirportWeather(btn.dataset.wxRefreshAirport)}});
+document.addEventListener('click',e=>{const btn=e.target.closest?.('[data-wx-refresh-airport]');if(btn){e.preventDefault();refreshAirportData(btn.dataset.wxRefreshAirport,true)}});
 
 function renderWeatherStations(weather,coords,names){
   const openCode=[...weatherMarkers,...missingMarkers].find(item=>item.marker.isPopupOpen())?.icao;

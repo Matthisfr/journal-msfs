@@ -47,15 +47,21 @@ test('requête VATSIM uniquement pour le code sélectionné, retour JSON et 404'
 });
 test('Carte: mise à jour isolée, remplacement du voisin et récupération d’un aéroport sans bulletin',async()=>{
  const vm=require('node:vm'),fs=require('node:fs');
- const code=fs.readFileSync(require.resolve('../public/weather_map.js'),'utf8').replace(/\}\)\(\);\s*$/,';globalThis.testMap={renderWeatherStations,refreshAirportWeather,markerItem,localReports,airportRefreshMessages,installLocalReport,init:(c,l)=>{coordinates=c;layer=l}};})();');
+ const code=fs.readFileSync(require.resolve('../public/weather_map.js'),'utf8').replace(/\}\)\(\);\s*$/,';globalThis.testMap={renderWeatherStations,refreshAirportWeather,refreshAirportData,activityFor,airportSIStatus,markerItem,localReports,airportRefreshMessages,installLocalReport,setEndpoint:u=>{sayintentionsEndpoint=u},init:(c,l)=>{coordinates=c;layer=l}};})();');
  const layer={items:new Set(),clearLayers(){this.items.clear()},hasLayer(x){return this.items.has(x)},addLayer(x){this.items.add(x)},removeLayer(x){this.items.delete(x)}};
- const count={textContent:''},calls=[],now=Date.now(),iso=d=>new Date(now-d).toISOString();
+ const count={textContent:''},calls=[],siCalls=[],now=Date.now(),iso=d=>new Date(now-d).toISOString();
  const old={icao:'LFMN',raw:'METAR LFMN 311000Z 09012KT 5000 -RA BKN035 12/10 Q1014',observed_at:iso(600000)};
  const neighbor={...old,icao:'LFMD',source_icao:'LFMN',source_name:'Nice',distance_nm:14,approximate:true};
  const fresh=icao=>({icao,raw:'METAR '+icao+' 311100Z 27004KT CAVOK 13/09 Q1007',observed_at:iso(1000),manual_source:'VATSIM'});
  const document={documentElement:{classList:{toggle(){}}},getElementById(id){return id==='weather-map-count'?count:null},addEventListener(){},querySelectorAll(sel){return (sel.includes('phenomena')?['sun','cloud','rain','storm','snow','fog','wind']:['VFR','MVFR','IFR','LIFR']).map(value=>({value}))}};
- const L={divIcon:x=>x,marker:(point,opts)=>({opts,content:null,open:false,bindPopup(fn){this.content=fn;return this},on(){return this},isPopupOpen(){return this.open},getElement(){return null},setIcon(icon){this.opts.icon=icon},setPopupContent(fn){this.content=fn},openPopup(){this.open=true}})};
- const ctx={document,L,window:{addEventListener(){},MSFSWeatherProfile:{...p,fetchStation:async icao=>{calls.push(icao);return fresh(icao)}}},setInterval(){},clearInterval(){},fetch:async()=>({ok:true,json:async()=>({airports:{}})}),console,Intl,Date,Map,Set};
+ const L={divIcon:x=>x,marker:(point,opts)=>({opts,content:null,open:false,bindPopup(fn){this.content=fn;return this},handlers:{},on(name,cb){this.handlers[name]=cb;return this},getPopup(){return {options:{},update(){}}},isPopupOpen(){return this.open},getElement(){return null},setIcon(icon){this.opts.icon=icon},setPopupContent(fn){this.content=fn},openPopup(){this.open=true;return this.handlers.popupopen?.()}})};
+ const ctx={document,L,window:{addEventListener(){},MSFSWeatherProfile:{...p,fetchStation:async icao=>{calls.push(icao);return fresh(icao)}}},setInterval(){},clearInterval(){},setTimeout,clearTimeout,AbortController,URL,fetch:async u=>{
+  if(String(u).startsWith('https://journal-msfs-atis.demo.workers.dev/airport')){
+   const url=new URL(u),airport=url.searchParams.get('icao');siCalls.push({airport,force:url.searchParams.get('force')});
+   return {ok:true,json:async()=>({airport,status:'fresh',activity:{active:[],arrival:['22R'],departure:['22L'],atis:'ARVG RWY 22R. DPTG RWY 22L.',checked_at:iso(0),state:'ok'}})};
+  }
+  return {ok:true,json:async()=>({airports:{}})};
+ },console,Intl,Date,Map,Set};
  vm.createContext(ctx);vm.runInContext(code,ctx);
  const coords={LFMN:{lat:43.65,lon:7.2},LFMD:{lat:43.55,lon:6.95},LFMA:{lat:43.5,lon:5.37}},names=new Map([['LFMN','Nice'],['LFMD','Cannes'],['LFMA','Aix']]);
  const map=ctx.testMap;map.init(coords,layer);
@@ -68,6 +74,20 @@ test('Carte: mise à jour isolée, remplacement du voisin et récupération d’
  map.renderWeatherStations({stations:[old],nearby_stations:[neighbor]},coords,names);
  assert.match(count.textContent,/3 METAR locaux/);assert.equal(map.markerItem('LFMD').approximate,false);
  assert.deepEqual(calls,['LFMN','LFMD','LFMA']);
+ // The popup immediately queries both services for its own ICAO. Reopening
+ // within 5 minutes does not query again; manual refresh bypasses the client TTL.
+ map.setEndpoint('https://journal-msfs-atis.demo.workers.dev/airport');
+ await map.markerItem('LFMN').marker.openPopup();
+ assert.deepEqual(calls,['LFMN','LFMD','LFMA','LFMN']);
+ assert.deepEqual(siCalls,[{airport:'LFMN',force:null}]);
+ assert.equal(map.activityFor('LFMN').atis,'ARVG RWY 22R. DPTG RWY 22L.');
+ assert.equal(map.activityFor('LFMD'),undefined);
+ await map.markerItem('LFMN').marker.openPopup();
+ assert.equal(siCalls.length,1);assert.equal(calls.length,4);
+ await map.refreshAirportData('LFMN',true);
+ assert.equal(siCalls.length,2);assert.equal(siCalls[1].force,'1');assert.equal(calls.length,5);
+ assert.match(map.airportSIStatus.get('LFMN'),/actualisé/);
+ assert.match(map.markerItem('LFMN').marker.content(),/Tout actualiser/);
 });
 test('Les groupes TREND (TEMPO/BECMG) restent dans le METAR brut, mais pas dans la météo observée',()=>{
  const raw='METAR SOCA 310800Z AUTO VRB01KT 9999 -RA SCT018 BKN023 BKN045 25/25 Q1011 TEMPO 2000 SHRA SCT008 SCT012CB BKN015TCU';

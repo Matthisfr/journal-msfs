@@ -1,0 +1,12 @@
+{
+  "name": "journal-msfs-atis",
+  "main": "airport-live.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {"enabled": false},
+  "durable_objects": {
+    "bindings": [{"name": "AIRPORT_CACHE", "class_name": "AirportCache"}]
+  },
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["AirportCache"]}]
+}
