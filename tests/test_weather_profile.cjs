@@ -54,8 +54,15 @@ test('Carte: mise à jour isolée, remplacement du voisin et récupération d’
  const old={icao:'LFMN',raw:'METAR LFMN 311000Z 09012KT 5000 -RA BKN035 12/10 Q1014',observed_at:iso(600000)};
  const neighbor={...old,icao:'LFMD',source_icao:'LFMN',source_name:'Nice',distance_nm:14,approximate:true};
  const fresh=icao=>({icao,raw:'METAR '+icao+' 311100Z 27004KT CAVOK 13/09 Q1007',observed_at:iso(1000),manual_source:'VATSIM'});
- const document={documentElement:{classList:{toggle(){}}},getElementById(id){return id==='weather-map-count'?count:null},addEventListener(){},querySelectorAll(sel){return (sel.includes('phenomena')?['sun','cloud','rain','storm','snow','fog','wind']:['VFR','MVFR','IFR','LIFR']).map(value=>({value}))}};
- const L={divIcon:x=>x,marker:(point,opts)=>({opts,content:null,open:false,bindPopup(fn){this.content=fn;return this},handlers:{},on(name,cb){this.handlers[name]=cb;return this},getPopup(){return {options:{},update(){}}},isPopupOpen(){return this.open},getElement(){return null},setIcon(icon){this.opts.icon=icon},setPopupContent(fn){this.content=fn},openPopup(){this.open=true;return this.handlers.popupopen?.()}})};
+ const classes=new Set(),dialogBody={scrollTop:0,innerHTML:''};
+ const control=()=>({listeners:{},attributes:{},setAttribute(k,v){this.attributes[k]=v},addEventListener(k,v){this.listeners[k]=v},focus(){this.focused=true},click(){this.listeners.click?.({preventDefault(){},stopPropagation(){}})}});
+ const restore=control(),close=control(),dialog={...control(),open:false,showModal(){this.open=true},close(){this.open=false},removeAttribute(){this.open=false},querySelector(s){return s.includes('restore')?restore:s.includes('close')?close:dialogBody}};
+ const document={documentElement:{classList:{toggle(){}}},body:{classList:{add(x){classes.add(x)},remove(x){classes.delete(x)}},appendChild(){}},createElement(tag){return tag==='dialog'?dialog:control()},getElementById(id){return id==='weather-map-count'?count:null},addEventListener(){},querySelectorAll(sel){return (sel.includes('phenomena')?['sun','cloud','rain','storm','snow','fog','wind']:['VFR','MVFR','IFR','LIFR']).map(value=>({value}))}};
+ const L={divIcon:x=>x,marker:(point,opts)=>{
+  let zoom=null;
+  const container={classList:{add(){}},querySelector(s){return s==='.wx-popup-zoom'?zoom:{before(button){zoom=button}}}};
+  return {opts,content:null,open:false,bindPopup(fn){this.content=fn;return this},handlers:{},on(name,cb){this.handlers[name]=cb;return this},getPopup(){return {options:{},update(){},getElement(){return container}}},isPopupOpen(){return this.open},getElement(){return null},setIcon(icon){this.opts.icon=icon},setPopupContent(fn){this.content=fn},openPopup(){this.open=true;return this.handlers.popupopen?.()}};
+ }};
  const ctx={document,L,window:{addEventListener(){},MSFSWeatherProfile:{...p,fetchStation:async icao=>{calls.push(icao);return fresh(icao)}}},setInterval(){},clearInterval(){},setTimeout,clearTimeout,AbortController,URL,fetch:async u=>{
   if(String(u).startsWith('https://journal-msfs-atis.demo.workers.dev/airport')){
    const url=new URL(u),airport=url.searchParams.get('icao');siCalls.push({airport,force:url.searchParams.get('force')});
@@ -89,6 +96,19 @@ test('Carte: mise à jour isolée, remplacement du voisin et récupération d’
  assert.equal(siCalls.length,2);assert.equal(siCalls[1].force,'1');assert.equal(calls.length,5);
  assert.match(map.airportSIStatus.get('LFMN'),/actualisé/);
  assert.match(map.markerItem('LFMN').marker.content(),/Tout actualiser/);
+ // Same-size control beside Leaflet's close button; restore keeps the popup.
+ const marker=map.markerItem('LFMN').marker;
+ const zoom=marker.getPopup().getElement().querySelector('.wx-popup-zoom');
+ assert.equal(zoom.attributes['aria-label'],'Agrandir la fenêtre en plein écran');
+ zoom.click();assert.equal(dialog.open,true);assert.ok(classes.has('wx-airport-dialog-open'));
+ assert.match(dialogBody.innerHTML,/LFMN — Nice/);assert.match(dialogBody.innerHTML,/Tout actualiser/);
+ dialogBody.scrollTop=80;
+ await map.refreshAirportData('LFMN',true);
+ assert.match(dialogBody.innerHTML,/actualisé/);assert.equal(dialogBody.scrollTop,80);
+ restore.click();assert.equal(dialog.open,false);assert.equal(marker.isPopupOpen(),true);assert.ok(zoom.focused);
+ assert.equal(classes.has('wx-airport-dialog-open'),false);
+ zoom.click();dialog.listeners.cancel({preventDefault(){}});assert.equal(dialog.open,false);
+ zoom.click();close.click();assert.equal(dialog.open,false);
  map.setEndpoint(null);
  await map.refreshAirportData('LFMD',true);
  assert.equal(map.activityFor('LFMD').atis,'ARR RWY 17.');

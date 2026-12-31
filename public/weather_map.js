@@ -3,6 +3,7 @@
 let map,layer,loading=false,rangeCircle=null,routeLine=null,routeTimeMarker=null,coordinates={};const weatherMarkers=[];const missingMarkers=[];let nearbyCoverageStatus='';
 const $=id=>document.getElementById(id);
 let activeSimbriefFlight=null;
+let airportDialog=null,expandedAirportCode=null;
 function simbriefDuration(raw){const m=String(raw||'').match(/^(\d+):(\d{2})(?::\d{2})?$/);return m?Number(m[1])+' h '+m[2]:null}
 function validSimbriefPoint(p){return p&&Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lon))<=180}
 
@@ -213,6 +214,7 @@ function setAirportField(field,icao){
  const el=$(field==='departure'?'simbrief-departure':'simbrief-arrival');
  if(!el)return;
  el.value=icao;el.dispatchEvent(new Event('input',{bubbles:true}));
+ if(expandedAirportCode)closeAirportFullscreen(false);
  map?.closePopup();
 }
 document.addEventListener('click',e=>{
@@ -244,7 +246,7 @@ document.addEventListener('click',e=>{
  }
 });
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&$('weather-map-shell')?.classList.contains('wx-map-expanded'))setWeatherMapFullscreen(false);
+ if(e.key==='Escape'&&!expandedAirportCode&&$('weather-map-shell')?.classList.contains('wx-map-expanded'))setWeatherMapFullscreen(false);
 });
 
 document.addEventListener('DOMContentLoaded',()=>{
@@ -439,7 +441,7 @@ async function refreshPublishedRunways(force=false){
   }catch(error){runwayActivityLastSuccess=false;console.warn('Configuration SayIntentions indisponible',error);return false}
   finally{
    runwayActivityLastCheck=Date.now();runwayActivityPending=null;
-   for(const item of [...weatherMarkers,...missingMarkers])if(item.marker.isPopupOpen()){
+   for(const item of [...weatherMarkers,...missingMarkers])if(item.marker.isPopupOpen()||item.icao===expandedAirportCode){
     if(!sayintentionsEndpoint)airportSIStatus.set(item.icao,publishedSIStatus(item.icao,runwayActivityLastSuccess));
     updateAirportPopup(item.icao);
    }
@@ -454,12 +456,74 @@ function runwaySection(item){
  return module.render(runwayIndex[item.icao],activityFor(item.icao),wind,{icao:item.icao,approximate:a?.approximate===true,liveConfigured:!!sayintentionsEndpoint});
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&map)refreshPublishedRunways(true)});
-setInterval(()=>{if(map&&document.visibilityState!=='hidden'&&[...weatherMarkers,...missingMarkers].some(x=>x.marker.isPopupOpen()))refreshPublishedRunways()},60000);
+setInterval(()=>{if(map&&document.visibilityState!=='hidden'&&(expandedAirportCode||[...weatherMarkers,...missingMarkers].some(x=>x.marker.isPopupOpen())))refreshPublishedRunways()},60000);
 
 function markerItem(code){return weatherMarkers.find(x=>x.icao===code)||missingMarkers.find(x=>x.icao===code)}
 function popupOptions(){
  const el=$('weather-map');
  return {maxWidth:Math.min(450,Math.max(240,(el?.clientWidth||450)-48)),minWidth:Math.min(260,Math.max(220,(el?.clientWidth||450)-48)),maxHeight:Math.max(180,Math.min(610,(el?.clientHeight||510)-65))};
+}
+// La fenêtre plein écran est dans la couche supérieure du navigateur, hors
+// des transformations et du rognage Leaflet, même si la carte est agrandie.
+function installAirportPopupZoom(item){
+ const popup=item.marker.getPopup(),container=popup?.getElement?.();
+ if(!container||container.querySelector('.wx-popup-zoom'))return;
+ const close=container.querySelector('.leaflet-popup-close-button');
+ if(!close)return;
+ container.classList.add('wx-popup-expandable');
+ const button=document.createElement('button');
+ button.type='button';button.className='wx-popup-window-button wx-popup-zoom';button.textContent='⛶';
+ button.title='Agrandir la fenêtre';button.setAttribute('aria-label','Agrandir la fenêtre en plein écran');
+ button.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();openAirportFullscreen(item.icao)});
+ close.before(button);
+}
+function ensureAirportDialog(){
+ if(airportDialog)return airportDialog;
+ const dialog=document.createElement('dialog');
+ dialog.id='wx-airport-dialog';dialog.className='wx-airport-dialog';
+ dialog.innerHTML='<div class="wx-airport-dialog-controls"><button type="button" class="wx-popup-window-button" data-wx-dialog-restore title="Réduire la fenêtre" aria-label="Réduire la fenêtre">❐</button><button type="button" class="wx-popup-window-button" data-wx-dialog-close title="Fermer la fenêtre" aria-label="Fermer la fenêtre">×</button></div><div class="wx-airport-dialog-body"></div>';
+ dialog.querySelector('[data-wx-dialog-restore]').addEventListener('click',()=>closeAirportFullscreen(true));
+ dialog.querySelector('[data-wx-dialog-close]').addEventListener('click',()=>closeAirportFullscreen(false));
+ dialog.addEventListener('cancel',e=>{e.preventDefault();closeAirportFullscreen(true)});
+ dialog.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeAirportFullscreen(true)}});
+ document.body.appendChild(dialog);airportDialog=dialog;
+ return dialog;
+}
+function renderAirportDialog(item){
+ if(!airportDialog||expandedAirportCode!==item.icao)return;
+ const body=airportDialog.querySelector('.wx-airport-dialog-body');
+ const scroll=body.scrollTop;
+ body.innerHTML=airportWeatherPopup(item);
+ body.scrollTop=scroll;
+ airportDialog.setAttribute('aria-label',airportPopupTitle(item.icao,coordinates[item.icao],item.name));
+}
+function openAirportFullscreen(code){
+ const item=markerItem(code);
+ if(!item||expandedAirportCode===code)return;
+ const dialog=ensureAirportDialog();
+ expandedAirportCode=code;renderAirportDialog(item);
+ dialog.querySelector('.wx-airport-dialog-body').scrollTop=0;
+ document.body.classList.add('wx-airport-dialog-open');
+ if(!dialog.open){
+  if(typeof dialog.showModal==='function')dialog.showModal();
+  else dialog.setAttribute('open','');
+ }
+ dialog.querySelector('[data-wx-dialog-restore]').focus({preventScroll:true});
+}
+function closeAirportFullscreen(restore){
+ if(!expandedAirportCode||!airportDialog)return;
+ const code=expandedAirportCode;expandedAirportCode=null;
+ if(airportDialog.open&&typeof airportDialog.close==='function')airportDialog.close();
+ else airportDialog.removeAttribute('open');
+ document.body.classList.remove('wx-airport-dialog-open');
+ if(restore){
+  const item=markerItem(code);
+  if(item&&layer?.hasLayer(item.marker)){
+   if(!item.marker.isPopupOpen())item.marker.openPopup();
+   installAirportPopupZoom(item);
+   item.marker.getPopup()?.getElement?.()?.querySelector('.wx-popup-zoom')?.focus({preventScroll:true});
+  }
+ }else map?.closePopup();
 }
 function weatherMarkerIcon(code,report){
  if(!report)return L.divIcon({className:'wx-marker wx-missing',html:'<span class="wx-symbol">❔</span><span class="wx-icao">'+safe(code)+'</span>',iconSize:[65,58],iconAnchor:[32,29]});
@@ -493,13 +557,13 @@ function createMapItem(code,c,name,report){
  setItemWeather(item,report);
  item.marker.bindPopup(()=>airportWeatherPopup(item),popupOptions());
  item.marker.on('add',updateAirportLabelColors);
- item.marker.on('popupopen',()=>{Object.assign(item.marker.getPopup().options,popupOptions());item.marker.getPopup().update();refreshPublishedRunways();return refreshAirportData(code)});
+ item.marker.on('popupopen',()=>{Object.assign(item.marker.getPopup().options,popupOptions());item.marker.getPopup().update();installAirportPopupZoom(item);refreshPublishedRunways();return refreshAirportData(code)});
  (report?weatherMarkers:missingMarkers).push(item);
  return item;
 }
 function updateAirportPopup(code){
  const item=markerItem(code);
- if(item)item.marker.setPopupContent(()=>airportWeatherPopup(item));
+ if(item){item.marker.setPopupContent(()=>airportWeatherPopup(item));renderAirportDialog(item)}
 }
 function installLocalReport(code,report){
  if(!profile()?.recent(report))return false;
@@ -548,7 +612,7 @@ async function refreshAirportWeather(code){
 document.addEventListener('click',e=>{const btn=e.target.closest?.('[data-wx-refresh-airport]');if(btn){e.preventDefault();refreshAirportData(btn.dataset.wxRefreshAirport,true)}});
 
 function renderWeatherStations(weather,coords,names){
-  const openCode=[...weatherMarkers,...missingMarkers].find(item=>item.marker.isPopupOpen())?.icao;
+  const openCode=expandedAirportCode||[...weatherMarkers,...missingMarkers].find(item=>item.marker.isPopupOpen())?.icao;
   layer.clearLayers();
   weatherMarkers.length=0;missingMarkers.length=0;nearbyCoverageStatus=weather.nearby_status||'';
   const published=new Map(),bounds=[];
@@ -577,6 +641,7 @@ function renderWeatherStations(weather,coords,names){
   }
   applyFilters();
   if(openCode){const item=markerItem(openCode);if(item&&layer.hasLayer(item.marker))item.marker.openPopup()}
+  if(expandedAirportCode){const item=markerItem(expandedAirportCode);if(item)renderAirportDialog(item);else closeAirportFullscreen(false)}
   return bounds;
 }
 let weatherStamp=null,weatherRefreshing=false;
@@ -681,6 +746,6 @@ document.addEventListener('msfs:show-simbrief-on-weather-map',async e=>{
  }catch(error){const status=$('weather-last-flight-status');if(status)status.textContent='Impossible de charger la route SimBrief : '+error.message}
 });
 document.addEventListener('click',e=>{if(e.target.closest('[data-view="meteo"],[data-goto="meteo"]'))setTimeout(()=>{load();map?.invalidateSize()},120)});
-window.addEventListener('hashchange',()=>{if(location.hash==='#meteo')setTimeout(()=>{load();map?.invalidateSize()},120)});
+window.addEventListener('hashchange',()=>{if(location.hash==='#meteo')setTimeout(()=>{load();map?.invalidateSize()},120);else if(expandedAirportCode)closeAirportFullscreen(false)});
 document.addEventListener('DOMContentLoaded',()=>{if(location.hash==='#meteo')setTimeout(load,250)});
 })();

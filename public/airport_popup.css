@@ -1,0 +1,27 @@
+/* Contrôles de fenêtre identiques à la croix Leaflet (24 × 24 px). */
+.wx-popup-window-button{box-sizing:border-box;width:24px;height:24px;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:#757575;font:16px/24px Tahoma,Verdana,sans-serif;text-align:center;cursor:pointer;appearance:none;-webkit-appearance:none;box-shadow:none;display:inline-block}
+.wx-popup-window-button:hover,.wx-popup-window-button:focus-visible{color:#585858;background:transparent}
+.leaflet-popup .wx-popup-zoom{position:absolute;top:0;right:24px;z-index:1}
+.leaflet-popup.wx-popup-expandable .wx-popup h3{padding-right:26px}
+/* Même contenu que la fenêtre, sans limite de taille imposée par la carte. */
+body.wx-airport-dialog-open{overflow:hidden!important}
+.wx-airport-dialog{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#fff;color:#173044;color-scheme:light;overflow:hidden;z-index:2147483647}
+.wx-airport-dialog:not([open]){display:none}
+.wx-airport-dialog::backdrop{background:#fff}
+.wx-airport-dialog-controls{display:flex;position:absolute;z-index:2;top:env(safe-area-inset-top,0px);right:env(safe-area-inset-right,0px);background:#fff;border-radius:0 0 0 5px}
+.wx-airport-dialog-body{box-sizing:border-box;height:100%;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:calc(30px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.wx-airport-dialog-body>.wx-popup{box-sizing:border-box;width:100%;max-width:1400px;margin:0 auto;font-size:16px;color:#173044;overflow-wrap:anywhere;line-height:1.55}
+.wx-airport-dialog .wx-popup h3{font-size:clamp(18px,2.4vw,25px);margin:0 0 12px}
+.wx-airport-dialog .wx-popup h4{font-size:16px}
+.wx-airport-dialog .wx-popup .wx-runway-svg{max-height:520px}
+.wx-airport-dialog .wx-popup .wx-profile-graphic svg{max-height:520px}
+.wx-airport-dialog .wx-popup .wx-atis-text{max-height:none}
+.wx-airport-dialog .wx-popup .wx-popup-actions button{font-size:14px}
+@media (min-width:800px){
+ .wx-airport-dialog-body{padding-left:clamp(24px,4vw,60px);padding-right:clamp(24px,4vw,60px)}
+ .wx-airport-dialog-body>.wx-popup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}
+ .wx-airport-dialog-body>.wx-popup>*{grid-column:1/-1;min-width:0}
+ .wx-airport-dialog-body>.wx-popup>.wx-profile{grid-column:1;align-self:start}
+ .wx-airport-dialog-body>.wx-popup>.wx-profile+.wx-runways{grid-column:2;align-self:start}
+ .wx-airport-dialog-body>.wx-popup>.wx-profile,.wx-airport-dialog-body>.wx-popup>.wx-runways{margin:8px 0 12px}
+}
