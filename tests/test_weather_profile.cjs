@@ -102,6 +102,8 @@ test('Carte: mise à jour isolée, remplacement du voisin et récupération d’
  assert.equal(zoom.attributes['aria-label'],'Agrandir la fenêtre en plein écran');
  zoom.click();assert.equal(dialog.open,true);assert.ok(classes.has('wx-airport-dialog-open'));
  assert.match(dialogBody.innerHTML,/LFMN — Nice/);assert.match(dialogBody.innerHTML,/Tout actualiser/);
+ assert.match(dialogBody.innerHTML,/wx-airport-weather-column[^]*Vue de côté[^]*METAR \/ Bulletin original[^]*Décodage du METAR[^]*wx-airport-runways-column/);
+ assert.doesNotMatch(marker.content(),/wx-airport-columns/);
  dialogBody.scrollTop=80;
  await map.refreshAirportData('LFMN',true);
  assert.match(dialogBody.innerHTML,/actualisé/);assert.equal(dialogBody.scrollTop,80);

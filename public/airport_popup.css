@@ -17,11 +17,9 @@ body.wx-airport-dialog-open{overflow:hidden!important}
 .wx-airport-dialog .wx-popup .wx-profile-graphic svg{max-height:520px}
 .wx-airport-dialog .wx-popup .wx-atis-text{max-height:none}
 .wx-airport-dialog .wx-popup .wx-popup-actions button{font-size:14px}
+.wx-airport-dialog .wx-airport-column{min-width:0}
+.wx-airport-dialog .wx-airport-column .wx-profile,.wx-airport-dialog .wx-airport-column .wx-runways{margin:8px 0 12px}
 @media (min-width:800px){
  .wx-airport-dialog-body{padding-left:clamp(24px,4vw,60px);padding-right:clamp(24px,4vw,60px)}
- .wx-airport-dialog-body>.wx-popup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}
- .wx-airport-dialog-body>.wx-popup>*{grid-column:1/-1;min-width:0}
- .wx-airport-dialog-body>.wx-popup>.wx-profile{grid-column:1;align-self:start}
- .wx-airport-dialog-body>.wx-popup>.wx-profile+.wx-runways{grid-column:2;align-self:start}
- .wx-airport-dialog-body>.wx-popup>.wx-profile,.wx-airport-dialog-body>.wx-popup>.wx-runways{margin:8px 0 12px}
+ .wx-airport-dialog .wx-airport-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}
 }

@@ -493,7 +493,7 @@ function renderAirportDialog(item){
  if(!airportDialog||expandedAirportCode!==item.icao)return;
  const body=airportDialog.querySelector('.wx-airport-dialog-body');
  const scroll=body.scrollTop;
- body.innerHTML=airportWeatherPopup(item);
+ body.innerHTML=airportWeatherPopup(item,true);
  body.scrollTop=scroll;
  airportDialog.setAttribute('aria-label',airportPopupTitle(item.icao,coordinates[item.icao],item.name));
 }
@@ -534,7 +534,7 @@ function airportWeatherActions(code){
  const pending=airportRefreshPending.has(code)||airportDataPending.has(code);
  return popupAirportActions(code).replace('</div>','<button type="button" class="wx-airport-refresh" data-wx-refresh-airport="'+safe(code)+'"'+(pending?' disabled':'')+'>'+(pending?'⏳ Recherche…':'↻ Tout actualiser')+'</button></div>')+'<div class="wx-refresh-status" role="status" aria-live="polite">'+[airportRefreshMessages.get(code),airportSIStatus.get(code)].filter(Boolean).map(x=>'<div>'+safe(x)+'</div>').join('')+'</div>';
 }
-function airportWeatherPopup(item){
+function airportWeatherPopup(item,expanded=false){
  const code=item.icao,a=item.report,c=coordinates[code];
  const title=safe(airportPopupTitle(code,c,a?.approximate?null:a?.name,item.name));
  const start='<div class="wx-popup"><h3>'+(a?weatherIcon(a).html:'❔ ') +title+'</h3>';
@@ -544,7 +544,13 @@ function airportWeatherPopup(item){
  const origin=source+(a.source_name&&a.source_name!==source?' — '+a.source_name:'');
  const warning=approx?'<div class="wx-nearby-warning"><strong>★ MÉTÉO APPROXIMATIVE</strong><br>Pas de METAR local récent. Bulletin de la station voisine '+safe(origin)+' à '+safe(Number(a.distance_nm).toLocaleString('fr-FR',{maximumFractionDigits:1}))+' NM.<br>Les conditions locales peuvent être très différentes.</div>':'';
  const d=new Date(a.observed_at),stamp=Number.isFinite(d.getTime())?new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)+' UTC':'Heure inconnue';
- return start+warning+actions+'<p class="wx-observation"><strong>Observation'+(approx?' de '+safe(source):'')+' :</strong> '+safe(stamp)+(a.manual_source?'<span class="wx-source-note">Source : VATSIM · actualisation locale sur cet appareil</span>':'')+'</p>'+(profile()?profile().render(a.raw,{approximate:approx,source}):'')+runwaySection(item)+'<h4>METAR / Bulletin original</h4><pre class="wx-metar-raw">'+safe(a.raw||'METAR absent')+'</pre><h4>Décodage du METAR'+(approx?' voisin':'')+'</h4>'+decode(a.raw)+'</div>';
+ const header=start+warning+actions+'<p class="wx-observation"><strong>Observation'+(approx?' de '+safe(source):'')+' :</strong> '+safe(stamp)+(a.manual_source?'<span class="wx-source-note">Source : VATSIM · actualisation locale sur cet appareil</span>':'')+'</p>';
+ const weather=profile()?profile().render(a.raw,{approximate:approx,source}):'';
+ const runways=runwaySection(item);
+ const metar='<h4>METAR / Bulletin original</h4><pre class="wx-metar-raw">'+safe(a.raw||'METAR absent')+'</pre><h4>Décodage du METAR'+(approx?' voisin':'')+'</h4>'+decode(a.raw);
+ // Chaque colonne est indépendante de la hauteur de l'autre. Le METAR
+ // reste directement sous la météo, même si les pistes et l'ATIS sont longs.
+ return header+(expanded?'<div class="wx-airport-columns"><div class="wx-airport-column wx-airport-weather-column">'+weather+metar+'</div><div class="wx-airport-column wx-airport-runways-column">'+runways+'</div></div>':weather+runways+metar)+'</div>';
 }
 function setItemWeather(item,report){
  item.report=report||null;
