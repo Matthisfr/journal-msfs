@@ -34,8 +34,9 @@ function airportPopupTitle(icao,c,...fallbacks){
  const name=[c?.name,...fallbacks].map(value=>String(value??'').trim()).find(value=>value&&value.toUpperCase()!==code);
  return code+(name?' — '+name:'')+airportCountrySuffix(c);
 }
+function observedMetar(raw){return window.MSFSWeatherProfile?.observation(raw)||String(raw||'').toUpperCase().replace(/=$/,'').split(/\s+(?:RMK|TEMPO|BECMG|NOSIG|PROB(?:30|40)|FM\d{4,6})(?=\s|$)/)[0]}
 function conditions(a){
- const raw=String(a.raw||'').toUpperCase().split(/\s+RMK\b/)[0];
+ const raw=observedMetar(a.raw);
  const tokens=raw.split(/\s+/);
  const has=re=>tokens.some(t=>re.test(t));
  const storm=has(/^(\+|-)?(VC)?TS/),snow=has(/^(\+|-)?(VC)?(SH|BL|DR|FZ)?SN|^RASN/);
@@ -76,11 +77,11 @@ function weatherIcon(a){
  return {html:'<svg class="wx-art" viewBox="0 0 82 64" width="66" height="52" role="img" aria-label="'+safe(desc.join(', '))+'">'+parts.join('')+'</svg>',label:desc.join(' + ')};
 }
 function decode(raw){
- const s=String(raw||'').toUpperCase(),lines=[];
+ const s=observedMetar(raw),lines=[];
  const w=s.match(/\b(\d{3}|VRB)(\d{2,3})(?:G(\d{2,3}))?KT\b/);
  if(w)lines.push('Vent : '+(w[1]==='VRB'?'variable':w[1]+'°')+' à '+Number(w[2])+' kt'+(w[3]?', rafales '+Number(w[3])+' kt':''));
- const v=s.match(/\b(9999|\d{4})\b/);
- if(v)lines.push('Visibilité : '+(v[1]==='9999'?'10 km ou plus':Number(v[1])+' m'));
+ const v=window.MSFSWeatherProfile?.parse(s).visibility;
+ if(v)lines.push('Visibilité : '+v.text);
  const clouds=[...s.matchAll(/\b(FEW|SCT|BKN|OVC)(\d{3})(?:CB|TCU)?\b/g)];
  const labels={FEW:'quelques nuages',SCT:'nuages épars',BKN:'nuageux',OVC:'couvert'};
  if(clouds.length)lines.push('Nuages : '+clouds.map(c=>labels[c[1]]+' à '+Number(c[2])*100+' ft').join(' ; '));
@@ -95,7 +96,7 @@ function decode(raw){
  return lines.length?lines.map(x=>'<div>'+safe(x)+'</div>').join(''):'Décodage automatique partiel indisponible : consulter le METAR brut.';
 }
 function flightCategory(a){
- const raw=String(a.raw||'').toUpperCase().split(/\s+RMK\b/)[0];
+ const raw=observedMetar(a.raw);
  const ceiling=[...raw.matchAll(/\b(?:BKN|OVC|VV)(\d{3})\b/g)].map(x=>Number(x[1])*100);
  const c=ceiling.length?Math.min(...ceiling):Infinity;
  let visibility=Infinity;

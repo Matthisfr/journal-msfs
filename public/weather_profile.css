@@ -29,3 +29,6 @@
 /* Seule la carte météo a besoin d'une fenêtre plus haute que les autres cartes. */
 #weather-map .leaflet-popup-content{max-height:none;overflow:auto}
 #weather-map .leaflet-popup-pane{z-index:1300}
+
+/* Garder la fenêtre lisible : les contrôles flottants reviennent à sa fermeture. */
+#weather-map-shell:has(.leaflet-popup) #weather-last-flight-toggle,#weather-map-shell:has(.leaflet-popup) .wx-animation-setting,#weather-map-shell:has(.leaflet-popup) #weather-map-fullscreen{visibility:hidden}

@@ -10,8 +10,11 @@
  const labels={FEW:'Quelques nuages',SCT:'Épars',BKN:'Fragmenté',OVC:'Couvert',VV:'Visibilité verticale'};
  const clearCodes={CAVOK:'CAVOK · pas de nuages significatifs signalés',NSC:'NSC · pas de nuages significatifs signalés',NCD:'NCD · aucun nuage détecté',SKC:'SKC · ciel clair',CLR:'CLR · ciel clair signalé'};
  const ageLimit=3*60*60*1000;
+ function observation(raw){
+  return String(raw||'').trim().toUpperCase().replace(/=$/,'').split(/\s+(?:RMK|TEMPO|BECMG|NOSIG|PROB(?:30|40)|FM\d{4,6})(?=\s|$)/)[0];
+ }
  function parse(raw){
-  const tokens=String(raw||'').trim().toUpperCase().split(/\s+RMK\b/)[0].replace(/=$/,'').split(/\s+/);
+  const tokens=observation(raw).split(/\s+/);
   const clouds=[],phenomena=[];
   let wind=null,visibility=null,temp=null,dew=null,qnh=null,clear=null;
   const wIndex=tokens.findIndex(t=>/^(\d{3}|VRB)\d{2,3}(?:G\d{2,3})?(?:KT|MPS|KMH)$/.test(t));
@@ -126,16 +129,16 @@
   return '<g>'+out+'</g>';
  }
  function render(raw,{approximate=false,source=''}={}){
-  const p=parse(raw),known=p.clouds.filter(x=>x.base!==null).sort((a,b)=>a.base-b.base),unknown=p.clouds.filter(x=>x.base===null);
+  const p=parse(raw),hasTrend=/\b(?:TEMPO|BECMG|PROB(?:30|40)|FM\d{4,6})\b/.test(String(raw||'').toUpperCase().split(/\s+RMK\b/)[0]),known=p.clouds.filter(x=>x.base!==null).sort((a,b)=>a.base-b.base),unknown=p.clouds.filter(x=>x.base===null);
   const height=Math.max(254,Math.min(410,known.length*27+124)),top=18,bottom=height-28,span=bottom-top;
   const maxBase=Math.max(0,...known.map(c=>c.base)),step=maxBase<=10000?2000:maxBase<=25000?5000:10000,maxFt=Math.max(10000,Math.ceil(maxBase/step)*step);
   const y=ft=>bottom-ft/maxFt*span;
   let grid='',marks='',annotations='';
   for(let ft=0;ft<=maxFt;ft+=step){const ay=y(ft);grid+='<path d="M42 '+ay+'H225" stroke="#8ba8be" stroke-opacity=".48" stroke-dasharray="3 4"/><text x="37" y="'+(ay+4)+'" text-anchor="end">'+esc(fmt(ft))+'</text>'}
   const descending=[...known].reverse(),gap=29;
-  const placements=descending.map(c=>Math.max(25,Math.min(bottom-13,y(c.base)-7)));
+  const placements=descending.map(c=>Math.max(25,Math.min(bottom-20,y(c.base)-7)));
   for(let i=1;i<placements.length;i++)placements[i]=Math.max(placements[i],placements[i-1]+gap);
-  for(let i=placements.length-1;i>=0;i--)placements[i]=Math.min(placements[i],bottom-11-(placements.length-1-i)*gap);
+  for(let i=placements.length-1;i>=0;i--)placements[i]=Math.min(placements[i],bottom-20-(placements.length-1-i)*gap);
   descending.forEach((c,i)=>{
    const ay=y(c.base),ly=placements[i];
    marks+='<path d="M43 '+ay+'H224" stroke="#557b98" stroke-width=".8" stroke-dasharray="2 3"/>'+svgClouds(c,Math.max(18,ay));
@@ -157,7 +160,7 @@
   const unknownText=unknown.length?'<p class="wx-profile-note">Hauteur inconnue : '+unknown.map(c=>esc(c.kind+(c.type?' '+c.type:''))).join(', ')+'.</p>':'';
   const wind=p.wind?(p.wind.direction==='VRB'?'Variable':p.wind.direction+'°')+' / '+p.wind.speed+' kt'+(p.wind.gust!==null?' · rafales '+p.wind.gust+' kt':''):'Non renseigné';
   const param=(name,v)=>'<div><span>'+name+'</span><strong>'+esc(v??'Non renseigné')+'</strong></div>';
-  return '<section class="wx-profile"><h4>Vue de côté — météo '+(approximate?'de '+esc(source):'de l’aéroport')+'</h4><div class="wx-profile-graphic"><svg viewBox="0 0 360 '+height+'" role="img" aria-label="Coupe schématique des bases nuageuses en pieds au-dessus de '+(approximate?'la station voisine':'l’aérodrome')+'"><rect width="360" height="'+height+'" rx="8" fill="#dcebf6"/><g fill="#34556e" font-size="10.5" font-family="system-ui,sans-serif">'+grid+'<text x="7" y="12" font-weight="700">ft</text></g><path d="M42 '+top+'V'+bottom+'" stroke="#91a9bc"/>'+clear+marks+'<g font-family="system-ui,sans-serif" font-size="11.5" fill="#173b55">'+annotations+'</g>'+ground+'<rect y="'+bottom+'" width="360" height="28" fill="#667d66"/><text x="10" y="'+(bottom+17)+'" font-family="system-ui,sans-serif" font-size="11.5" fill="#fff">Sol · hauteur au-dessus de '+(approximate?'la station':'l’aérodrome')+'</text><path d="M291 '+(bottom+10)+'h55l-5 9h-55z" fill="#454b51" stroke="#d2d6d9"/><path d="M292 '+(bottom+14.5)+'h48" stroke="#fff" stroke-dasharray="6 4"/></svg></div>'+(legend?'<div class="wx-profile-phenomena">'+legend+'</div>':'')+unknownText+'<p class="wx-profile-note">Bases à l’échelle. Épaisseur des nuages et altitude d’origine des précipitations inconnues.'+(approximate?' Coupe de la station voisine, pas du terrain sélectionné.':'')+'</p><div class="wx-profile-values">'+param('💨 Vent',wind)+param('👁 Visibilité',p.visibility?.text)+param('🌡 Température',p.temp===null?null:p.temp+' °C'+(p.dew===null?'':' · rosée '+p.dew+' °C'))+param('◉ QNH',p.qnh)+'</div></section>';
+  return '<section class="wx-profile"><h4>Vue de côté — météo '+(approximate?'de '+esc(source):'de l’aéroport')+'</h4><div class="wx-profile-graphic"><svg viewBox="0 0 360 '+height+'" role="img" aria-label="Coupe schématique des bases nuageuses en pieds au-dessus de '+(approximate?'la station voisine':'l’aérodrome')+'"><rect width="360" height="'+height+'" rx="8" fill="#dcebf6"/><g fill="#34556e" font-size="10.5" font-family="system-ui,sans-serif">'+grid+'<text x="7" y="12" font-weight="700">ft</text></g><path d="M42 '+top+'V'+bottom+'" stroke="#91a9bc"/>'+clear+marks+'<g font-family="system-ui,sans-serif" font-size="11.5" fill="#173b55">'+annotations+'</g>'+ground+'<rect y="'+bottom+'" width="360" height="28" fill="#667d66"/><text x="10" y="'+(bottom+17)+'" font-family="system-ui,sans-serif" font-size="11.5" fill="#fff">Sol · hauteur au-dessus de '+(approximate?'la station':'l’aérodrome')+'</text><path d="M291 '+(bottom+10)+'h55l-5 9h-55z" fill="#454b51" stroke="#d2d6d9"/><path d="M292 '+(bottom+14.5)+'h48" stroke="#fff" stroke-dasharray="6 4"/></svg></div>'+(legend?'<div class="wx-profile-phenomena">'+legend+'</div>':'')+unknownText+'<p class="wx-profile-note">Bases à l’échelle. Épaisseur des nuages et altitude d’origine des précipitations inconnues.'+(approximate?' Coupe de la station voisine, pas du terrain sélectionné.':'')+(hasTrend?' Tendance prévue non représentée ; voir le bulletin original.':'')+'</p><div class="wx-profile-values">'+param('💨 Vent',wind)+param('👁 Visibilité',p.visibility?.text)+param('🌡 Température',p.temp===null?null:p.temp+' °C'+(p.dew===null?'':' · rosée '+p.dew+' °C'))+param('◉ QNH',p.qnh)+'</div></section>';
  }
- return {parse,timeFromMetar,fromVatsim,fetchStation,recent,newerOrCorrected,chooseReport,render};
+ return {observation,parse,timeFromMetar,fromVatsim,fetchStation,recent,newerOrCorrected,chooseReport,render};
 });

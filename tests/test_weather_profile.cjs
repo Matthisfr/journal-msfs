@@ -69,3 +69,12 @@ test('Carte: mise à jour isolée, remplacement du voisin et récupération d’
  assert.match(count.textContent,/3 METAR locaux/);assert.equal(map.markerItem('LFMD').approximate,false);
  assert.deepEqual(calls,['LFMN','LFMD','LFMA']);
 });
+test('Les groupes TREND (TEMPO/BECMG) restent dans le METAR brut, mais pas dans la météo observée',()=>{
+ const raw='METAR SOCA 310800Z AUTO VRB01KT 9999 -RA SCT018 BKN023 BKN045 25/25 Q1011 TEMPO 2000 SHRA SCT008 SCT012CB BKN015TCU';
+ const v=p.parse(raw);
+ assert.deepEqual(v.clouds.map(c=>c.base),[1800,2300,4500]);
+ assert.deepEqual(v.phenomena.map(q=>q.code),['-RA']);
+ assert.equal(v.visibility.meters,10000);
+ assert.match(p.render(raw),/Tendance prévue non représentée/);
+ assert.equal(p.parse('LFMN 311000Z CAVOK BECMG 2000 TSRA BKN008').phenomena.length,0);
+});
