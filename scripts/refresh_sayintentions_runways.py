@@ -32,8 +32,8 @@ WORDNUM=r'(?:'+ '|'.join(DIGITS)+r')'
 DESIGNATOR=r'(?:[0-9]{1,2}|'+WORDNUM+r'(?:\s+'+WORDNUM+r')?)(?:\s*(?:LEFT|RIGHT|CENTRE|CENTER|[LRC]))?(?![A-Z0-9])'
 DESIGNATORS=DESIGNATOR+r'(?:\s*(?:,\s*(?:AND\s+)?|/|\bAND\b|&)\s*'+DESIGNATOR+r')*'
 RWY=r'(?:RUNWAYS?|RWYS?)'
-ARR=r'(?:ARRIV(?:ALS?|ING)|ARRS?|LAND(?:INGS?|ING)?)'
-DEP=r'(?:DEPART(?:URES?|ING)|DEPS?|TAKE[ -]?OFFS?)'
+ARR=r'(?:ARRIV(?:ALS?|ING)|ARVG|ARRS?|LAND(?:INGS?|ING)?)'
+DEP=r'(?:DEPART(?:URES?|ING)|DPTG|DEPS?|TAKE[ -]?OFFS?)'
 JOIN=r'(?:\s*(?:AND|/)\s*)'
 ROLE=r'(?:'+ARR+JOIN+DEP+'|'+DEP+JOIN+ARR+'|'+ARR+'|'+DEP+')'
 def text_runways(value):
@@ -80,13 +80,9 @@ def clean_atis(value, secrets):
 def airport_metadata(item, secrets):
     atis=clean_atis(item.get('atis'),secrets)
     cpdlc=clean_atis(item.get('atis_cpdlc'),secrets)
-    # Prefer the concise D-ATIS, but use the spoken text if it adds clear roles.
-    first,second=extract_roles(cpdlc),extract_roles(atis)
-    roles={}
-    for role in ('arrival','departure'):
-        a,b=first[role],second[role]
-        roles[role]=a if a and not b else b if b and not a else a if set(a)==set(b) else []
-    return {'active':extract_active(item.get('active_runway')),**roles,'atis':cpdlc or atis}
+    # Analyse exactly the bulletin displayed, so each role can be verified.
+    bulletin=cpdlc or atis
+    return {'active':extract_active(item.get('active_runway')),**extract_roles(bulletin),'atis':bulletin}
 
 def request_batch(codes,api_key,developer_key):
     params=urllib.parse.urlencode({'api_key':api_key,'icao':','.join(codes)})

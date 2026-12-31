@@ -18,6 +18,8 @@ class TestRunwayCollectors(unittest.TestCase):
             ('Landing runway zero four left. Departing runway zero four right.', ['04L'], ['04R']),
             ('Runways 04L and 04R for arrivals and departures.', ['04L','04R'], ['04L','04R']),
             ('ARR: 04L; DEP: 04R', ['04L'], ['04R']),
+            ('RNAV APCH RWY 22R. ARVG RWY 22R. DPTG RWY 22L. WIND 250 AT 18.', ['22R'], ['22L']),
+            ('ARVG AND DPTG RWYS 04L, 04R.', ['04L','04R'], ['04L','04R']),
             ('RUNWAY 22R CLOSED. EXPECT LANDING RUNWAY 04L. Wind 040 at 6.', [], []),
             ('ILS approach runway 04L. Active runway 04R.', [], []),
         ]
