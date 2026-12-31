@@ -1,6 +1,11 @@
 name: Journal MSFS - ATIS et pistes actives SayIntentions
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sayintentions-runways.yml'
+      - 'scripts/refresh_sayintentions_runways.py'
   workflow_dispatch:
     inputs:
       icao:
@@ -13,7 +18,10 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: '15 5,6,13,14 * * *'
+    # Une collecte groupée complète par heure ; le dernier plan publié
+    # bénéficie d'une seconde collecte à mi-heure. Horaires UTC décalés.
+    - cron: '17 * * * *'
+    - cron: '47 * * * *'
 
 permissions:
   contents: write
@@ -32,34 +40,41 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Vérifier l'heure locale
+      - name: Choisir les aéroports à actualiser
         id: gate
         env:
           EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          MANUAL_ICAO: ${{ inputs.icao || 'ALL' }}
         run: |
           hour=$(TZ=Europe/Paris date +%H)
-          if [[ "$EVENT" == "schedule" && "$hour" != "07" && "$hour" != "15" ]]; then
-            echo "run=false" >> "$GITHUB_OUTPUT"
+          if [[ "$EVENT" == "schedule" && "$SCHEDULE" == '47 * * * *' ]]; then
+            echo "airports=PRIORITY" >> "$GITHUB_OUTPUT"
+          elif [[ "$EVENT" == "workflow_dispatch" ]]; then
+            # La valeur utilisateur est transmise par variable d'environnement.
+            if [[ ! "$MANUAL_ICAO" =~ ^[a-zA-Z0-9,\ ]+$ ]]; then
+              echo "Codes ICAO invalides"
+              exit 1
+            fi
+            echo "airports=$MANUAL_ICAO" >> "$GITHUB_OUTPUT"
           else
-            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "airports=ALL" >> "$GITHUB_OUTPUT"
           fi
-          if [[ "$EVENT" == "schedule" && "$hour" == "07" && "$(TZ=Europe/Paris date +%u)" == "7" ]]; then
+          if [[ "$EVENT" == "schedule" && "$SCHEDULE" == '17 * * * *' && "$hour" == "07" && "$(TZ=Europe/Paris date +%u)" == "7" ]]; then
             echo "geometry=true" >> "$GITHUB_OUTPUT"
           else
             echo "geometry=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Actualiser les pistes OurAirports
-        if: steps.gate.outputs.run == 'true' && (inputs.refresh_geometry == true || steps.gate.outputs.geometry == 'true')
+        if: inputs.refresh_geometry == true || steps.gate.outputs.geometry == 'true'
         run: python scripts/update_runways.py
       - name: Collecter les ATIS et pistes actives
-        if: steps.gate.outputs.run == 'true'
         env:
           SAYINTENTIONS_API_KEY: ${{ secrets.SAYINTENTIONS_API_KEY }}
           SAYINTENTIONS_DEVELOPER_KEY: ${{ secrets.SAYINTENTIONS_DEVELOPER_KEY }}
-          AIRPORTS: ${{ inputs.icao || 'ALL' }}
+          AIRPORTS: ${{ steps.gate.outputs.airports }}
         run: python scripts/refresh_sayintentions_runways.py --airports "$AIRPORTS"
       - name: Publier les données sans identifiants
-        if: steps.gate.outputs.run == 'true'
         shell: bash
         run: |
           git config user.name "journal-msfs-bot"

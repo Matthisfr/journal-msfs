@@ -41,6 +41,9 @@ test('ATIS : arrivée A bleue, départ D vert, et source affichée sans HTML act
  assert.match(html,/data-runway-role="arrival"/);
  assert.match(html,/data-runway-role="departure"/);
  assert.match(html,/ATIS SayIntentions/);
+ assert.match(html,/collecte automatique chaque heure/);
+ assert.doesNotMatch(html,/github\.com\/.*workflow/);
+ assert.doesNotMatch(r.render(nice,activity,null,{icao:'LFMN',now,liveConfigured:true}),/collecte automatique chaque heure/);
  assert.match(html,/&lt;script&gt;/);
  assert.doesNotMatch(html,/<script>/);
  const stale=r.render(nice,{...activity,checked_at:'2026-12-31T08:30:00Z'},null,{now});

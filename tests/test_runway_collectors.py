@@ -1,7 +1,7 @@
 import datetime as dt, json, pathlib, sys, unittest
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
 from update_runways import make_index
-from refresh_sayintentions_runways import collect,extract_active,normalize_runway,extract_roles
+from refresh_sayintentions_runways import collect,extract_active,normalize_runway,extract_roles,priority_codes
 class TestRunwayCollectors(unittest.TestCase):
     def test_geometry(self):
         rows=[{'airport_ident':'LFMN','le_ident':'04R','he_ident':'22L','length_ft':'9721','width_ft':'148','le_latitude_deg':'43.6467','le_longitude_deg':'7.20249','he_latitude_deg':'43.6656','he_longitude_deg':'7.22844','le_heading_degT':'45','he_heading_degT':'225','closed':'0'}]
@@ -38,4 +38,11 @@ class TestRunwayCollectors(unittest.TestCase):
         self.assertEqual(result['LFMD']['state'],'unavailable')
         self.assertNotIn('private test',json.dumps(result))
         self.assertNotIn('secret',json.dumps(result))
+    def test_priority_airports_are_deduplicated_and_in_inventory(self):
+        known={'LFMN','LFPG','LFML'}
+        plan={'state':'ok','origin':{'icao':'lfpg'},'destination':{'icao':'LFMN'},'alternate':{'icao':'LFML'}}
+        self.assertEqual(priority_codes(known,plan),['LFPG','LFMN','LFML'])
+        self.assertEqual(priority_codes({'LFMN'},{'state':'ok','origin':{'icao':'XXXX'}}),['LFMN'])
+        self.assertEqual(priority_codes(known,{'state':'unavailable','origin':{'icao':'LFPG'}}),['LFMN'])
+        self.assertEqual(priority_codes({'LFPG'},None),[])
 if __name__=='__main__':unittest.main()

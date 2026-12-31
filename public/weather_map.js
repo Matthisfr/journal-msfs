@@ -357,7 +357,7 @@ const localReports=new Map(),airportRefreshPending=new Set(),airportRefreshMessa
 const LIVE_REFRESH_MS=5*60*1000,airportRefreshAttempts=new Map(),airportDataPending=new Set(),airportSIStatus=new Map(),liveRunwayActivity=new Map();
 let sayintentionsEndpoint=null;
 const profile=()=>window.MSFSWeatherProfile;
-let runwayIndex={},runwayActivity={},runwayActivityPending=null,runwayActivityLastCheck=0;
+let runwayIndex={},runwayActivity={},runwayActivityPending=null,runwayActivityLastCheck=0,runwayActivityLastSuccess=false;
 async function loadAirportLiveConfig(){
  try{
   const response=await fetch('airport_live_config.json',{cache:'no-store'});if(!response.ok)return;
@@ -370,10 +370,21 @@ function activityFor(code){
  const current=runwayActivity[code],live=liveRunwayActivity.get(code);
  return live&&(!current||Date.parse(live.checked_at)>=Date.parse(current.checked_at))?live:current;
 }
+function publishedSIStatus(code,loaded){
+ const current=activityFor(code);
+ if(!loaded)return 'SayIntentions : publication indisponible'+(current?' ; dernier bulletin conservé.':'.');
+ if(!current?.atis)return 'SayIntentions : aucun ATIS disponible dans la dernière publication.';
+ const stamp=Date.parse(current.checked_at);
+ if(!Number.isFinite(stamp))return 'SayIntentions : ATIS publié, heure inconnue.';
+ const age=Date.now()-stamp;
+ const date=new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(stamp))+' UTC';
+ return 'SayIntentions : '+(age>2*60*60*1000||age< -300000?'ancien ATIS publié':'dernier ATIS publié')+' · '+date+'.';
+}
 async function refreshLiveSayIntentions(code,force=false){
  if(!sayintentionsEndpoint){
-  await refreshPublishedRunways(force);
-  airportSIStatus.set(code,'SayIntentions : dernier ATIS publié chargé.');
+  airportSIStatus.set(code,'SayIntentions : recherche du dernier ATIS publié…');updateAirportPopup(code);
+  const loaded=await refreshPublishedRunways(force);
+  airportSIStatus.set(code,publishedSIStatus(code,loaded));
   return;
  }
  airportSIStatus.set(code,'SayIntentions : récupération de l’ATIS…');updateAirportPopup(code);
@@ -411,15 +422,28 @@ async function loadRunwayIndex(){
 }
 async function refreshPublishedRunways(force=false){
  if(runwayActivityPending)return runwayActivityPending;
- if(!force&&Date.now()-runwayActivityLastCheck<55000)return;
+ if(!force&&Date.now()-runwayActivityLastCheck<55000)return runwayActivityLastSuccess;
  runwayActivityPending=(async()=>{
   try{
-   const response=await fetch('runway_activity.json',{cache:'no-store'});if(!response.ok)return;
-   const data=await response.json();if(!data?.airports||typeof data.airports!=='object')return;
-   const changed=JSON.stringify(runwayActivity)!==JSON.stringify(data.airports);runwayActivity=data.airports;
-   if(changed)for(const item of [...weatherMarkers,...missingMarkers])if(item.marker.isPopupOpen())updateAirportPopup(item.icao);
-  }catch(error){console.warn('Configuration SayIntentions indisponible',error)}
-  finally{runwayActivityLastCheck=Date.now();runwayActivityPending=null}
+   const response=await fetch('runway_activity.json',{cache:'no-store'});if(!response.ok)throw Error('ATIS publié indisponible');
+   const data=await response.json();if(!data?.airports||typeof data.airports!=='object'||Array.isArray(data.airports))throw Error('ATIS publié invalide');
+   // Un CDN peut encore servir une ancienne publication. Garder la version
+   // la plus récente de chaque terrain, y compris les mises à jour prioritaires.
+   const merged={...runwayActivity};
+   for(const [code,value] of Object.entries(data.airports)){
+    const time=Date.parse(value?.checked_at),prior=Date.parse(merged[code]?.checked_at);
+    if(/^[A-Z0-9]{4}$/.test(code)&&Number.isFinite(time)&&(!Number.isFinite(prior)||time>=prior))merged[code]=value;
+   }
+   runwayActivity=merged;runwayActivityLastSuccess=true;
+   return true;
+  }catch(error){runwayActivityLastSuccess=false;console.warn('Configuration SayIntentions indisponible',error);return false}
+  finally{
+   runwayActivityLastCheck=Date.now();runwayActivityPending=null;
+   for(const item of [...weatherMarkers,...missingMarkers])if(item.marker.isPopupOpen()){
+    if(!sayintentionsEndpoint)airportSIStatus.set(item.icao,publishedSIStatus(item.icao,runwayActivityLastSuccess));
+    updateAirportPopup(item.icao);
+   }
+  }
  })();
  return runwayActivityPending;
 }

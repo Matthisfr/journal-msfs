@@ -99,7 +99,7 @@ def request_batch(codes,api_key,developer_key):
         raise RuntimeError('Réponse SayIntentions inattendue; cache préservé.')
     return payload['airports']
 
-def collect(codes,api_key,developer_key,requester=request_batch,now=None,delay=.65):
+def collect(codes,api_key,developer_key,requester=request_batch,now=None,delay=2.0):
     result={}
     for offset in range(0,len(codes),BATCH):
         batch=codes[offset:offset+BATCH]
@@ -115,6 +115,17 @@ def collect(codes,api_key,developer_key,requester=request_batch,now=None,delay=.
         if offset+BATCH<len(codes): time.sleep(delay)
     return result
 
+def priority_codes(known, plan):
+    """Nice et les terrains du dernier plan de vol publié, sans inventer d'ICAO."""
+    plan=plan if isinstance(plan,dict) and plan.get('state')=='ok' else {}
+    codes=[]
+    for key in ('origin','destination','alternate'):
+        field=plan.get(key)
+        if isinstance(field,dict):
+            codes.append(str(field.get('icao') or '').strip().upper())
+    codes.append('LFMN')
+    return list(dict.fromkeys(c for c in codes if AIRPORT.fullmatch(c) and c in known))
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--airports',default='ALL')
@@ -125,8 +136,19 @@ def main():
         print('SayIntentions : secrets absents. Aucune requête, cache conservé.')
         return 0
     known=set(json.loads((PUBLIC/'airport_coordinates.json').read_text(encoding='utf-8')))
-    all_codes=args.airports.strip().upper() in ('','ALL')
-    codes=sorted(c for c in known if AIRPORT.fullmatch(c)) if all_codes else list(dict.fromkeys(c.strip().upper() for c in args.airports.split(',') if c.strip()))
+    mode=args.airports.strip().upper()
+    all_codes=mode in ('','ALL')
+    if mode=='PRIORITY':
+        try:
+            plan=json.loads((PUBLIC/'simbrief_last.json').read_text(encoding='utf-8'))
+        except (OSError,ValueError):
+            plan={}
+        codes=priority_codes(known,plan)
+        if not codes:
+            print('SayIntentions : aucun aéroport prioritaire du Journal.')
+            return 0
+    else:
+        codes=sorted(c for c in known if AIRPORT.fullmatch(c)) if all_codes else list(dict.fromkeys(c.strip().upper() for c in args.airports.split(',') if c.strip()))
     if not codes or any(not AIRPORT.fullmatch(c) or c not in known for c in codes):
         print('Code ICAO invalide ou absent du Journal.',file=sys.stderr)
         return 2
