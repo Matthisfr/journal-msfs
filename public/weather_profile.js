@@ -64,6 +64,57 @@
   }
   return {clouds,phenomena,wind,visibility,temp,dew,qnh,clear};
  }
+ function parseAtis(raw){
+  if(typeof raw!=='string'||raw.length>6000)return null;
+  const text=raw.toUpperCase().replace(/\s+/g,' ').trim();
+  const wm=text.match(/(?:^|\.\s*)WIND\s+([^.]*)\.\s*/);if(!wm)return null;
+  const tail=text.slice(wm.index+wm[0].length),tm=tail.match(/\bTEMP\s+([+-]?\d{1,2})(?:\s*,?\s*(?:DP|DEW POINT)\s+([+-]?\d{1,2}))?\b/);if(!tm)return null;
+  const time=text.slice(0,wm.index).match(/\b([01]\d|2[0-3])([0-5]\d)Z\b/);
+  const w=wm[1].trim().match(/^(\d{3}|VRB)\s+AT\s+(\d{1,3})(?:\s*(?:KT|KTS|KNOTS))?(?:\s+GUST(?:ING|S)?\s+(\d{1,3})(?:\s*(?:KT|KTS|KNOTS))?)?$/);
+  let wind=wm[1].trim()==='CALM'?{direction:'000',speed:0,gust:null}:w&&(w[1]==='VRB'||Number(w[1])<=360)?{direction:w[1],speed:Number(w[2]),gust:w[3]?Number(w[3]):null}:null;
+  const clouds=[],phenomena=[];let visibility=null,clear=null;
+  const kinds={'RAIN SHOWERS':['rain','Averses de pluie'],RAIN:['rain','Pluie'],DRIZZLE:['rain','Bruine'],'SNOW SHOWERS':['snow','Averses de neige'],SNOW:['snow','Neige'],THUNDERSTORM:['storm','Orage'],THUNDERSTORMS:['storm','Orages'],SHOWERS:['precip','Averses'],FOG:['fog','Brouillard'],MIST:['mist','Brume'],HAZE:['haze','Brume sèche'],SMOKE:['haze','Fumée'],HAIL:['hail','Grêle']};
+  const intensities={LIGHT:' faible',MODERATE:' modéré(e)',HEAVY:' fort(e)',PATCHY:' par plaques',DRIFTING:' soulevée',FREEZING:' givrant'};
+  for(const sentence of tail.slice(0,tm.index).split(/\.\s+|\.$/).map(x=>x.trim()).filter(Boolean)){
+   if(clearCodes[sentence]){clear=clearCodes[sentence];if(sentence==='CAVOK')visibility={text:'10 km ou plus',meters:10000};continue}
+   const vis=sentence.match(/^(?:VIS|VISIBILITY)\s+(\d+(?:\.\d+)?(?:\s+\d+\/\d+)?|\d+\/\d+)\s*(KM|METERS?|M|SM|STATUTE MILES?|MI)?$/);
+   if(vis){
+    const value=vis[1].split(' ').reduce((n,v)=>{const a=v.split('/').map(Number);return n+(a.length===2?a[0]/a[1]:a[0])},0);
+    const unit=vis[2],meters=!unit?null:unit==='KM'?value*1000:/^(SM|STATUTE|MI)/.test(unit)?value*1609.344:value;
+    if(Number.isFinite(value))visibility={text:meters===null?vis[1]+' (unité non précisée)':meters>=1000?fmt(meters/1000)+' km':fmt(meters)+' m',meters};
+    continue;
+   }
+   for(const part of sentence.split(',').map(x=>x.trim())){
+    const cloud=part.match(/^(FEW|SCT|BKN|OVC|VV)\s+(?:AT\s+)?(\d{1,5}|\/\/\/)(?:\s*(?:FT|FEET))?(?:\s+(CB|TCU|TOWERING CUMULUS|CUMULONIMBUS|CUMULUSNIMBUS))?$/);
+    if(cloud){
+     const base=cloud[2]==='///'?null:Number(cloud[2]),type=cloud[3]?(/^(TCU|TOWERING)/.test(cloud[3])?'TCU':'CB'):'';
+     if(base===null||base<=60000)clouds.push({kind:cloud[1],base,type});continue;
+    }
+    const wx=part.match(/^(?:(VCNTY|VICINITY|NEARBY)\s+)?(?:(LIGHT|MODERATE|HEAVY|PATCHY|DRIFTING|FREEZING)\s+)?(RAIN SHOWERS|RAIN|DRIZZLE|SNOW SHOWERS|SNOW|THUNDERSTORMS?|SHOWERS|FOG|MIST|HAZE|SMOKE|HAIL)$/);
+    if(wx){const [kind,label]=kinds[wx[3]],vicinity=!!wx[1];phenomena.push({kind,code:part,label:label+(intensities[wx[2]]||'')+(vicinity?' à proximité':''),vicinity})}
+   }
+  }
+  const q=tail.slice(tm.index+tm[0].length).match(/(?:^|\.\s*)(QNH\s+(\d{3,4})|ALTIM(?:ETER)?\s+(\d{2}\.\d{2}))\b/);
+  return {clouds,phenomena,wind,visibility,temp:Number(tm[1]),dew:tm[2]===undefined?null:Number(tm[2]),qnh:q?(q[2]?Number(q[2])+' hPa':fmt(Number(q[3]))+' inHg (≈ '+Math.round(Number(q[3])*33.8638866667)+' hPa)'):null,clear,time:time?time[1]+time[2]:null};
+ }
+ function atisObservationTime(hhmm,checkedAt){
+  const checked=Date.parse(checkedAt);if(!/^([01]\d|2[0-3])[0-5]\d$/.test(hhmm||'')||!Number.isFinite(checked))return null;
+  const d=new Date(checked);let stamp=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),Number(hhmm.slice(0,2)),Number(hhmm.slice(2)));
+  if(stamp>checked+300000)stamp-=86400000;
+  return stamp;
+ }
+ function chooseWeatherSource(report,activity,requested='atis',now=Date.now()){
+  const data=parseAtis(activity?.atis),checked=Date.parse(activity?.checked_at),observedAt=atisObservationTime(data?.time,activity?.checked_at);
+  const fresh=t=>Number.isFinite(t)&&t>=now-7200000&&t<=now+300000;
+  const usable=data?.wind&&(data.clear||data.clouds.some(c=>c.base!==null));
+  const atis=usable&&fresh(checked)&&fresh(observedAt)?{source:'atis',data,observedAt,approximate:false}:null;
+  const metar=report?.raw&&!/\bNIL\b/.test(report.raw)?{source:'metar',data:parse(report.raw),observedAt:Date.parse(report.observed_at),approximate:report.approximate===true,station:report.source_icao||'',old:!recent(report,now)}:null;
+  if(requested==='metar'&&metar)return metar;
+  if(requested==='atis'&&atis)return atis;
+  if(metar)return {...metar,reason:!activity?.atis?'ATIS indisponible':!usable||observedAt===null?'ATIS météo incomplet':'ATIS trop ancien'};
+  if(atis)return {...atis,reason:'METAR indisponible'};
+  return {source:'none',data:null,reason:'Aucun bulletin météo exploitable'};
+ }
  function timeFromMetar(raw,now=Date.now()){
   const m=String(raw||'').match(/(?:^|\s)(\d{2})(\d{2})(\d{2})Z(?:\s|$)/);
   if(!m)return null;
@@ -119,18 +170,22 @@
  }
  function svgClouds(row,y){
   const n={FEW:2,SCT:4,BKN:6,OVC:8,VV:0}[row.kind]||0;
-  if(row.kind==='VV')return '<g class="wx-profile-vv" stroke="#718aa0" stroke-dasharray="3 4"><path d="M56 '+y+'H219 M60 '+Math.max(14,y-10)+'H215"/></g>';
-  const width=173,cloudWidth=29,step=n>1?(width-cloudWidth)/(n-1):0,fill=row.kind==='OVC'?'#dce4ed':row.kind==='BKN'?'#eef2f6':'#fff';
+  if(row.kind==='VV')return '<g class="wx-profile-vv" data-cloud-type="VV" stroke="#718aa0" stroke-dasharray="3 4"><path d="M56 '+y+'H219 M60 '+Math.max(14,y-10)+'H215"/></g>';
+  const type=row.type==='TCU'?'TCU':row.type==='CB'?'CB':'unspecified',width=173,cloudWidth=29,step=n>1?(width-cloudWidth)/(n-1):0,fill=row.kind==='OVC'?'#dce4ed':row.kind==='BKN'?'#eef2f6':'#fff';
   let out='';
   for(let i=0;i<n;i++){
    const x=47+i*step;
-   out+='<path d="M'+x+' '+y+' q-4 -1 -3 -5 q0 -6 8 -6 q3 -10 12 -7 q8 0 11 8 q9 -2 9 4 q1 6 -6 6Z" fill="'+fill+'" stroke="#8fa9bd" stroke-width=".65"/>';
+   const shape=type==='TCU'?'M0 0 Q-6 -4 1 -10 Q-4 -19 6 -21 Q1 -29 11 -32 Q22 -36 23 -24 Q33 -25 30 -15 Q38 -8 30 0 Z':type==='CB'?'M0 0 Q-7 -5 1 -11 Q-3 -18 6 -21 L8 -31 Q-7 -34 -3 -38 Q4 -43 13 -39 Q24 -44 29 -41 Q38 -38 33 -34 L23 -30 Q35 -22 28 -15 Q40 -7 30 0 Z':'M0 0 q-4 -1 -3 -5 q0 -6 8 -6 q3 -10 12 -7 q8 0 11 8 q9 -2 9 4 q1 6 -6 6Z';
+   out+='<g transform="translate('+x+' '+y+')"><path d="'+shape+'" fill="'+(type==='CB'?'#8198ae':fill)+'" stroke="'+(type==='CB'?'#526b82':'#8fa9bd')+'" stroke-width=".75"/>'+(type==='TCU'?'<path d="M6 -11 Q2 -18 11 -19 M13 -25 Q13 -30 20 -29 M15 -6 Q27 -7 25 -15" fill="none" stroke="#b5c6d5" stroke-width="1"/>':type==='CB'?'<path d="M2 -9 Q13 -14 28 -9 M8 -24 Q17 -27 25 -23 M1 -36 Q15 -39 31 -36" fill="none" stroke="#ccd8e4" stroke-width="1.1"/>':'')+'</g>';
   }
-  return '<g>'+out+'</g>';
+  return '<g data-cloud-type="'+type+'"><title>'+({TCU:'TCU : cumulus bourgeonnant',CB:'CB : cumulonimbus en enclume',unspecified:'Type non précisé'})[type]+'</title>'+out+'</g>';
  }
- function render(raw,{approximate=false,source=''}={}){
-  const p=parse(raw),hasTrend=/\b(?:TEMPO|BECMG|PROB(?:30|40)|FM\d{4,6})\b/.test(String(raw||'').toUpperCase().split(/\s+RMK\b/)[0]),known=p.clouds.filter(x=>x.base!==null).sort((a,b)=>a.base-b.base),unknown=p.clouds.filter(x=>x.base===null);
-  const height=Math.max(254,Math.min(410,known.length*27+124)),top=18,bottom=height-28,span=bottom-top;
+ function render(raw,options={}){
+  return renderParsed(parse(raw),{...options,hasTrend:/\b(?:TEMPO|BECMG|PROB(?:30|40)|FM\d{4,6})\b/.test(String(raw||'').toUpperCase().split(/\s+RMK\b/)[0])});
+ }
+ function renderParsed(p,{approximate=false,source='',sourceLabel='',hasTrend=false}={}){
+  const known=p.clouds.filter(x=>x.base!==null).sort((a,b)=>a.base-b.base),unknown=p.clouds.filter(x=>x.base===null);
+  const height=Math.max(254,Math.min(410,known.length*27+124)),top=known.some(c=>c.type)?48:22,bottom=height-28,span=bottom-top;
   const maxBase=Math.max(0,...known.map(c=>c.base)),step=maxBase<=10000?2000:maxBase<=25000?5000:10000,maxFt=Math.max(10000,Math.ceil(maxBase/step)*step);
   const y=ft=>bottom-ft/maxFt*span;
   let grid='',marks='',annotations='';
@@ -141,7 +196,7 @@
   for(let i=placements.length-1;i>=0;i--)placements[i]=Math.min(placements[i],bottom-20-(placements.length-1-i)*gap);
   descending.forEach((c,i)=>{
    const ay=y(c.base),ly=placements[i];
-   marks+='<path d="M43 '+ay+'H224" stroke="#557b98" stroke-width=".8" stroke-dasharray="2 3"/>'+svgClouds(c,Math.max(18,ay));
+   marks+='<path d="M43 '+ay+'H224" stroke="#557b98" stroke-width=".8" stroke-dasharray="2 3"/>'+svgClouds(c,ay);
    annotations+='<path d="M225 '+ay+' L233 '+ly+'" stroke="#507892" stroke-width=".9" fill="none"/><text x="237" y="'+(ly-2)+'" font-weight="700">'+esc(fmt(c.base))+' ft</text><text x="237" y="'+(ly+11)+'" class="wx-profile-cloud-label">'+esc(c.kind+(c.type?' '+c.type:'')+' · '+(c.kind==='FEW'?'Peu nuageux':c.kind==='VV'?'Vis. verticale':labels[c.kind]))+'</text>';
   });
   const symbolKinds=[...new Set(p.phenomena.map(q=>q.kind))];
@@ -160,7 +215,7 @@
   const unknownText=unknown.length?'<p class="wx-profile-note">Hauteur inconnue : '+unknown.map(c=>esc(c.kind+(c.type?' '+c.type:''))).join(', ')+'.</p>':'';
   const wind=p.wind?(p.wind.direction==='VRB'?'Variable':p.wind.direction+'°')+' / '+p.wind.speed+' kt'+(p.wind.gust!==null?' · rafales '+p.wind.gust+' kt':''):'Non renseigné';
   const param=(name,v)=>'<div><span>'+name+'</span><strong>'+esc(v??'Non renseigné')+'</strong></div>';
-  return '<section class="wx-profile"><h4>Vue de côté — météo '+(approximate?'de '+esc(source):'de l’aéroport')+'</h4><div class="wx-profile-graphic"><svg viewBox="0 0 360 '+height+'" role="img" aria-label="Coupe schématique des bases nuageuses en pieds au-dessus de '+(approximate?'la station voisine':'l’aérodrome')+'"><rect width="360" height="'+height+'" rx="8" fill="#dcebf6"/><g fill="#34556e" font-size="10.5" font-family="system-ui,sans-serif">'+grid+'<text x="7" y="12" font-weight="700">ft</text></g><path d="M42 '+top+'V'+bottom+'" stroke="#91a9bc"/>'+clear+marks+'<g font-family="system-ui,sans-serif" font-size="11.5" fill="#173b55">'+annotations+'</g>'+ground+'<rect y="'+bottom+'" width="360" height="28" fill="#667d66"/><text x="10" y="'+(bottom+17)+'" font-family="system-ui,sans-serif" font-size="11.5" fill="#fff">Sol · hauteur au-dessus de '+(approximate?'la station':'l’aérodrome')+'</text><path d="M291 '+(bottom+10)+'h55l-5 9h-55z" fill="#454b51" stroke="#d2d6d9"/><path d="M292 '+(bottom+14.5)+'h48" stroke="#fff" stroke-dasharray="6 4"/></svg></div>'+(legend?'<div class="wx-profile-phenomena">'+legend+'</div>':'')+unknownText+'<p class="wx-profile-note">Bases à l’échelle. Épaisseur des nuages et altitude d’origine des précipitations inconnues.'+(approximate?' Coupe de la station voisine, pas du terrain sélectionné.':'')+(hasTrend?' Tendance prévue non représentée ; voir le bulletin original.':'')+'</p><div class="wx-profile-values">'+param('💨 Vent',wind)+param('👁 Visibilité',p.visibility?.text)+param('🌡 Température',p.temp===null?null:p.temp+' °C'+(p.dew===null?'':' · rosée '+p.dew+' °C'))+param('◉ QNH',p.qnh)+'</div></section>';
+  return '<section class="wx-profile"><h4>Vue de côté — météo '+(approximate?'de '+esc(source):'de l’aéroport')+(sourceLabel?' · '+esc(sourceLabel):'')+'</h4><div class="wx-profile-graphic"><svg viewBox="0 0 360 '+height+'" role="img" aria-label="Coupe schématique des bases nuageuses en pieds au-dessus de '+(approximate?'la station voisine':'l’aérodrome')+'"><rect width="360" height="'+height+'" rx="8" fill="#dcebf6"/><g fill="#34556e" font-size="10.5" font-family="system-ui,sans-serif">'+grid+'<text x="7" y="12" font-weight="700">ft</text></g><path d="M42 '+top+'V'+bottom+'" stroke="#91a9bc"/>'+clear+marks+'<g font-family="system-ui,sans-serif" font-size="11.5" fill="#173b55">'+annotations+'</g>'+ground+'<rect y="'+bottom+'" width="360" height="28" fill="#667d66"/><text x="10" y="'+(bottom+17)+'" font-family="system-ui,sans-serif" font-size="11.5" fill="#fff">Sol · hauteur au-dessus de '+(approximate?'la station':'l’aérodrome')+'</text><path d="M291 '+(bottom+10)+'h55l-5 9h-55z" fill="#454b51" stroke="#d2d6d9"/><path d="M292 '+(bottom+14.5)+'h48" stroke="#fff" stroke-dasharray="6 4"/></svg></div>'+(legend?'<div class="wx-profile-phenomena">'+legend+'</div>':'')+unknownText+'<p class="wx-profile-note">Bases à l’échelle. Silhouettes indicatives : Épaisseur et sommet des nuages inconnus. '+(known.some(c=>c.type==='TCU')?'TCU : cumulus bourgeonnants. ':'')+(known.some(c=>c.type==='CB')?'CB : cumulonimbus. ':'')+'Altitude d’origine des précipitations inconnue.'+(approximate?' Coupe de la station voisine, pas du terrain sélectionné.':'')+(hasTrend?' Tendance prévue non représentée ; voir le bulletin original.':'')+'</p><div class="wx-profile-values">'+param('💨 Vent',wind)+param('👁 Visibilité',p.visibility?.text)+param('🌡 Température',p.temp===null?null:p.temp+' °C'+(p.dew===null?'':' · rosée '+p.dew+' °C'))+param('◉ QNH',p.qnh)+'</div></section>';
  }
- return {observation,parse,timeFromMetar,fromVatsim,fetchStation,recent,newerOrCorrected,chooseReport,render};
+ return {observation,parse,timeFromMetar,fromVatsim,fetchStation,recent,newerOrCorrected,chooseReport,parseAtis,atisObservationTime,chooseWeatherSource,renderParsed,render};
 });

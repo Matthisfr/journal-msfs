@@ -47,7 +47,7 @@ test('requête VATSIM uniquement pour le code sélectionné, retour JSON et 404'
 });
 test('Carte: mise à jour isolée, remplacement du voisin et récupération d’un aéroport sans bulletin',async()=>{
  const vm=require('node:vm'),fs=require('node:fs');
- const code=fs.readFileSync(require.resolve('../public/weather_map.js'),'utf8').replace(/\}\)\(\);\s*$/,';globalThis.testMap={renderWeatherStations,refreshAirportWeather,refreshAirportData,activityFor,airportSIStatus,markerItem,localReports,airportRefreshMessages,installLocalReport,setEndpoint:u=>{sayintentionsEndpoint=u},init:(c,l)=>{coordinates=c;layer=l}};})();');
+ const code=fs.readFileSync(require.resolve('../public/weather_map.js'),'utf8').replace(/\}\)\(\);\s*$/,';globalThis.testMap={renderWeatherStations,refreshAirportWeather,refreshAirportData,activityFor,airportSIStatus,markerItem,weatherSourceChoices,updateAirportPopup,localReports,airportRefreshMessages,installLocalReport,setEndpoint:u=>{sayintentionsEndpoint=u},init:(c,l)=>{coordinates=c;layer=l}};})();');
  const layer={items:new Set(),clearLayers(){this.items.clear()},hasLayer(x){return this.items.has(x)},addLayer(x){this.items.add(x)},removeLayer(x){this.items.delete(x)}};
  const count={textContent:''},calls=[],siCalls=[],now=Date.now(),iso=d=>new Date(now-d).toISOString();
  let published={LFMD:{active:['17'],arrival:['17'],departure:[],atis:'ARR RWY 17.',checked_at:iso(1800000),state:'ok'}},publicationOK=true;
@@ -57,16 +57,18 @@ test('Carte: mise à jour isolée, remplacement du voisin et récupération d’
  const classes=new Set(),dialogBody={scrollTop:0,innerHTML:''};
  const control=()=>({listeners:{},attributes:{},setAttribute(k,v){this.attributes[k]=v},addEventListener(k,v){this.listeners[k]=v},focus(){this.focused=true},click(){this.listeners.click?.({preventDefault(){},stopPropagation(){}})}});
  const restore=control(),close=control(),dialog={...control(),open:false,showModal(){this.open=true},close(){this.open=false},removeAttribute(){this.open=false},querySelector(s){return s.includes('restore')?restore:s.includes('close')?close:dialogBody}};
- const document={documentElement:{classList:{toggle(){}}},body:{classList:{add(x){classes.add(x)},remove(x){classes.delete(x)}},appendChild(){}},createElement(tag){return tag==='dialog'?dialog:control()},getElementById(id){return id==='weather-map-count'?count:null},addEventListener(){},querySelectorAll(sel){return (sel.includes('phenomena')?['sun','cloud','rain','storm','snow','fog','wind']:['VFR','MVFR','IFR','LIFR']).map(value=>({value}))}};
+ const docEvents={};
+ const document={documentElement:{classList:{toggle(){}}},body:{classList:{add(x){classes.add(x)},remove(x){classes.delete(x)}},appendChild(){}},createElement(tag){return tag==='dialog'?dialog:control()},getElementById(id){return id==='weather-map-count'?count:null},addEventListener(name,fn){(docEvents[name]??=[]).push(fn)},querySelectorAll(sel){return (sel.includes('phenomena')?['sun','cloud','rain','storm','snow','fog','wind']:['VFR','MVFR','IFR','LIFR']).map(value=>({value}))}};
  const L={divIcon:x=>x,marker:(point,opts)=>{
   let zoom=null;
   const container={classList:{add(){}},querySelector(s){return s==='.wx-popup-zoom'?zoom:{before(button){zoom=button}}}};
   return {opts,content:null,open:false,bindPopup(fn){this.content=fn;return this},handlers:{},on(name,cb){this.handlers[name]=cb;return this},getPopup(){return {options:{},update(){},getElement(){return container}}},isPopupOpen(){return this.open},getElement(){return null},setIcon(icon){this.opts.icon=icon},setPopupContent(fn){this.content=fn},openPopup(){this.open=true;return this.handlers.popupopen?.()}};
  }};
- const ctx={document,L,window:{addEventListener(){},MSFSWeatherProfile:{...p,fetchStation:async icao=>{calls.push(icao);return fresh(icao)}}},setInterval(){},clearInterval(){},setTimeout,clearTimeout,AbortController,URL,fetch:async u=>{
+ const atis='INFO A. '+new Date(now).toISOString().slice(11,16).replace(':','')+'Z. ARVG RWY 22R. DPTG RWY 22L. WIND 240 AT 11. VIS 10 KM. SCT AT 3000 TOWERING CUMULUS. TEMP 7, DP 3. QNH 1004.';
+ const ctx={document,L,window:{addEventListener(){},MSFSRunways:require('../public/runway_map.js'),MSFSWeatherProfile:{...p,fetchStation:async icao=>{calls.push(icao);return fresh(icao)}}},setInterval(){},clearInterval(){},setTimeout,clearTimeout,AbortController,URL,fetch:async u=>{
   if(String(u).startsWith('https://journal-msfs-atis.demo.workers.dev/airport')){
    const url=new URL(u),airport=url.searchParams.get('icao');siCalls.push({airport,force:url.searchParams.get('force')});
-   return {ok:true,json:async()=>({airport,status:'fresh',activity:{active:[],arrival:['22R'],departure:['22L'],atis:'ARVG RWY 22R. DPTG RWY 22L.',checked_at:iso(0),state:'ok'}})};
+   return {ok:true,json:async()=>({airport,status:'fresh',activity:{active:[],arrival:['22R'],departure:['22L'],atis,checked_at:iso(0),state:'ok'}})};
   }
   return {ok:publicationOK,json:async()=>({airports:published})};
  },console,Intl,Date,Map,Set};
@@ -88,7 +90,7 @@ test('Carte: mise à jour isolée, remplacement du voisin et récupération d’
  await map.markerItem('LFMN').marker.openPopup();
  assert.deepEqual(calls,['LFMN','LFMD','LFMA','LFMN']);
  assert.deepEqual(siCalls,[{airport:'LFMN',force:null}]);
- assert.equal(map.activityFor('LFMN').atis,'ARVG RWY 22R. DPTG RWY 22L.');
+ assert.equal(map.activityFor('LFMN').atis,atis);
  assert.equal(map.activityFor('LFMD').atis,'ARR RWY 17.');
  await map.markerItem('LFMN').marker.openPopup();
  assert.equal(siCalls.length,1);assert.equal(calls.length,4);
@@ -102,6 +104,10 @@ test('Carte: mise à jour isolée, remplacement du voisin et récupération d’
  assert.equal(zoom.attributes['aria-label'],'Agrandir la fenêtre en plein écran');
  zoom.click();assert.equal(dialog.open,true);assert.ok(classes.has('wx-airport-dialog-open'));
  assert.match(dialogBody.innerHTML,/LFMN — Nice/);assert.match(dialogBody.innerHTML,/Tout actualiser/);
+ assert.match(dialogBody.innerHTML,/data-cloud-type="TCU"/);assert.match(dialogBody.innerHTML,/Vent · ATIS SayIntentions/);
+ const switchSource=value=>{for(const fn of docEvents.click||[])fn({target:{closest:selector=>selector==='[data-wx-weather-source]'?{dataset:{wxSourceAirport:'LFMN',wxWeatherSource:value}}:null},preventDefault(){}})};
+ switchSource('metar');assert.match(dialogBody.innerHTML,/Vent · METAR/);assert.doesNotMatch(dialogBody.innerHTML,/data-cloud-type="TCU"/);
+ switchSource('atis');assert.match(dialogBody.innerHTML,/Vent · ATIS SayIntentions/);assert.match(dialogBody.innerHTML,/data-cloud-type="TCU"/);
  assert.match(dialogBody.innerHTML,/wx-airport-weather-column[^]*Vue de côté[^]*METAR \/ Bulletin original[^]*Décodage du METAR[^]*wx-airport-runways-column/);
  assert.doesNotMatch(marker.content(),/wx-airport-columns/);
  dialogBody.scrollTop=80;
@@ -131,4 +137,34 @@ test('Les groupes TREND (TEMPO/BECMG) restent dans le METAR brut, mais pas dans 
  assert.equal(v.visibility.meters,10000);
  assert.match(p.render(raw),/Tendance prévue non représentée/);
  assert.equal(p.parse('LFMN 311000Z CAVOK BECMG 2000 TSRA BKN008').phenomena.length,0);
+});
+test('ATIS Orly : météo du bulletin, bases exactes et silhouettes distinctes',()=>{
+ const raw='PARIS-ORLY ARPT, INFO HOTEL. 1000Z. ILS APCH RWY 25. ARVG RWY 25. DPTG RWY 24. WIND 240 AT 11. VIS 10 KM. FEW AT 2600, SCT AT 3000 TOWERING CUMULUS, BKN AT 11000. TEMP 7, DP 3. QNH 1004. TRL 70.';
+ const activity={atis:raw,checked_at:'2026-12-31T10:15:00Z'},report={raw:sample,observed_at:'2026-12-31T10:00:00Z'};
+ const chosen=p.chooseWeatherSource(report,activity,'atis',now);
+ assert.equal(chosen.source,'atis');assert.deepEqual(chosen.data.wind,{direction:'240',speed:11,gust:null});
+ assert.deepEqual(chosen.data.clouds,[{kind:'FEW',base:2600,type:''},{kind:'SCT',base:3000,type:'TCU'},{kind:'BKN',base:11000,type:''}]);
+ assert.equal(chosen.data.visibility.meters,10000);assert.equal(chosen.data.qnh,'1004 hPa');
+ const html=p.renderParsed(chosen.data,{sourceLabel:'ATIS SayIntentions'});
+ assert.match(html,/data-cloud-type="TCU"/);assert.match(html,/data-cloud-type="unspecified"/);
+ assert.match(html,/3[\s\u202f]000 ft/);assert.doesNotMatch(html,/data-cloud-type="CB"/);
+ const metar=p.chooseWeatherSource(report,activity,'metar',now);assert.equal(metar.source,'metar');assert.equal(metar.data.wind.direction,'090');
+ assert.equal(p.chooseWeatherSource(null,activity,'atis',now).source,'atis');
+ assert.equal(p.chooseWeatherSource(report,{...activity,atis:raw.replace('1000Z','0700Z')},'atis',now).reason,'ATIS trop ancien');
+ assert.equal(p.chooseWeatherSource(report,{...activity,atis:raw.replace('WIND 240 AT 11','WIND UNKNOWN')},'atis',now).reason,'ATIS météo incomplet');
+ assert.equal(p.chooseWeatherSource(report,{...activity,atis:raw.replace('FEW AT 2600, SCT AT 3000 TOWERING CUMULUS, BKN AT 11000. ','')},'atis',now).source,'metar');
+ assert.equal(p.chooseWeatherSource(null,null,'atis',now).source,'none');
+});
+test('ATIS : orages, CB, précipitations et remarques de piste séparées',()=>{
+ const data=p.parseAtis('INFO A. 2350Z. WIND 270 AT 15 GUSTING 25. VIS 1 1/2 SM. LIGHT RAIN, VCNTY THUNDERSTORM. BKN AT 1500 CB. TEMP -2, DP -3. ALTIM 29.92. RWY 27 COMPACTED SNOW. TEMPO FOG.');
+ assert.deepEqual(data.clouds,[{kind:'BKN',base:1500,type:'CB'}]);
+ assert.equal(data.wind.gust,25);assert.equal(data.visibility.meters,2414.016);
+ assert.equal(data.temp,-2);assert.match(data.qnh,/1013 hPa/);
+ assert.deepEqual(data.phenomena.map(x=>[x.kind,x.vicinity]),[['rain',false],['storm',true]]);
+ const html=p.renderParsed(data);assert.match(html,/data-cloud-type="CB"/);assert.match(html,/cumulonimbus en enclume/);
+ assert.doesNotMatch(html,/class="wx-profile-storm"/);
+ const m=p.render('LFPO 311000Z 24011KT 9999 FEW025TCU SCT036CB BKN160 06/03 Q1004');
+ assert.match(m,/data-cloud-type="TCU"/);assert.match(m,/data-cloud-type="CB"/);assert.match(m,/data-cloud-type="unspecified"/);
+ assert.equal(p.parseAtis('INFO A. 1000Z. WIND CALM. VIS 10. SKC. TEMP 1, DP 0. ALTIM 29.90.').visibility.meters,null);
+ assert.equal(p.atisObservationTime(data.time,'2027-01-01T00:05:00Z'),Date.parse('2026-12-31T23:50:00Z'));
 });

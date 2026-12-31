@@ -32,3 +32,12 @@
 
 /* Garder la fenêtre lisible : les contrôles flottants reviennent à sa fermeture. */
 #weather-map-shell:has(.leaflet-popup) #weather-last-flight-toggle,#weather-map-shell:has(.leaflet-popup) .wx-animation-setting,#weather-map-shell:has(.leaflet-popup) #weather-map-fullscreen{visibility:hidden}
+
+
+/* Une seule source pour les deux dessins, même en plein écran. */
+.wx-popup .wx-source-switch{border:1px solid #c5d8e6;border-radius:9px;padding:8px!important;margin:6px 0 10px;background:#f1f6fa;color:#173b55}
+.wx-popup .wx-source-buttons{display:flex;gap:4px;flex-wrap:wrap}
+.wx-popup .wx-source-buttons button{font:650 12px/1.3 system-ui;padding:7px 12px;border:1px solid #afc7d9;border-radius:6px;background:#fff;color:#24516d;cursor:pointer}
+.wx-popup .wx-source-buttons button[aria-pressed="true"]{background:#176ba9;color:#fff;border-color:#176ba9}
+.wx-popup .wx-source-buttons button:focus-visible{outline:2px solid #277fbd;outline-offset:2px}
+.wx-popup .wx-source-current{font-size:11.5px;line-height:1.45;margin-top:6px}
