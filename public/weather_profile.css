@@ -25,3 +25,7 @@
 @keyframes wx-profile-fall{0%,100%{opacity:.75;transform:translateY(-2px)}50%{opacity:1;transform:translateY(2px)}}
 .wx-icons-paused .wx-profile-rain,.wx-icons-paused .wx-profile-snow{animation:none!important}
 @media(prefers-reduced-motion:reduce){.wx-profile-rain,.wx-profile-snow{animation:none!important}}
+
+/* Seule la carte météo a besoin d'une fenêtre plus haute que les autres cartes. */
+#weather-map .leaflet-popup-content{max-height:none;overflow:auto}
+#weather-map .leaflet-popup-pane{z-index:1300}
