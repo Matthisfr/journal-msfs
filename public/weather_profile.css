@@ -21,8 +21,8 @@
 .wx-popup .wx-profile-values strong{color:#1a3b54;font-size:12px;font-weight:700}
 .wx-popup .wx-profile-phenomena{display:flex;flex-wrap:wrap;gap:5px 8px;padding:5px 2px 0}
 .wx-popup .wx-profile-phenomenon{font-size:11px;font-weight:650;color:#15557e}
-.wx-profile-rain,.wx-profile-snow{animation:wx-profile-fall 1.8s ease-in-out infinite}
-@keyframes wx-profile-fall{0%,100%{opacity:.75;transform:translateY(-2px)}50%{opacity:1;transform:translateY(2px)}}
+.wx-profile-rain,.wx-profile-snow{animation:wx-profile-fall 1.8s linear infinite}
+@keyframes wx-profile-fall{0%{opacity:0;transform:translateY(-7px)}15%,82%{opacity:1}100%{opacity:0;transform:translateY(4px)}}
 .wx-icons-paused .wx-profile-rain,.wx-icons-paused .wx-profile-snow{animation:none!important}
 @media(prefers-reduced-motion:reduce){.wx-profile-rain,.wx-profile-snow{animation:none!important}}
 
