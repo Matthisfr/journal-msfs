@@ -109,6 +109,9 @@ test('Carte: mise à jour isolée, remplacement du voisin et récupération d’
  switchSource('metar');assert.match(dialogBody.innerHTML,/Vent · METAR/);assert.doesNotMatch(dialogBody.innerHTML,/data-cloud-type="TCU"/);
  switchSource('atis');assert.match(dialogBody.innerHTML,/Vent · ATIS SayIntentions/);assert.match(dialogBody.innerHTML,/data-cloud-type="TCU"/);
  assert.match(dialogBody.innerHTML,/wx-airport-weather-column[^]*Vue de côté[^]*METAR \/ Bulletin original[^]*Décodage du METAR[^]*wx-airport-runways-column/);
+ assert.match(dialogBody.innerHTML,/wx-airport-weather-column[^]*<h4>ATIS SayIntentions<\/h4>[^]*METAR \/ Bulletin original[^]*wx-airport-runways-column/);
+ assert.doesNotMatch(dialogBody.innerHTML,/wx-airport-runways-column[^]*<h4>ATIS SayIntentions<\/h4>/);
+ assert.match(marker.content(),/Vue de dessus[^]*<h4>ATIS SayIntentions<\/h4>/);
  assert.doesNotMatch(marker.content(),/wx-airport-columns/);
  dialogBody.scrollTop=80;
  await map.refreshAirportData('LFMN',true);

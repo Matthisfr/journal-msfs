@@ -49,8 +49,16 @@
  function roleLabel(role){return role.arrival&&role.departure?'ARRIVÉE / DÉPART':role.arrival?'ARRIVÉE':role.departure?'DÉPART':role.active?'ACTIVE':''}
  function draw(rows,wind,sets){
   const proj=projection(rows);if(!proj.lines.length)return '<p class="wx-runway-note">Coordonnées des seuils indisponibles : dimensions et caps ci-dessous.</p>';
-  const labels=[],lengthLabels=[],marks=[],width=360,height=250;
+  const labels=[],lengthLabels=[],marks=[],arrows=[],arrowBoxes=[],width=360,height=250;
   const pt=p=>p.map(x=>Math.round(x*10)/10).join(' ');
+  // Flèche pleine : pointe nettement plus large que la tige, contour contrasté.
+  const arrowPoints=(start,u,v,length,head,halfHead,halfShaft)=>{
+   const at=(along,across)=>[start[0]+u*along-v*across,start[1]+v*along+u*across];
+   const shoulder=length-head;
+   return [at(0,-halfShaft),at(shoulder,-halfShaft),at(shoulder,-halfHead),at(length,0),at(shoulder,halfHead),at(shoulder,halfShaft),at(0,halfShaft)];
+  };
+  const overlapsArrow=(x,y,w,h)=>arrowBoxes.some(b=>Math.abs(x-b.x)<(w+b.w)/2+2&&Math.abs(y-b.y)<(h+b.h)/2+2);
+
   for(const r of proj.lines){
    const a=proj.point(r.a_pos),b=proj.point(r.b_pos),dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d;
    const none={arrival:false,departure:false,active:false};
@@ -60,15 +68,19 @@
    const sw=Math.max(6,Math.min(14,(r.width_m||30)/Math.max(r.length_m,1)*d));
    marks.push('<path d="M'+pt(a)+'L'+pt(b)+'" stroke="#7793a4" stroke-width="'+(sw+2)+'" stroke-linecap="round"/><path d="M'+pt(a)+'L'+pt(b)+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linecap="round"'+(r.closed?' stroke-dasharray="5 6"':'')+'/><path d="M'+pt(a)+'L'+pt(b)+'" stroke="'+(isActive?'#dbffe7':'#ffffff')+'" stroke-opacity=".85" stroke-width="1" stroke-dasharray="6 6"/>');
    const dirArrow=(start,u,v,role,offset=0)=>{
-    start=[start[0]-v*offset,start[1]+u*offset];
-    const color=role==='arrival'?'#81d4ff':role==='departure'?'#d0ffdf':'#c1ffd5';
-    const tip=[start[0]+u*20,start[1]+v*20],tail=[tip[0]-u*5,tip[1]-v*5];
-    return '<path d="M'+pt([start[0]+u*5,start[1]+v*5])+'L'+pt(tip)+'" stroke="'+color+'" stroke-width="2.8" stroke-linecap="round"/><path d="M'+pt(tip)+'L'+pt([tail[0]+v*4,tail[1]-u*4])+'L'+pt([tail[0]-v*4,tail[1]+u*4])+'Z" fill="'+color+'" data-runway-role="'+role+'"/>';
+    const inset=Math.min(6,d*.08),length=Math.min(36,Math.max(14,d*.42));
+    const scale=Math.min(1,length/30),head=Math.min(15,length*.55);
+    start=[start[0]+u*inset-v*offset,start[1]+v*inset+u*offset];
+    const colors={arrival:['#b8ecff','#073e68'],departure:['#ccffd9','#064829'],active:['#f5fff6','#214f3a']};
+    const [fill,stroke]=colors[role],points=arrowPoints(start,u,v,length,head,(offset?6.5:8)*scale,2.4*scale);
+    const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+    arrowBoxes.push({x:(minX+maxX)/2,y:(minY+maxY)/2,w:maxX-minX,h:maxY-minY});
+    arrows.push('<polygon points="'+points.map(pt).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.25" stroke-linejoin="round" data-runway-role="'+role+'"/>');
    };
    for(const [start,u,v,role] of [[a,ux,uy,ar],[b,-ux,-uy,br]]){
-    if(role.arrival)marks.push(dirArrow(start,u,v,'arrival',role.departure?-3:0));
-    if(role.departure)marks.push(dirArrow(start,u,v,'departure',role.arrival?3:0));
-    if(role.active&&!role.arrival&&!role.departure)marks.push(dirArrow(start,u,v,'active'));
+    if(role.arrival)dirArrow(start,u,v,'arrival',role.departure?-8:0);
+    if(role.departure)dirArrow(start,u,v,'departure',role.arrival?8:0);
+    if(role.active&&!role.arrival&&!role.departure)dirArrow(start,u,v,'active');
    }
    if(proj.lines.length<=5){
     const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],side=((mid[0]-146)*(-uy)+(mid[1]-121)*ux)>=0?1:-1;
@@ -79,12 +91,14 @@
     labels.push({code,point,x:Math.max(14,Math.min(260,point[0]+x*17)),y:Math.max(18,Math.min(232,point[1]+y*17)),role,closed:r.closed});
    }
   }
+  // Toutes les flèches restent au-dessus des pistes, y compris aux croisements.
+  marks.push(...arrows);
   // Décaler les étiquettes rapprochées, jamais les pistes; trait de rappel vers le seuil.
   const placed=[];for(const label of labels){
    const chips=[...(label.role.arrival?[['A','#1568aa']]:[]),...(label.role.departure?[['D','#168349']]:[])];
    const codeW=Math.max(22,label.code.length*7+8),w=codeW+chips.length*15,candidates=[[0,0],[0,-13],[0,13],[-20,0],[20,0],[-20,-13],[20,13],[-30,16],[30,-16],[0,26],[0,-26]];
    let pos=[label.x,label.y];
-   for(const [dx,dy] of candidates){const x=Math.max(w/2+2,Math.min(276-w/2,label.x+dx)),y=Math.max(11,Math.min(239,label.y+dy));if(!placed.some(p=>Math.abs(p.x-x)<(p.w+w)/2+2&&Math.abs(p.y-y)<14)){pos=[x,y];break}}
+   for(const [dx,dy] of candidates){const x=Math.max(w/2+2,Math.min(276-w/2,label.x+dx)),y=Math.max(11,Math.min(239,label.y+dy));if(!overlapsArrow(x,y,w,16)&&!placed.some(p=>Math.abs(p.x-x)<(p.w+w)/2+2&&Math.abs(p.y-y)<14)){pos=[x,y];break}}
    placed.push({x:pos[0],y:pos[1],w});
    const x0=pos[0]-w/2,y0=pos[1]-8;
    marks.push('<path d="M'+pt(label.point)+'L'+pt(pos)+'" stroke="#657f8e" stroke-width=".7"/><rect x="'+x0+'" y="'+y0+'" width="'+codeW+'" height="16" rx="4" fill="'+(label.closed?'#71808a':roleColor(label.role))+'"/><text x="'+(x0+codeW/2)+'" y="'+(pos[1]+4)+'" fill="#fff" font-size="11.5" text-anchor="middle" font-weight="700">'+esc(label.code)+'</text>');
@@ -93,7 +107,7 @@
   for(const label of lengthLabels){
    const w=Math.max(47,label.text.length*6+8),candidates=[[0,0],[0,-17],[0,17],[-24,0],[24,0],[-24,-17],[24,17]];
    let pos=null;
-   for(const [dx,dy] of candidates){const x=Math.max(w/2+3,Math.min(276-w/2,label.x+dx)),y=Math.max(12,Math.min(238,label.y+dy));if(!placed.some(p=>Math.abs(p.x-x)<(p.w+w)/2+3&&Math.abs(p.y-y)<17)){pos=[x,y];break}}
+   for(const [dx,dy] of candidates){const x=Math.max(w/2+3,Math.min(276-w/2,label.x+dx)),y=Math.max(12,Math.min(238,label.y+dy));if(!overlapsArrow(x,y,w,14)&&!placed.some(p=>Math.abs(p.x-x)<(p.w+w)/2+3&&Math.abs(p.y-y)<17)){pos=[x,y];break}}
    if(!pos)continue;
    placed.push({x:pos[0],y:pos[1],w});
    marks.push('<path d="M'+pt(label.point)+'L'+pt(pos)+'" stroke="#688492" stroke-width=".7"/><rect x="'+(pos[0]-w/2)+'" y="'+(pos[1]-7)+'" width="'+w+'" height="14" rx="3" fill="#f3f8fa" stroke="#adc2cf"/><text x="'+pos[0]+'" y="'+(pos[1]+3.5)+'" text-anchor="middle" fill="#29485e" font-size="10.5" font-weight="700">'+esc(label.text)+'</text>');
@@ -101,10 +115,20 @@
   let arrow='';
   const d=Number(wind?.direction);
   if(wind&&wind.speed>0&&/^\d{3}$/.test(String(wind.direction))&&d<=360){
-   const ux=Math.sin(rad(d)),uy=-Math.cos(rad(d)),a=[316+ux*28,62+uy*28],b=[316-ux*28,62-uy*28],tail=[b[0]+ux*9,b[1]+uy*9];
-   arrow='<path d="M'+pt(a)+'L'+pt(b)+'" stroke="#d19512" stroke-width="7" stroke-linecap="round"/><path d="M'+pt(b)+'L'+pt([tail[0]-uy*6,tail[1]+ux*6])+'L'+pt([tail[0]+uy*6,tail[1]-ux*6])+'Z" fill="#d19512"/>';
+   // Le vent est annoncé d'où il vient ; la pointe indique où il souffle.
+   const ux=Math.sin(rad(d)),uy=-Math.cos(rad(d)),start=[316+ux*26,62+uy*26];
+   const points=arrowPoints(start,-ux,-uy,52,19,10.5,3);
+   arrow='<polygon data-wind-arrow="true" points="'+points.map(pt).join(' ')+'" fill="#ffca42" stroke="#734709" stroke-width="1.6" stroke-linejoin="round"><title>Vent du '+esc(wind.direction)+'°</title></polygon>';
   } else arrow='<text x="316" y="67" text-anchor="middle" fill="#536b7d" font-size="11">'+(wind?.speed===0?'Calme':wind?.direction==='VRB'?'VRB':'—')+'</text>';
   return '<svg class="wx-runway-svg" viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Pistes orientées nord, seuils et direction du vent"><rect width="360" height="250" rx="9" fill="#e1edf0"/><path d="M281 0V250" stroke="#b8cbd3" stroke-width="1"/><circle cx="316" cy="62" r="32" fill="#f3f8fa" stroke="#b1c4cf"/><path d="M316 32V92 M286 62H346" stroke="#bbcad1" stroke-dasharray="3 4"/><text x="316" y="24" font-weight="700" font-size="12" text-anchor="middle" fill="#2b485d">N</text>'+arrow+'<text x="316" y="105" text-anchor="middle" font-size="11" fill="#39566a">VENT</text><g font-family="system-ui,sans-serif">'+marks.join('')+'</g><g transform="translate(20 23)" fill="#2b485d"><path d="M0 -10L-5 7L0 3L5 7Z"/><text x="0" y="-13" text-anchor="middle" font-size="10">N</text></g></svg>';
+ }
+ function activityDate(st){return Number.isFinite(st.time)?' · relevé '+new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(st.time))+' UTC':'';}
+ function renderAtis(activity,options={}){
+  const st=activityState(activity,options.now??Date.now()),date=activityDate(st);
+  const refresh='<small class="wx-runway-note">ATIS : collecte automatique chaque heure ; Nice et les aéroports du dernier plan de vol publié toutes les 30 min environ. Le bouton Tout actualiser charge la dernière publication disponible.</small>';
+  const bulletin=typeof activity?.atis==='string'&&activity.atis.trim()?activity.atis.trim():'';
+  const atis='<div class="wx-atis"><h4>ATIS SayIntentions</h4>'+(bulletin?'<p class="wx-atis-date'+(!st.recent?' wx-atis-stale':'')+'">'+esc((st.recent?'Dernier bulletin récupéré':'Bulletin ancien — à actualiser')+date)+'</p><pre class="wx-atis-text">'+esc(bulletin)+'</pre>':'<p class="wx-runway-note">Pas de bulletin ATIS SayIntentions disponible.</p>')+'</div>';
+  return atis+(options.liveConfigured?'':refresh);
  }
  function render(rows,activity,wind,options={}){
   const code=String(options.icao||'');
@@ -126,11 +150,9 @@
   }
   else if(listed.length)meta='Dernière configuration SayIntentions : '+listed.join(', ')+' (ancienne, non surlignée).';
   else if(st.recent)meta='SayIntentions : aucune piste active renseignée.';
-  const date=Number.isFinite(st.time)?' · relevé '+new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(st.time))+' UTC':'';
-  const refresh='<small class="wx-runway-note">ATIS : collecte automatique chaque heure ; Nice et les aéroports du dernier plan de vol publié toutes les 30 min environ. Le bouton Tout actualiser charge la dernière publication disponible.</small>';
+  const date=activityDate(st);
   const legend='<div class="wx-runway-legend"><span><b class="wx-runway-chip-arr">A</b> Arrivée</span><span><b class="wx-runway-chip-dep">D</b> Départ</span><span><i class="wx-runway-chip-active"></i> Active, rôle non précisé</span></div>';
-  const bulletin=typeof activity?.atis==='string'&&activity.atis.trim()?activity.atis.trim():'';
-  const atis='<div class="wx-atis"><h4>ATIS SayIntentions</h4>'+(bulletin?'<p class="wx-atis-date'+(!st.recent?' wx-atis-stale':'')+'">'+esc((st.recent?'Dernier bulletin récupéré':'Bulletin ancien — à actualiser')+date)+'</p><pre class="wx-atis-text">'+esc(bulletin)+'</pre>':'<p class="wx-runway-note">Pas de bulletin ATIS SayIntentions disponible.</p>')+'</div>';
+  const atis=options.includeAtis===false?'':renderAtis(activity,options);
   const parts=valid.map(r=>{
    const codes=[r.a,r.b].filter(Boolean).join(' / '),width=validNum(r.width_m)?' × '+fmt(r.width_m):'';
    const rows=['a','b'].filter(e=>r[e]).map(e=>{
@@ -140,7 +162,7 @@
    }).join('');
    return '<div class="wx-runway-row"><div class="wx-runway-row-head"><strong>'+esc(codes)+(r.closed?' · FERMÉE':'')+'</strong><span>'+fmt(r.length_m)+width+' m</span></div>'+rows+'</div>';
   }).join('');
-  return '<section class="wx-runways"><h4>Vue de dessus — pistes et vent</h4><div class="wx-runway-status'+(isActive?' wx-runway-status-active':'')+'">'+esc(meta+date)+'</div><div class="wx-runway-wind">💨 '+(options.windSource?esc('Vent · '+options.windSource)+' : ':'')+esc(windText(wind,options.approximate))+'</div>'+(valid.length?draw(valid,wind,sets)+legend+atis+parts:'<p class="wx-runway-note">Aucune piste renseignée dans la base OurAirports.</p>'+atis)+'<p class="wx-runway-note">Source : OurAirports. Caps vrais, dimensions en mètres ; largeur graphique agrandie pour la lisibilité. Composantes indicatives, pour simulation. '+(options.windSource==='ATIS SayIntentions'?'La référence du vent ATIS peut différer des caps vrais. ':'')+(options.approximate?'Vent issu de la station voisine. ':'')+'Rôles A/D : seulement ceux explicitement annoncés dans l’ATIS. Piste active ≠ ensemble des pistes ouvertes.</p>'+(options.liveConfigured?'':refresh)+'</section>';
+  return '<section class="wx-runways"><h4>Vue de dessus — pistes et vent</h4><div class="wx-runway-status'+(isActive?' wx-runway-status-active':'')+'">'+esc(meta+date)+'</div><div class="wx-runway-wind">💨 '+(options.windSource?esc('Vent · '+options.windSource)+' : ':'')+esc(windText(wind,options.approximate))+'</div>'+(valid.length?draw(valid,wind,sets)+legend+atis+parts:'<p class="wx-runway-note">Aucune piste renseignée dans la base OurAirports.</p>'+atis)+'<p class="wx-runway-note">Source : OurAirports. Caps vrais, dimensions en mètres ; largeur graphique agrandie pour la lisibilité. Composantes indicatives, pour simulation. '+(options.windSource==='ATIS SayIntentions'?'La référence du vent ATIS peut différer des caps vrais. ':'')+(options.approximate?'Vent issu de la station voisine. ':'')+'Rôles A/D : seulement ceux explicitement annoncés dans l’ATIS. Piste active ≠ ensemble des pistes ouvertes.</p>'+'</section>';
  }
- return {runwayCode,bearing,heading,components,activityState,projection,render};
+ return {runwayCode,bearing,heading,components,activityState,projection,renderAtis,render};
 });

@@ -464,10 +464,10 @@ function weatherSourceControls(item,selection){
  const buttons=[['atis','ATIS SayIntentions'],['metar','METAR']].map(([value,name])=>'<button type="button" data-wx-weather-source="'+value+'" data-wx-source-airport="'+safe(item.icao)+'" aria-pressed="'+(selection.source===value)+'">'+name+'</button>').join('');
  return '<div class="wx-source-switch"><div class="wx-source-buttons" role="group" aria-label="Source des dessins météo">'+buttons+'</div><div class="wx-source-current"><strong>Source des dessins : </strong>'+safe(label+stamp)+(selection.old?' · bulletin ancien':'')+(selection.reason?'<span> · '+safe(selection.reason)+'</span>':'')+'</div></div>';
 }
-function runwaySection(item,selection){
+function runwaySection(item,selection,expanded=false){
  const module=window.MSFSRunways;
  if(!module)return '';
- return module.render(runwayIndex[item.icao],activityFor(item.icao),selection.data?.wind||null,{icao:item.icao,approximate:selection.approximate===true,windSource:selection.source==='atis'?'ATIS SayIntentions':selection.source==='metar'?'METAR':'',liveConfigured:!!sayintentionsEndpoint});
+ return module.render(runwayIndex[item.icao],activityFor(item.icao),selection.data?.wind||null,{icao:item.icao,approximate:selection.approximate===true,windSource:selection.source==='atis'?'ATIS SayIntentions':selection.source==='metar'?'METAR':'',includeAtis:!expanded,liveConfigured:!!sayintentionsEndpoint});
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&map)refreshPublishedRunways(true)});
 setInterval(()=>{if(map&&document.visibilityState!=='hidden'&&(expandedAirportCode||[...weatherMarkers,...missingMarkers].some(x=>x.marker.isPopupOpen())))refreshPublishedRunways()},60000);
@@ -558,11 +558,12 @@ function airportWeatherPopup(item,expanded=false){
  const d=new Date(a?.observed_at),stamp=Number.isFinite(d.getTime())?new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)+' UTC':'Heure inconnue';
  const header=start+actions+weatherSourceControls(item,selection);
  const weather=selection.source==='atis'?profile().renderParsed(selection.data,{sourceLabel:'ATIS SayIntentions'}):selection.source==='metar'?profile().render(a.raw,{approximate:approx,source,sourceLabel:'METAR'}):'<p>Aucun bulletin météo exploitable pour les dessins.</p>';
- const runways=runwaySection(item,selection);
+ const runways=runwaySection(item,selection,expanded);
+ const atis=expanded?(window.MSFSRunways?.renderAtis?.(activityFor(code),{liveConfigured:!!sayintentionsEndpoint})||''):'';
  const metar='<h4>METAR / Bulletin original</h4>'+warning+(a?'<p class="wx-observation"><strong>Observation METAR'+(approx?' de '+safe(source):'')+' :</strong> '+safe(stamp)+(a.manual_source?'<span class="wx-source-note">Source : VATSIM · actualisation locale sur cet appareil</span>':'')+'</p><pre class="wx-metar-raw">'+safe(a.raw||'METAR absent')+'</pre><h4>Décodage du METAR'+(approx?' voisin':'')+'</h4>'+decode(a.raw):'<p>Aucun METAR local récent ni bulletin voisin admissible dans un rayon de 50 NM.</p>');
  // Chaque colonne est indépendante de la hauteur de l'autre. Le METAR
- // reste directement sous la météo, même si les pistes et l'ATIS sont longs.
- return header+(expanded?'<div class="wx-airport-columns"><div class="wx-airport-column wx-airport-weather-column">'+weather+metar+'</div><div class="wx-airport-column wx-airport-runways-column">'+runways+'</div></div>':weather+runways+metar)+'</div>';
+ // et l'ATIS restent sous la météo, indépendamment de la hauteur des pistes.
+ return header+(expanded?'<div class="wx-airport-columns"><div class="wx-airport-column wx-airport-weather-column">'+weather+atis+metar+'</div><div class="wx-airport-column wx-airport-runways-column">'+runways+'</div></div>':weather+runways+metar)+'</div>';
 }
 function setItemWeather(item,report){
  item.report=report||null;

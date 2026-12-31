@@ -50,3 +50,24 @@ test('ATIS : arrivée A bleue, départ D vert, et source affichée sans HTML act
  assert.match(stale,/Bulletin ancien/);
  assert.doesNotMatch(stale,/data-runway-role="arrival"/);
 });
+test('Flèches pleines : grandes pointes contrastées et direction correcte',()=>{
+ const activity={active:['04R'],arrival:['04L'],departure:['04R'],checked_at:'2026-12-31T11:30:00Z'};
+ const html=r.render(nice,activity,{direction:'090',speed:15},{now});
+ const polygons=[...html.matchAll(/<polygon [^>]+>/g)].map(m=>m[0]);
+ assert.equal(polygons.length,3);
+ const points=tag=>tag.match(/points="([^"]+)"/)[1].split(' ').map(Number).reduce((a,n,i)=>{if(i%2===0)a.push([n]);else a.at(-1).push(n);return a},[]);
+ const wind=polygons.find(tag=>tag.includes('data-wind-arrow'));
+ const wp=points(wind);
+ assert.ok(wp[3][0]<wp[0][0],'vent d’est : pointe vers l’ouest');
+ assert.ok(Math.hypot(wp[2][0]-wp[4][0],wp[2][1]-wp[4][1])>=20);
+ assert.ok(Math.hypot(wp[0][0]-wp[6][0],wp[0][1]-wp[6][1])<=6.1);
+ for(const role of ['arrival','departure']){
+  const tag=polygons.find(tag=>tag.includes('data-runway-role="'+role+'"'));
+  const pp=points(tag);
+  assert.match(tag,/stroke="#[0-9a-f]{6}" stroke-width="1.25"/);
+  assert.ok(Math.hypot(pp[2][0]-pp[4][0],pp[2][1]-pp[4][1])>=15);
+  assert.ok(pp[3][0]>pp[0][0]&&pp[3][1]<pp[0][1],'cap nord-est des 04');
+ }
+ const dual=r.render(nice,{...activity,arrival:['04R']},{direction:'VRB',speed:10},{now});
+ assert.match(dual,/data-runway-role="arrival"/);assert.match(dual,/data-runway-role="departure"/);assert.doesNotMatch(dual,/data-wind-arrow/);
+});
