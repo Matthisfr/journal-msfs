@@ -1,0 +1,71 @@
+const assert=require('node:assert/strict');
+const test=require('node:test');
+const p=require('../public/weather_profile.js');
+const now=Date.parse('2026-12-31T10:30:00Z');
+const sample='METAR LFMN 311000Z 09012G22KT 5000 -RA SCT012 BKN035 OVC080 12/10 Q1014';
+test('METAR européen: bases, vent, visibilité, pluie et QNH',()=>{
+ const x=p.parse(sample); assert.deepEqual(x.clouds.map(c=>c.base),[1200,3500,8000]);
+ assert.deepEqual(x.wind,{direction:'090',speed:12,gust:22});assert.equal(x.visibility.meters,5000);
+ assert.equal(x.qnh,'1014 hPa');assert.equal(x.phenomena[0].kind,'rain');
+ const html=p.render(sample);assert.match(html,/1[\s\u202f]200 ft/);assert.match(html,/8[\s\u202f]000 ft/);assert.match(html,/Pluie faible/);assert.match(html,/Épaisseur/);
+});
+test('CAVOK, vent variable et conditions américaines',()=>{
+ const x=p.parse('METAR LFPG 311000Z VRB05KT CAVOK 10/04 Q1020');
+ assert.equal(x.visibility.meters,10000);assert.equal(x.clouds.length,0);assert.match(p.render('CAVOK'),/Pas de couche significative/);
+ const us=p.parse('KJFK 311000Z 35010G20KT 1 1/2SM -SN BR BKN007 OVC020 M02/M04 A2992 RMK AO2');
+ assert.equal(us.visibility.meters,2414.016);assert.equal(us.temp,-2);assert.equal(us.dew,-4);assert.match(us.qnh,/1013 hPa/);assert.equal(us.phenomena.length,2);
+});
+test('Inconnues, orage à proximité et visibilité verticale',()=>{
+ const x=p.parse('EGLL 311000Z 05005KT 0100 VCTS FG VV002 SCT/// M01/M01 Q1000 RMK -RA');
+ assert.equal(x.clouds[0].base,200);assert.equal(x.clouds[1].base,null);
+ assert.equal(x.phenomena[0].vicinity,true);assert.equal(x.phenomena.some(x=>x.kind==='rain'),false);
+ const html=p.render('EGLL 311000Z 05005KT 0100 VCTS FG VV002 SCT/// M01/M01 Q1000',{approximate:true,source:'EGLL'});
+ assert.match(html,/station voisine/);assert.match(html,/Hauteur inconnue/);assert.match(html,/Orage à proximité/);
+ assert.doesNotMatch(html,/NaN/);
+});
+test('timestamp UTC au changement de mois et année, rapports trop vieux',()=>{
+ assert.equal(new Date(p.timeFromMetar('312330Z',Date.parse('2027-01-01T00:10:00Z'))).toISOString(),'2026-12-31T23:30:00.000Z');
+ assert.equal(p.timeFromMetar('312460Z',now),null);
+ assert.equal(p.fromVatsim([{id:'LFMN',metar:'310600Z CAVOK'}],'LFMN',now),null);
+ assert.equal(p.fromVatsim([{id:'LFPG',metar:'311000Z CAVOK'}],'LFMN',now),null);
+ assert.equal(p.fromVatsim([{id:'LFMN',metar:'METAR LFPG 311000Z CAVOK'}],'LFMN',now),null);
+ assert.equal(p.fromVatsim([{id:'LFMN',metar:'311000Z NIL'}],'LFMN',now),null);
+ const result=p.fromVatsim([{id:'LFMN',metar:'311000Z AUTO 09012KT CAVOK 12/10 Q1014'}],'LFMN',now);
+ assert.equal(result.observed_at,'2026-12-31T10:00:00.000Z');assert.match(result.raw,/^METAR LFMN/);
+});
+test('Sélection du bulletin: local direct prioritaire et pas de recul',()=>{
+ const direct={icao:'LFMN',raw:'A',observed_at:'2026-12-31T10:00:00Z'},near={...direct,approximate:true,observed_at:'2026-12-31T10:15:00Z'},older={...direct,observed_at:'2026-12-31T09:30:00Z'};
+ assert.equal(p.chooseReport(near,direct,now),direct);assert.equal(p.chooseReport(direct,near,now),direct);
+ assert.equal(p.chooseReport(direct,older,now),direct);assert.equal(p.newerOrCorrected(older,direct),false);assert.equal(p.newerOrCorrected({...direct,raw:'COR'},direct),true);
+});
+test('requête VATSIM uniquement pour le code sélectionné, retour JSON et 404',async()=>{
+ let url;
+ const result=await p.fetchStation('LFMN',{now,fetcher:async u=>{url=u;return{ok:true,json:async()=>[{id:'LFMN',metar:'311000Z CAVOK'}]}}});
+ assert.equal(url,'https://metar.vatsim.net/LFMN?format=json');assert.equal(result.icao,'LFMN');
+ assert.equal(await p.fetchStation('LFMN',{now,fetcher:async()=>({ok:false,status:404})}),null);
+ await assert.rejects(p.fetchStation('LFMN',{now,fetcher:async()=>({ok:false,status:503})}),/503/);
+});
+test('Carte: mise à jour isolée, remplacement du voisin et récupération d’un aéroport sans bulletin',async()=>{
+ const vm=require('node:vm'),fs=require('node:fs');
+ const code=fs.readFileSync(require.resolve('../public/weather_map.js'),'utf8').replace(/\}\)\(\);\s*$/,';globalThis.testMap={renderWeatherStations,refreshAirportWeather,markerItem,localReports,airportRefreshMessages,installLocalReport,init:(c,l)=>{coordinates=c;layer=l}};})();');
+ const layer={items:new Set(),clearLayers(){this.items.clear()},hasLayer(x){return this.items.has(x)},addLayer(x){this.items.add(x)},removeLayer(x){this.items.delete(x)}};
+ const count={textContent:''},calls=[],now=Date.now(),iso=d=>new Date(now-d).toISOString();
+ const old={icao:'LFMN',raw:'METAR LFMN 311000Z 09012KT 5000 -RA BKN035 12/10 Q1014',observed_at:iso(600000)};
+ const neighbor={...old,icao:'LFMD',source_icao:'LFMN',source_name:'Nice',distance_nm:14,approximate:true};
+ const fresh=icao=>({icao,raw:'METAR '+icao+' 311100Z 27004KT CAVOK 13/09 Q1007',observed_at:iso(1000),manual_source:'VATSIM'});
+ const document={documentElement:{classList:{toggle(){}}},getElementById(id){return id==='weather-map-count'?count:null},addEventListener(){},querySelectorAll(sel){return (sel.includes('phenomena')?['sun','cloud','rain','storm','snow','fog','wind']:['VFR','MVFR','IFR','LIFR']).map(value=>({value}))}};
+ const L={divIcon:x=>x,marker:(point,opts)=>({opts,content:null,open:false,bindPopup(fn){this.content=fn;return this},on(){return this},isPopupOpen(){return this.open},getElement(){return null},setIcon(icon){this.opts.icon=icon},setPopupContent(fn){this.content=fn},openPopup(){this.open=true}})};
+ const ctx={document,L,window:{addEventListener(){},MSFSWeatherProfile:{...p,fetchStation:async icao=>{calls.push(icao);return fresh(icao)}}},setInterval(){},clearInterval(){},console,Intl,Date,Map,Set};
+ vm.createContext(ctx);vm.runInContext(code,ctx);
+ const coords={LFMN:{lat:43.65,lon:7.2},LFMD:{lat:43.55,lon:6.95},LFMA:{lat:43.5,lon:5.37}},names=new Map([['LFMN','Nice'],['LFMD','Cannes'],['LFMA','Aix']]);
+ const map=ctx.testMap;map.init(coords,layer);
+ map.renderWeatherStations({stations:[old],nearby_stations:[neighbor]},coords,names);
+ assert.equal(layer.items.size,3);assert.match(map.markerItem('LFMD').marker.content(),/MÉTÉO APPROXIMATIVE/);
+ await map.refreshAirportWeather('LFMN');assert.deepEqual(calls,['LFMN']);assert.match(map.markerItem('LFMN').marker.content(),/VATSIM/);assert.match(map.markerItem('LFMD').marker.content(),/MÉTÉO APPROXIMATIVE/);
+ await map.refreshAirportWeather('LFMD');assert.equal(map.markerItem('LFMD').approximate,false);
+ await map.refreshAirportWeather('LFMA');assert.ok(map.markerItem('LFMA').report);assert.match(count.textContent,/3 METAR locaux/);
+ assert.equal(layer.items.size,3);
+ map.renderWeatherStations({stations:[old],nearby_stations:[neighbor]},coords,names);
+ assert.match(count.textContent,/3 METAR locaux/);assert.equal(map.markerItem('LFMD').approximate,false);
+ assert.deepEqual(calls,['LFMN','LFMD','LFMA']);
+});

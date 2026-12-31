@@ -1,0 +1,27 @@
+/* Coupe verticale dans le popup Leaflet, indépendante du thème du Journal. */
+.wx-popup .wx-popup-actions{flex-wrap:wrap;gap:7px;align-items:center}
+.wx-popup .wx-popup-actions .wx-airport-refresh{background:#edf5fa;color:#15557e;border:1px solid #9bbbd0;white-space:normal}
+.wx-popup .wx-popup-actions .wx-airport-refresh:hover{background:#dcebf6}
+.wx-popup .wx-popup-actions .wx-airport-refresh:disabled{opacity:.65;cursor:wait}
+.wx-popup .wx-refresh-status{margin:0 0 7px;padding:0!important;color:#285d75;font-size:12px;line-height:1.4}
+.wx-popup .wx-refresh-status:empty{display:none}
+.wx-popup .wx-observation{font-size:13px;border-top:1px solid #d5e0e8;padding-top:9px;margin:9px 0 7px}
+.wx-popup .wx-source-note{display:block;color:#46657a;font-size:11px}
+.wx-popup .wx-profile{margin:8px 0 12px;color:#203346}
+.wx-popup .wx-profile h4{margin:10px 0 7px;font-size:14px}
+.wx-popup .wx-profile-graphic{overflow:hidden;border:1px solid #c2d5e4;border-radius:8px;background:#dcebf6}
+.wx-popup .wx-profile-graphic svg{display:block;width:100%;height:auto;max-height:430px;overflow:visible}
+.wx-profile-cloud-label{font-size:10px;font-weight:600}
+.wx-profile-empty{font:11.5px system-ui,sans-serif;fill:#375d78}
+.wx-popup .wx-profile-note{font-size:11px;color:#526b7c;line-height:1.4;margin:5px 0 10px}
+.wx-popup .wx-profile-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;margin:8px 0}
+.wx-popup .wx-profile-values div{padding:0;min-width:0;font:12px/1.35 system-ui}
+.wx-popup .wx-profile-values span,.wx-popup .wx-profile-values strong{display:block;overflow-wrap:anywhere}
+.wx-popup .wx-profile-values span{color:#496478}
+.wx-popup .wx-profile-values strong{color:#1a3b54;font-size:12px;font-weight:700}
+.wx-popup .wx-profile-phenomena{display:flex;flex-wrap:wrap;gap:5px 8px;padding:5px 2px 0}
+.wx-popup .wx-profile-phenomenon{font-size:11px;font-weight:650;color:#15557e}
+.wx-profile-rain,.wx-profile-snow{animation:wx-profile-fall 1.8s ease-in-out infinite}
+@keyframes wx-profile-fall{0%,100%{opacity:.75;transform:translateY(-2px)}50%{opacity:1;transform:translateY(2px)}}
+.wx-icons-paused .wx-profile-rain,.wx-icons-paused .wx-profile-snow{animation:none!important}
+@media(prefers-reduced-motion:reduce){.wx-profile-rain,.wx-profile-snow{animation:none!important}}
