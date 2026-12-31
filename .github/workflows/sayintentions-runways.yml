@@ -1,0 +1,87 @@
+name: Journal MSFS - pistes actives SayIntentions
+
+on:
+  workflow_dispatch:
+    inputs:
+      icao:
+        description: "ICAO du Journal (ex. LFMN,LFPG) ou ALL"
+        default: "ALL"
+        required: true
+        type: string
+      refresh_geometry:
+        description: "Actualiser aussi la géométrie OurAirports"
+        type: boolean
+        default: false
+  schedule:
+    - cron: '15 5,6,13,14 * * *'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: journal-msfs-pages
+  cancel-in-progress: false
+
+jobs:
+  refresh-runways:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Vérifier l'heure locale
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          hour=$(TZ=Europe/Paris date +%H)
+          if [[ "$EVENT" == "schedule" && "$hour" != "07" && "$hour" != "15" ]]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ "$EVENT" == "schedule" && "$hour" == "07" && "$(TZ=Europe/Paris date +%u)" == "7" ]]; then
+            echo "geometry=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "geometry=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Actualiser les pistes OurAirports
+        if: steps.gate.outputs.run == 'true' && (inputs.refresh_geometry == true || steps.gate.outputs.geometry == 'true')
+        run: python scripts/update_runways.py
+      - name: Collecter les pistes actives uniquement
+        if: steps.gate.outputs.run == 'true'
+        env:
+          SAYINTENTIONS_API_KEY: ${{ secrets.SAYINTENTIONS_API_KEY }}
+          SAYINTENTIONS_DEVELOPER_KEY: ${{ secrets.SAYINTENTIONS_DEVELOPER_KEY }}
+          AIRPORTS: ${{ inputs.icao || 'ALL' }}
+        run: python scripts/refresh_sayintentions_runways.py --airports "$AIRPORTS"
+      - name: Publier les données sans identifiants
+        if: steps.gate.outputs.run == 'true'
+        shell: bash
+        run: |
+          git config user.name "journal-msfs-bot"
+          git config user.email "journal-msfs-bot@users.noreply.github.com"
+          git add public/airport_runways.json public/runway_activity.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Journal : pistes et configuration SayIntentions"
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then break; fi
+              if [[ "$attempt" == "3" ]]; then exit 1; fi
+              git fetch origin main
+              git rebase origin/main
+            done
+          fi
+          git fetch origin main gh-pages
+          git worktree add --detach "$RUNNER_TEMP/runway-pages" origin/gh-pages
+          for f in airport_runways.json runway_activity.json; do
+            git show "origin/main:public/$f" > "$RUNNER_TEMP/runway-pages/$f"
+          done
+          cd "$RUNNER_TEMP/runway-pages"
+          git add airport_runways.json runway_activity.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Journal : publication des pistes"
+            git push origin HEAD:gh-pages
+          fi

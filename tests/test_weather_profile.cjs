@@ -55,7 +55,7 @@ test('Carte: mise à jour isolée, remplacement du voisin et récupération d’
  const fresh=icao=>({icao,raw:'METAR '+icao+' 311100Z 27004KT CAVOK 13/09 Q1007',observed_at:iso(1000),manual_source:'VATSIM'});
  const document={documentElement:{classList:{toggle(){}}},getElementById(id){return id==='weather-map-count'?count:null},addEventListener(){},querySelectorAll(sel){return (sel.includes('phenomena')?['sun','cloud','rain','storm','snow','fog','wind']:['VFR','MVFR','IFR','LIFR']).map(value=>({value}))}};
  const L={divIcon:x=>x,marker:(point,opts)=>({opts,content:null,open:false,bindPopup(fn){this.content=fn;return this},on(){return this},isPopupOpen(){return this.open},getElement(){return null},setIcon(icon){this.opts.icon=icon},setPopupContent(fn){this.content=fn},openPopup(){this.open=true}})};
- const ctx={document,L,window:{addEventListener(){},MSFSWeatherProfile:{...p,fetchStation:async icao=>{calls.push(icao);return fresh(icao)}}},setInterval(){},clearInterval(){},console,Intl,Date,Map,Set};
+ const ctx={document,L,window:{addEventListener(){},MSFSWeatherProfile:{...p,fetchStation:async icao=>{calls.push(icao);return fresh(icao)}}},setInterval(){},clearInterval(){},fetch:async()=>({ok:true,json:async()=>({airports:{}})}),console,Intl,Date,Map,Set};
  vm.createContext(ctx);vm.runInContext(code,ctx);
  const coords={LFMN:{lat:43.65,lon:7.2},LFMD:{lat:43.55,lon:6.95},LFMA:{lat:43.5,lon:5.37}},names=new Map([['LFMN','Nice'],['LFMD','Cannes'],['LFMA','Aix']]);
  const map=ctx.testMap;map.init(coords,layer);

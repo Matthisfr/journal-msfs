@@ -1,0 +1,34 @@
+const assert=require('node:assert/strict');
+const test=require('node:test');
+const r=require('../public/runway_map.js');
+const data=require('../public/airport_runways.json').airports;
+const now=Date.parse('2026-12-31T12:00:00Z');
+const nice=data.LFMN;
+test('Nice : identifiants, dimensions et géométrie réelles',()=>{
+ assert.equal(nice.length,2);
+ assert.deepEqual(nice.map(x=>[x.a,x.b,x.length_m,x.width_m]),[['04L','22R',2628,45],['04R','22L',2963,45]]);
+ assert.equal(r.heading(nice[1],'a'),45);
+ const p=r.projection(nice);assert.equal(p.lines.length,2);
+ for(const x of nice){const a=p.point(x.a_pos),b=p.point(x.b_pos);assert.ok(b[0]>a[0]);assert.ok(b[1]<a[1]);}
+});
+test('Cap vrai et vent : face, arrière et travers',()=>{
+ assert.deepEqual(r.components({direction:'090',speed:15},45),{head:11,cross:11});
+ assert.deepEqual(r.components({direction:'090',speed:15},225),{head:-11,cross:-11});
+ assert.equal(r.components({direction:'VRB',speed:8},45),null);
+ assert.deepEqual(r.components({direction:'VRB',speed:0},45),{head:0,cross:0});
+ assert.equal(r.runwayCode('RWY 4R'),'04R');assert.equal(r.runwayCode('37R'),'');
+});
+test('Une piste récente seulement est verte ; cache ancien et inconnu ne sont pas actifs',()=>{
+ const activity={active:['04R'],checked_at:'2026-12-31T11:30:00Z'};
+ const live=r.render(nice,activity,{direction:'090',speed:15},{icao:'LFMN',now});
+ assert.match(live,/04R · ACTIVE/);assert.match(live,/2[\s\u202f]963 × 45 m/);assert.match(live,/Face 11 kt · travers 11 kt D/);
+ assert.doesNotMatch(live,/22L · ACTIVE/);
+ const stale=r.render(nice,{...activity,checked_at:'2026-12-31T08:30:00Z'},null,{icao:'LFMN',now});
+ assert.match(stale,/ancienne, non surlignée/);assert.doesNotMatch(stale,/04R · ACTIVE/);
+ assert.match(r.render(nice,{active:['36'],checked_at:activity.checked_at},null,{now}),/non reconnue/);
+ assert.match(r.render([],activity,null,{now}),/Aucune piste renseignée/);
+});
+test('Coordonnées inconnues : liste de dimensions et pas de dessin inventé',()=>{
+ const html=r.render([{a:'04',b:'22',length_m:800,width_m:25,a_heading:45,b_heading:225}],null,{direction:'VRB',speed:8},{now});
+ assert.match(html,/Coordonnées des seuils indisponibles/);assert.match(html,/800 × 25 m/);assert.doesNotMatch(html,/<svg/);
+});

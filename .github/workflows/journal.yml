@@ -213,7 +213,8 @@ jobs:
           node tests/test_frontend.cjs
           node --check public/weather_map.js
           node --check public/weather_profile.js
-          node --test tests/test_weather_profile.cjs
+          node --test tests/test_weather_profile.cjs tests/test_runway_map.cjs
+          node --check public/runway_map.js
 
       - name: Rechercher de nouvelles fiches produit (hebdomadaire)
         if: steps.gate.outputs.collect == 'true'
@@ -384,6 +385,37 @@ jobs:
               print('Météo retenue pour publication :', best_stamp.isoformat())
           else:
               raise RuntimeError('Aucune météo valide à publier')
+          PY
+
+      - name: Conserver les données de pistes les plus récentes
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          python - <<'PY'
+          import datetime as dt, json, subprocess
+          from pathlib import Path
+          for name in ('airport_runways.json', 'runway_activity.json'):
+              path = Path('public') / name
+              def stamp(blob):
+                  try:
+                      data = json.loads(blob)
+                      if not isinstance(data.get('airports'), dict):
+                          return None
+                      date = dt.datetime.fromisoformat(data['checked_at'].replace('Z', '+00:00'))
+                      return date if date.tzinfo else None
+                  except (ValueError, KeyError, TypeError, AttributeError):
+                      return None
+              best = path.read_bytes() if path.exists() else b''
+              best_stamp = stamp(best)
+              for ref in ('origin/main:public/' + name, 'origin/gh-pages:' + name):
+                  result = subprocess.run(['git', 'show', ref], capture_output=True)
+                  if result.returncode:
+                      continue
+                  date = stamp(result.stdout)
+                  if date is not None and (best_stamp is None or date > best_stamp):
+                      best, best_stamp = result.stdout, date
+              if best_stamp is not None:
+                  path.write_bytes(best)
+                  print(name, best_stamp.isoformat())
           PY
 
       # Publication de secours par branche, indépendante de actions/deploy-pages.

@@ -1,0 +1,16 @@
+.wx-popup .wx-runways{margin:12px 0;color:#203346}
+.wx-popup .wx-runways h4{margin:10px 0 7px;font-size:14px}
+.wx-popup .wx-runway-svg{display:block;width:100%;height:auto;border-radius:8px;margin:6px 0 9px;border:1px solid #c5d6e1;background:#e1edf0}
+.wx-popup .wx-runway-status{padding:7px 9px;border-radius:7px;background:#edf1f4;color:#40576a;font-size:12px;font-weight:650;line-height:1.4;margin:0 0 6px}
+.wx-popup .wx-runway-status-active{background:#e2f5e8;color:#126333}
+.wx-popup .wx-runway-wind{font-size:12px;font-weight:650;color:#335d78;margin:4px 0}
+.wx-popup .wx-runway-row{border-bottom:1px solid #d6e3ea;padding:7px 0}
+.wx-popup .wx-runway-row-head{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:13px;font-weight:700;gap:3px;color:#183a52}
+.wx-popup .wx-runway-end{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 5px;color:#536879;font-size:11px}
+.wx-popup .wx-runway-end strong{color:#29485e;white-space:nowrap}
+.wx-popup .wx-runway-end-active{background:#e5f7ea;border-radius:4px;color:#155f34}
+.wx-popup .wx-runway-end-active strong{color:#146b39}
+.wx-popup .wx-runway-note{display:block;font-size:11px;line-height:1.4;color:#526b7c;margin:5px 0}
+.wx-popup .wx-runway-refresh{display:inline-block;margin:4px 0 0;padding:7px 10px;border:1px solid #b1cbdc;border-radius:7px;color:#15557e;background:#edf5fa;font-size:12px;font-weight:700;text-decoration:none}
+.wx-popup .wx-runway-refresh:hover{background:#dcebf6}
+@media(max-width:480px){.wx-popup .wx-runway-end{gap:4px;flex-wrap:wrap}}
