@@ -1,1 +1,1 @@
-2026-12-30 — Collecte NOAA avec stations voisines pour les aérodromes sans METAR local
+2026-12-31T14:56:19+01:00 — Actualisation METAR/TAF NOAA de l’après-midi
