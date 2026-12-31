@@ -32,3 +32,18 @@ test('Coordonnées inconnues : liste de dimensions et pas de dessin inventé',()
  const html=r.render([{a:'04',b:'22',length_m:800,width_m:25,a_heading:45,b_heading:225}],null,{direction:'VRB',speed:8},{now});
  assert.match(html,/Coordonnées des seuils indisponibles/);assert.match(html,/800 × 25 m/);assert.doesNotMatch(html,/<svg/);
 });
+test('ATIS : arrivée A bleue, départ D vert, et source affichée sans HTML actif',()=>{
+ const bulletin='Landing runway 04L. Departing runway 04R. <script>alert(1)</script>';
+ const activity={active:['04R'],arrival:['04L'],departure:['04R'],atis:bulletin,checked_at:'2026-12-31T11:30:00Z'};
+ const html=r.render(nice,activity,null,{icao:'LFMN',now});
+ assert.match(html,/04L · ARRIVÉE/);
+ assert.match(html,/04R · DÉPART/);
+ assert.match(html,/data-runway-role="arrival"/);
+ assert.match(html,/data-runway-role="departure"/);
+ assert.match(html,/ATIS SayIntentions/);
+ assert.match(html,/&lt;script&gt;/);
+ assert.doesNotMatch(html,/<script>/);
+ const stale=r.render(nice,{...activity,checked_at:'2026-12-31T08:30:00Z'},null,{now});
+ assert.match(stale,/Bulletin ancien/);
+ assert.doesNotMatch(stale,/data-runway-role="arrival"/);
+});

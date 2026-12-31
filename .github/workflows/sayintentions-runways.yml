@@ -1,4 +1,4 @@
-name: Journal MSFS - pistes actives SayIntentions
+name: Journal MSFS - ATIS et pistes actives SayIntentions
 
 on:
   workflow_dispatch:
@@ -51,7 +51,7 @@ jobs:
       - name: Actualiser les pistes OurAirports
         if: steps.gate.outputs.run == 'true' && (inputs.refresh_geometry == true || steps.gate.outputs.geometry == 'true')
         run: python scripts/update_runways.py
-      - name: Collecter les pistes actives uniquement
+      - name: Collecter les ATIS et pistes actives
         if: steps.gate.outputs.run == 'true'
         env:
           SAYINTENTIONS_API_KEY: ${{ secrets.SAYINTENTIONS_API_KEY }}

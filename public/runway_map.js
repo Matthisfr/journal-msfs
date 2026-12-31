@@ -26,8 +26,8 @@
  }
  function activityState(activity,now=Date.now()){
   const time=Date.parse(activity?.checked_at),age=now-time;
-  const valid=Array.isArray(activity?.active)?activity.active.map(runwayCode).filter(Boolean):[];
-  return {recent:Number.isFinite(time)&&age>=-5*60*1000&&age<=2*60*60*1000,active:[...new Set(valid)],time};
+  const codes=key=>[...new Set(Array.isArray(activity?.[key])?activity[key].map(runwayCode).filter(Boolean):[])];
+  return {recent:Number.isFinite(time)&&age>=-5*60*1000&&age<=2*60*60*1000,active:codes('active'),arrival:codes('arrival'),departure:codes('departure'),time};
  }
  function projection(rows){
   const lines=rows.filter(r=>coord(r.a_pos)&&coord(r.b_pos)&&bearing(r.a_pos,r.b_pos)!==null);
@@ -44,37 +44,51 @@
   if(wind.speed===0)return 'Vent calme';
   return (wind.direction==='VRB'?'Variable':wind.direction+'°')+' / '+fmt(wind.speed)+' kt'+(validNum(wind.gust)?' · rafales '+fmt(wind.gust)+' kt':'')+(approx?' · station voisine':'');
  }
- function draw(rows,wind,active){
+ const rolesFor=(code,sets)=>({arrival:sets.arrival.has(runwayCode(code)),departure:sets.departure.has(runwayCode(code)),active:sets.active.has(runwayCode(code))});
+ function roleColor(role){return role.arrival&&!role.departure?'#1568aa':role.departure?'#168349':role.active?'#237446':'#344853'}
+ function roleLabel(role){return role.arrival&&role.departure?'ARRIVÉE / DÉPART':role.arrival?'ARRIVÉE':role.departure?'DÉPART':role.active?'ACTIVE':''}
+ function draw(rows,wind,sets){
   const proj=projection(rows);if(!proj.lines.length)return '<p class="wx-runway-note">Coordonnées des seuils indisponibles : dimensions et caps ci-dessous.</p>';
   const labels=[],lengthLabels=[],marks=[],width=360,height=250;
   const pt=p=>p.map(x=>Math.round(x*10)/10).join(' ');
   for(const r of proj.lines){
    const a=proj.point(r.a_pos),b=proj.point(r.b_pos),dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d;
-   const aa=!r.closed&&active.has(runwayCode(r.a)),bb=!r.closed&&active.has(runwayCode(r.b)),isActive=aa||bb;
-   const stroke=r.closed?'#8f999f':isActive?'#23834c':'#344853';
+   const none={arrival:false,departure:false,active:false};
+   const ar=r.closed?none:rolesFor(r.a,sets),br=r.closed?none:rolesFor(r.b,sets);
+   const aa=ar.active||ar.arrival||ar.departure,bb=br.active||br.arrival||br.departure,isActive=aa||bb;
+   const stroke=r.closed?'#8f999f':roleColor({arrival:ar.arrival||br.arrival,departure:ar.departure||br.departure,active:ar.active||br.active});
    const sw=Math.max(6,Math.min(14,(r.width_m||30)/Math.max(r.length_m,1)*d));
    marks.push('<path d="M'+pt(a)+'L'+pt(b)+'" stroke="#7793a4" stroke-width="'+(sw+2)+'" stroke-linecap="round"/><path d="M'+pt(a)+'L'+pt(b)+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linecap="round"'+(r.closed?' stroke-dasharray="5 6"':'')+'/><path d="M'+pt(a)+'L'+pt(b)+'" stroke="'+(isActive?'#dbffe7':'#ffffff')+'" stroke-opacity=".85" stroke-width="1" stroke-dasharray="6 6"/>');
-   const dirArrow=(start,u,v)=>{
+   const dirArrow=(start,u,v,role,offset=0)=>{
+    start=[start[0]-v*offset,start[1]+u*offset];
+    const color=role==='arrival'?'#81d4ff':role==='departure'?'#d0ffdf':'#c1ffd5';
     const tip=[start[0]+u*20,start[1]+v*20],tail=[tip[0]-u*5,tip[1]-v*5];
-    return '<path d="M'+pt([start[0]+u*5,start[1]+v*5])+'L'+pt(tip)+'" stroke="#c1ffd5" stroke-width="2.8" stroke-linecap="round"/><path d="M'+pt(tip)+'L'+pt([tail[0]+v*4,tail[1]-u*4])+'L'+pt([tail[0]-v*4,tail[1]+u*4])+'Z" fill="#c1ffd5"/>';
+    return '<path d="M'+pt([start[0]+u*5,start[1]+v*5])+'L'+pt(tip)+'" stroke="'+color+'" stroke-width="2.8" stroke-linecap="round"/><path d="M'+pt(tip)+'L'+pt([tail[0]+v*4,tail[1]-u*4])+'L'+pt([tail[0]-v*4,tail[1]+u*4])+'Z" fill="'+color+'" data-runway-role="'+role+'"/>';
    };
-   if(aa)marks.push(dirArrow(a,ux,uy));if(bb)marks.push(dirArrow(b,-ux,-uy));
+   for(const [start,u,v,role] of [[a,ux,uy,ar],[b,-ux,-uy,br]]){
+    if(role.arrival)marks.push(dirArrow(start,u,v,'arrival',role.departure?-3:0));
+    if(role.departure)marks.push(dirArrow(start,u,v,'departure',role.arrival?3:0));
+    if(role.active&&!role.arrival&&!role.departure)marks.push(dirArrow(start,u,v,'active'));
+   }
    if(proj.lines.length<=5){
     const mid=[(a[0]+b[0])/2,(a[1]+b[1])/2],side=((mid[0]-146)*(-uy)+(mid[1]-121)*ux)>=0?1:-1;
     lengthLabels.push({point:mid,x:mid[0]-uy*side*24,y:mid[1]+ux*side*24,text:fmt(r.length_m)+' m'});
    }
-   for(const [code,point,x,y,selected] of [[r.a,a,-ux,-uy,aa],[r.b,b,ux,uy,bb]]){
+   for(const [code,point,x,y,role] of [[r.a,a,-ux,-uy,ar],[r.b,b,ux,uy,br]]){
     if(!code)continue;
-    labels.push({code,point,x:Math.max(14,Math.min(260,point[0]+x*17)),y:Math.max(18,Math.min(232,point[1]+y*17)),selected,closed:r.closed});
+    labels.push({code,point,x:Math.max(14,Math.min(260,point[0]+x*17)),y:Math.max(18,Math.min(232,point[1]+y*17)),role,closed:r.closed});
    }
   }
   // Décaler les étiquettes rapprochées, jamais les pistes; trait de rappel vers le seuil.
   const placed=[];for(const label of labels){
-   const w=Math.max(22,label.code.length*7+8),candidates=[[0,0],[0,-13],[0,13],[-20,0],[20,0],[-20,-13],[20,13],[-30,16],[30,-16],[0,26],[0,-26]];
+   const chips=[...(label.role.arrival?[['A','#1568aa']]:[]),...(label.role.departure?[['D','#168349']]:[])];
+   const codeW=Math.max(22,label.code.length*7+8),w=codeW+chips.length*15,candidates=[[0,0],[0,-13],[0,13],[-20,0],[20,0],[-20,-13],[20,13],[-30,16],[30,-16],[0,26],[0,-26]];
    let pos=[label.x,label.y];
    for(const [dx,dy] of candidates){const x=Math.max(w/2+2,Math.min(276-w/2,label.x+dx)),y=Math.max(11,Math.min(239,label.y+dy));if(!placed.some(p=>Math.abs(p.x-x)<(p.w+w)/2+2&&Math.abs(p.y-y)<14)){pos=[x,y];break}}
    placed.push({x:pos[0],y:pos[1],w});
-   marks.push('<path d="M'+pt(label.point)+'L'+pt(pos)+'" stroke="#657f8e" stroke-width=".7"/><rect x="'+(pos[0]-w/2)+'" y="'+(pos[1]-8)+'" width="'+w+'" height="16" rx="4" fill="'+(label.selected?'#14773e':label.closed?'#71808a':'#294758')+'"/><text x="'+pos[0]+'" y="'+(pos[1]+4)+'" fill="#fff" font-size="11.5" text-anchor="middle" font-weight="700">'+esc(label.code)+'</text>');
+   const x0=pos[0]-w/2,y0=pos[1]-8;
+   marks.push('<path d="M'+pt(label.point)+'L'+pt(pos)+'" stroke="#657f8e" stroke-width=".7"/><rect x="'+x0+'" y="'+y0+'" width="'+codeW+'" height="16" rx="4" fill="'+(label.closed?'#71808a':roleColor(label.role))+'"/><text x="'+(x0+codeW/2)+'" y="'+(pos[1]+4)+'" fill="#fff" font-size="11.5" text-anchor="middle" font-weight="700">'+esc(label.code)+'</text>');
+   chips.forEach(([letter,color],i)=>{const x=x0+codeW+i*15;marks.push('<rect x="'+(x+1)+'" y="'+y0+'" width="14" height="16" rx="3" fill="'+color+'"/><text x="'+(x+8)+'" y="'+(pos[1]+4)+'" font-size="10.5" font-weight="750" text-anchor="middle" fill="#fff">'+letter+'</text>')});
   }
   for(const label of lengthLabels){
    const w=Math.max(47,label.text.length*6+8),candidates=[[0,0],[0,-17],[0,17],[-24,0],[24,0],[-24,-17],[24,17]];
@@ -94,27 +108,39 @@
  }
  function render(rows,activity,wind,options={}){
   const code=String(options.icao||'');
-  const st=activityState(activity,options.now??Date.now()),active=new Set(st.recent?st.active:[]);
+  const st=activityState(activity,options.now??Date.now());
+  const sets=Object.fromEntries(['active','arrival','departure'].map(k=>[k,new Set(st.recent?st[k]:[])]));
   const valid=Array.isArray(rows)?rows.filter(r=>r&&validNum(r.length_m)&&r.length_m>0):[];
   const known=new Set(valid.filter(r=>!r.closed).flatMap(r=>[runwayCode(r.a),runwayCode(r.b)]));
-  const matched=st.active.filter(x=>known.has(x));
+  const listed=[...new Set([...st.active,...st.arrival,...st.departure])];
+  const matched=listed.filter(x=>known.has(x));
   const isActive=st.recent&&matched.length>0;
   let meta='SayIntentions : configuration non disponible.';
-  if(st.active.length&&st.recent)meta=isActive?'SayIntentions : piste'+(matched.length>1?'s':'')+' active'+(matched.length>1?'s':'')+' '+matched.join(', ')+(st.active.some(x=>!known.has(x))?' · certains seuils ne correspondent pas à la base.':''):'SayIntentions : '+st.active.join(', ')+' non reconnue dans la base des pistes.';
-  else if(st.active.length)meta='Dernière configuration SayIntentions : '+st.active.join(', ')+' (ancienne, non surlignée).';
+  if(listed.length&&st.recent){
+   const lines=[];
+   if(st.arrival.length)lines.push('Arrivée : '+st.arrival.join(', '));
+   if(st.departure.length)lines.push('Départ : '+st.departure.join(', '));
+   const other=st.active.filter(x=>!st.arrival.includes(x)&&!st.departure.includes(x));
+   if(other.length)lines.push('Active (rôle non précisé) : '+other.join(', '));
+   meta='SayIntentions : '+lines.join(' · ')+(listed.some(x=>!known.has(x))?' · '+(isActive?'certains seuils ne correspondent pas à la base.':'configuration non reconnue dans la base des pistes.'):'');
+  }
+  else if(listed.length)meta='Dernière configuration SayIntentions : '+listed.join(', ')+' (ancienne, non surlignée).';
   else if(st.recent)meta='SayIntentions : aucune piste active renseignée.';
   const date=Number.isFinite(st.time)?' · relevé '+new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(st.time))+' UTC':'';
-  const refresh='<a class="wx-runway-refresh" href="https://github.com/Matthisfr/journal-msfs/actions/workflows/sayintentions-runways.yml" target="_blank" rel="noopener noreferrer">↻ Actualiser la configuration SayIntentions</a>';
+  const refresh='<a class="wx-runway-refresh" href="https://github.com/Matthisfr/journal-msfs/actions/workflows/sayintentions-runways.yml" target="_blank" rel="noopener noreferrer">↻ Actualiser l’ATIS et les pistes SayIntentions</a>';
+  const legend='<div class="wx-runway-legend"><span><b class="wx-runway-chip-arr">A</b> Arrivée</span><span><b class="wx-runway-chip-dep">D</b> Départ</span><span><i class="wx-runway-chip-active"></i> Active, rôle non précisé</span></div>';
+  const bulletin=typeof activity?.atis==='string'&&activity.atis.trim()?activity.atis.trim():'';
+  const atis='<div class="wx-atis"><h4>ATIS SayIntentions</h4>'+(bulletin?'<p class="wx-atis-date'+(!st.recent?' wx-atis-stale':'')+'">'+esc((st.recent?'Dernier bulletin récupéré':'Bulletin ancien — à actualiser')+date)+'</p><pre class="wx-atis-text">'+esc(bulletin)+'</pre>':'<p class="wx-runway-note">Pas de bulletin ATIS SayIntentions disponible.</p>')+'</div>';
   const parts=valid.map(r=>{
    const codes=[r.a,r.b].filter(Boolean).join(' / '),width=validNum(r.width_m)?' × '+fmt(r.width_m):'';
    const rows=['a','b'].filter(e=>r[e]).map(e=>{
-    const hc=components(wind,heading(r,e)),on=!r.closed&&active.has(runwayCode(r[e]));
+    const hc=components(wind,heading(r,e)),role=r.closed?{}:rolesFor(r[e],sets),label=roleLabel(role),cls=role.arrival&&role.departure?'both':role.arrival?'arrival':role.departure?'departure':role.active?'active':'';
     const direction=hc?(hc.head<0?'Arrière '+fmt(-hc.head):'Face '+fmt(hc.head))+' kt · travers '+fmt(Math.abs(hc.cross))+' kt'+(hc.cross===0?'':hc.cross>0?' D':' G'):'Composantes non calculables';
-    return '<div class="wx-runway-end'+(on?' wx-runway-end-active':'')+'"><strong>'+esc(r[e])+(on?' · ACTIVE':'')+'</strong><span>'+esc(direction)+'</span></div>';
+    return '<div class="wx-runway-end'+(cls?' wx-runway-end-'+cls:'')+'"><strong>'+esc(r[e])+(label?' · '+label:'')+'</strong><span>'+esc(direction)+'</span></div>';
    }).join('');
    return '<div class="wx-runway-row"><div class="wx-runway-row-head"><strong>'+esc(codes)+(r.closed?' · FERMÉE':'')+'</strong><span>'+fmt(r.length_m)+width+' m</span></div>'+rows+'</div>';
   }).join('');
-  return '<section class="wx-runways"><h4>Vue de dessus — pistes et vent</h4><div class="wx-runway-status'+(isActive?' wx-runway-status-active':'')+'">'+esc(meta+date)+'</div><div class="wx-runway-wind">💨 '+esc(windText(wind,options.approximate))+'</div>'+(valid.length?draw(valid,wind,active)+parts:'<p class="wx-runway-note">Aucune piste renseignée dans la base OurAirports.</p>')+'<p class="wx-runway-note">Source : OurAirports. Caps vrais, dimensions en mètres ; largeur graphique agrandie pour la lisibilité. Composantes indicatives, pour simulation. '+(options.approximate?'Vent issu de la station voisine. ':'')+'Piste active ≠ ensemble des pistes ouvertes.</p>'+refresh+'<small class="wx-runway-note">Dans GitHub, lancer le workflow avec le code '+esc(code)+'. Les données publiées seront chargées automatiquement.</small></section>';
+  return '<section class="wx-runways"><h4>Vue de dessus — pistes et vent</h4><div class="wx-runway-status'+(isActive?' wx-runway-status-active':'')+'">'+esc(meta+date)+'</div><div class="wx-runway-wind">💨 '+esc(windText(wind,options.approximate))+'</div>'+(valid.length?draw(valid,wind,sets)+legend+atis+parts:'<p class="wx-runway-note">Aucune piste renseignée dans la base OurAirports.</p>'+atis)+'<p class="wx-runway-note">Source : OurAirports. Caps vrais, dimensions en mètres ; largeur graphique agrandie pour la lisibilité. Composantes indicatives, pour simulation. '+(options.approximate?'Vent issu de la station voisine. ':'')+'Rôles A/D : seulement ceux explicitement annoncés dans l’ATIS. Piste active ≠ ensemble des pistes ouvertes.</p>'+refresh+'<small class="wx-runway-note">Dans GitHub, lancer le workflow avec le code '+esc(code)+'. Les données publiées seront chargées automatiquement.</small></section>';
  }
  return {runwayCode,bearing,heading,components,activityState,projection,render};
 });

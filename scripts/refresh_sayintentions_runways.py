@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read only airport active-runway metadata; never publish credentials or pilot telemetry."""
+"""Read airport-level ATIS and runway metadata; never publish credentials or pilot telemetry."""
 from __future__ import annotations
 import argparse, datetime as dt, json, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
 
@@ -24,6 +24,69 @@ def extract_active(value):
         values=[]
     # Only the explicit active_runway field is accepted; never infer from wind/ATIS.
     return list(dict.fromkeys(r for v in values if (r:=normalize_runway(v))))
+
+# Match only explicitly labelled arrival/departure runway designators.
+# ATIS may be plain aviation text or a speech rendering of the same bulletin.
+DIGITS={'ZERO':'0','OH':'0','ONE':'1','TWO':'2','THREE':'3','TREE':'3','FOUR':'4','FIFE':'5','FIVE':'5','SIX':'6','SEVEN':'7','EIGHT':'8','NINE':'9','NINER':'9'}
+WORDNUM=r'(?:'+ '|'.join(DIGITS)+r')'
+DESIGNATOR=r'(?:[0-9]{1,2}|'+WORDNUM+r'(?:\s+'+WORDNUM+r')?)(?:\s*(?:LEFT|RIGHT|CENTRE|CENTER|[LRC]))?(?![A-Z0-9])'
+DESIGNATORS=DESIGNATOR+r'(?:\s*(?:,\s*(?:AND\s+)?|/|\bAND\b|&)\s*'+DESIGNATOR+r')*'
+RWY=r'(?:RUNWAYS?|RWYS?)'
+ARR=r'(?:ARRIV(?:ALS?|ING)|ARRS?|LAND(?:INGS?|ING)?)'
+DEP=r'(?:DEPART(?:URES?|ING)|DEPS?|TAKE[ -]?OFFS?)'
+JOIN=r'(?:\s*(?:AND|/)\s*)'
+ROLE=r'(?:'+ARR+JOIN+DEP+'|'+DEP+JOIN+ARR+'|'+ARR+'|'+DEP+')'
+def text_runways(value):
+    out=[]
+    for match in re.finditer(DESIGNATOR,value):
+        token=match.group().strip()
+        for word,digit in DIGITS.items():
+            token=re.sub(r'\b'+word+r'\b',digit,token)
+        for word,letter in [('LEFT','L'),('RIGHT','R'),('CENTRE','C'),('CENTER','C')]:
+            token=re.sub(r'\b'+word+r'\b',letter,token)
+        r=normalize_runway(re.sub(r'\s+','',token))
+        if r and r not in out: out.append(r)
+    return out
+
+def extract_roles(atis):
+    roles={'arrival':[], 'departure':[]}
+    if not atis: return roles
+    # Keep clause context: no role inferred from a generic active runway, approach
+    # type, wind, taxiway numbers or an explicitly closed/unavailable runway.
+    text=atis.upper().replace('–','-').replace('—','-')
+    patterns=[
+        rf'(?P<role>{ROLE})(?:\s+AIRCRAFT)?\s*(?:(?:ARE|IS|USE|USING|ON)\s+)*{RWY}\s*(?:(?:IS|ARE|IN USE)\s*)?[:=]?\s*(?P<rwys>{DESIGNATORS})',
+        rf'{RWY}\s*[:=]?\s*(?P<rwys>{DESIGNATORS})\s*(?:FOR|IN USE FOR|USED FOR|AVAILABLE FOR)\s+(?P<role>{ROLE})',
+        rf'(?:^|[;,])\s*(?P<role>{ROLE})\s*[:=]\s*(?:{RWY}\s+)?(?P<rwys>{DESIGNATORS})',
+    ]
+    for clause in re.split(r'[.;\n]+',text):
+        if re.search(r'\b(?:CLOSED|CLSD|UNAVAILABLE|NOT IN USE|NOT AVAILABLE|EXPECT|EXPECTED|PLANNED|NOTAM)\b',clause): continue
+        for pattern in patterns:
+            for m in re.finditer(pattern,clause):
+                role=m.group('role')
+                for target,word in [('arrival',ARR),('departure',DEP)]:
+                    if re.search(word,role):
+                        for runway in text_runways(m.group('rwys')):
+                            if runway not in roles[target]: roles[target].append(runway)
+    return roles
+
+def clean_atis(value, secrets):
+    if not isinstance(value,str): return ''
+    value=value.strip()
+    # Do not publish arbitrary response objects, credentials or URLs.
+    if not value or len(value)>6000 or any(s and s in value for s in secrets) or re.search(r'https?://|\b(?:api[_ -]?key|developer[_ -]?key|authorization)\s*[:=]',value,re.I): return ''
+    return ''.join(c for c in value if c in '\n\r\t' or ord(c)>=32)
+
+def airport_metadata(item, secrets):
+    atis=clean_atis(item.get('atis'),secrets)
+    cpdlc=clean_atis(item.get('atis_cpdlc'),secrets)
+    # Prefer the concise D-ATIS, but use the spoken text if it adds clear roles.
+    first,second=extract_roles(cpdlc),extract_roles(atis)
+    roles={}
+    for role in ('arrival','departure'):
+        a,b=first[role],second[role]
+        roles[role]=a if a and not b else b if b and not a else a if set(a)==set(b) else []
+    return {'active':extract_active(item.get('active_runway')),**roles,'atis':cpdlc or atis}
 
 def request_batch(codes,api_key,developer_key):
     params=urllib.parse.urlencode({'api_key':api_key,'icao':','.join(codes)})
@@ -50,9 +113,9 @@ def collect(codes,api_key,developer_key,requester=request_batch,now=None,delay=.
         for item in records:
             if not isinstance(item,dict): continue
             code=str(item.get('airport') or '').strip().upper()
-            if code in batch: found[code]=extract_active(item.get('active_runway'))
+            if code in batch: found[code]=airport_metadata(item,(api_key,developer_key))
         for code in batch:
-            result[code]={'active':found.get(code,[]),'checked_at':stamp,'state':'ok' if code in found else 'unavailable'}
+            result[code]={**found.get(code,{'active':[],'arrival':[],'departure':[],'atis':''}),'checked_at':stamp,'state':'ok' if code in found else 'unavailable'}
         if offset+BATCH<len(codes): time.sleep(delay)
     return result
 
@@ -88,6 +151,6 @@ def main():
     tmp=output.with_suffix('.tmp')
     tmp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
     tmp.replace(output)
-    print(f'SayIntentions : {len(updated)} aéroports vérifiés, {sum(bool(v["active"]) for v in updated.values())} avec piste active.')
+    print(f'SayIntentions : {len(updated)} aéroports vérifiés, {sum(bool(v["active"]) for v in updated.values())} avec piste active, {sum(bool(v["atis"]) for v in updated.values())} avec ATIS, {sum(bool(v["arrival"] or v["departure"]) for v in updated.values())} avec rôle explicite.')
     return 0
 if __name__=='__main__': raise SystemExit(main())
