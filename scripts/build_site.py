@@ -269,7 +269,8 @@ def build_news(status, editorial, manifest):
             category + ' · ' + date + '</small><strong>' + title +
             '</strong><a href="' + url + '" target="_blank" rel="noopener noreferrer">Source officielle ↗</a></div></div></article>'
         )
-    return "\n".join(cards), "\n".join(homes[:6])
+    empty = '<p class="news-empty">Aucune actualité officielle disponible pour les sept derniers jours.</p>'
+    return "\n".join(cards) or empty, "\n".join(homes[:6]) or empty
 
 def render_watch(watch):
     rows = watch.get("sources", [])
@@ -566,7 +567,9 @@ fetch('airport_coordinates.json').then(r => {if(!r.ok)throw new Error('Coordonn�
     (PUBLIC / "airports.html").write_text(independent, encoding="utf-8")
     assert index.count("<tr>") >= len(airports), "Lignes statiques manquantes"
     assert "id=\"home-updated\">Le " in index, "Horodatage accueil absent"
-    assert index.count('class="news-card') >= 4, "Actualités officielles manquantes"
+    assert '<div id="news-container" class="news-grid">' + cards + '</div>' in index, "Bloc actualités manquant"
+    if index.count('class="news-card') < 4:
+        print("AVERTISSEMENT : moins de quatre actualités officielles récentes ; publication des autres données maintenue.")
     assert index.count('class="watch-source"') >= 30, "Surveillance des sources manquante"
     assert 'id="airport-update-digest"' in index, "Bilan des mises à jour de scènes absent"
     assert 'class="airport-update-digest"' in independent, "Bilan de secours absent"
