@@ -198,3 +198,24 @@ test('Orage voisin : symbole séparé ; CB seul ou tendance prévue sans éclair
  assert.match(css,/\.wx-icons-paused \.wx-profile-bolt\{animation:none/);
  assert.match(css,/prefers-reduced-motion:reduce\)\{\.wx-profile-bolt\{animation:none/);
 });
+test('Six paramètres au-dessus du profil météo : WIND, VIS, TEMP, DP, QNH et TRL',()=>{
+ const raw='PARIS-ORLY ARPT, INFO HOTEL. 1000Z. WIND 240 AT 11 GUSTING 20. VIS 10 KM. SCT AT 3000. TEMP 7, DP 3. QNH 1004. TRL 70. ADVS ON INITIAL CTC YOU HAVE INFO HOTEL.';
+ const parsed=p.parseAtis(raw);
+ assert.equal(parsed.trl,70);
+ const html=p.renderParsed(parsed,{sourceLabel:'ATIS SayIntentions'});
+ assert.match(html,/WIND · Vent<\/span><strong>240° à 11 kt · rafales 20 kt/);
+ assert.match(html,/VIS · Visibilité<\/span><strong>10 km/);
+ assert.match(html,/TEMP · Température<\/span><strong>7 °C/);
+ assert.match(html,/DP · Point de rosée<\/span><strong>3 °C/);
+ assert.match(html,/QNH · Pression<\/span><strong>1004 hPa/);
+ assert.match(html,/TRL · Niveau de transition<\/span><strong>FL070/);
+ assert.ok(html.indexOf('wx-profile-values')<html.indexOf('wx-profile-graphic'));
+ assert.equal(p.parseAtis(raw.replace('TRL 70','TRANSITION LEVEL FL 090')).trl,90);
+ assert.equal(p.parseAtis(raw.replace('TRL 70','TRL 0')).trl,null);
+ assert.equal(p.parseAtis(raw.replace('TRL 70. ','')).trl,null);
+ const metar=p.render('METAR LFPO 311000Z VRB05KT CAVOK M02/M04 Q1014',{sourceLabel:'METAR'});
+ assert.match(metar,/TEMP · Température<\/span><strong>-2 °C/);
+ assert.match(metar,/DP · Point de rosée<\/span><strong>-4 °C/);
+ assert.match(metar,/TRL · Niveau de transition<\/span><strong>Non fourni par le METAR/);
+ assert.doesNotMatch(metar,/FL070/);
+});

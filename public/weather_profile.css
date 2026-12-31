@@ -14,11 +14,13 @@
 .wx-profile-cloud-label{font-size:10px;font-weight:600}
 .wx-profile-empty{font:11.5px system-ui,sans-serif;fill:#375d78}
 .wx-popup .wx-profile-note{font-size:11px;color:#526b7c;line-height:1.4;margin:5px 0 10px}
-.wx-popup .wx-profile-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;margin:8px 0}
-.wx-popup .wx-profile-values div{padding:0;min-width:0;font:12px/1.35 system-ui}
+.wx-popup .wx-profile-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:8px 0 10px;background:#d5e2eb;border:1px solid #d5e2eb;border-radius:8px;overflow:hidden}
+.wx-popup .wx-profile-values div{padding:8px 10px;background:#f4f8fb;min-width:0;font:12px/1.35 system-ui}
 .wx-popup .wx-profile-values span,.wx-popup .wx-profile-values strong{display:block;overflow-wrap:anywhere}
-.wx-popup .wx-profile-values span{color:#496478}
-.wx-popup .wx-profile-values strong{color:#1a3b54;font-size:12px;font-weight:700}
+.wx-popup .wx-profile-values span{font-size:11px;font-weight:600;color:#496478}
+.wx-popup .wx-profile-values strong{color:#1a3b54;font-size:14px;font-weight:750;margin-top:3px;font-variant-numeric:tabular-nums}
+.wx-popup .wx-airport-weather-column .wx-profile-values{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:480px){.wx-popup .wx-airport-weather-column .wx-profile-values{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wx-popup .wx-profile-phenomena{display:flex;flex-wrap:wrap;gap:5px 8px;padding:5px 2px 0}
 .wx-popup .wx-profile-phenomenon{font-size:11px;font-weight:650;color:#15557e}
 .wx-profile-rain,.wx-profile-snow{animation:wx-profile-fall 1.8s linear infinite}
