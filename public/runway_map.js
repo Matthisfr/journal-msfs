@@ -133,7 +133,7 @@
  function render(rows,activity,wind,options={}){
   const code=String(options.icao||'');
   const st=activityState(activity,options.now??Date.now());
-  const sets=Object.fromEntries(['active','arrival','departure'].map(k=>[k,new Set(st.recent?st[k]:[])]));
+  const sets=Object.fromEntries(['active','arrival','departure'].map(k=>[k,new Set(st[k])]));
   const valid=Array.isArray(rows)?rows.filter(r=>r&&validNum(r.length_m)&&r.length_m>0):[];
   const known=new Set(valid.filter(r=>!r.closed).flatMap(r=>[runwayCode(r.a),runwayCode(r.b)]));
   const listed=[...new Set([...st.active,...st.arrival,...st.departure])];
@@ -148,7 +148,7 @@
    if(other.length)lines.push('Active (rôle non précisé) : '+other.join(', '));
    meta='SayIntentions : '+lines.join(' · ')+(listed.some(x=>!known.has(x))?' · '+(isActive?'certains seuils ne correspondent pas à la base.':'configuration non reconnue dans la base des pistes.'):'');
   }
-  else if(listed.length)meta='Dernière configuration SayIntentions : '+listed.join(', ')+' (ancienne, non surlignée).';
+  else if(listed.length)meta='Dernière configuration SayIntentions (ancienne, non confirmée) : '+[st.arrival.length?'Arrivée : '+st.arrival.join(', '):'',st.departure.length?'Départ : '+st.departure.join(', '):'',st.active.length?'Active : '+st.active.join(', '):''].filter(Boolean).join(' · ')+'.';
   else if(st.recent)meta='SayIntentions : aucune piste active renseignée.';
   const date=activityDate(st);
   const legend='<div class="wx-runway-legend"><span><b class="wx-runway-chip-arr">A</b> Arrivée</span><span><b class="wx-runway-chip-dep">D</b> Départ</span><span><i class="wx-runway-chip-active"></i> Active, rôle non précisé</span></div>';
@@ -162,7 +162,7 @@
    }).join('');
    return '<div class="wx-runway-row"><div class="wx-runway-row-head"><strong>'+esc(codes)+(r.closed?' · FERMÉE':'')+'</strong><span>'+fmt(r.length_m)+width+' m</span></div>'+rows+'</div>';
   }).join('');
-  return '<section class="wx-runways"><h4>Vue de dessus — pistes et vent</h4><div class="wx-runway-status'+(isActive?' wx-runway-status-active':'')+'">'+esc(meta+date)+'</div><div class="wx-runway-wind">💨 '+(options.windSource?esc('Vent · '+options.windSource)+' : ':'')+esc(windText(wind,options.approximate))+'</div>'+(valid.length?draw(valid,wind,sets)+legend+atis+parts:'<p class="wx-runway-note">Aucune piste renseignée dans la base OurAirports.</p>'+atis)+'<p class="wx-runway-note">Source : OurAirports. Caps vrais, dimensions en mètres ; largeur graphique agrandie pour la lisibilité. Composantes indicatives, pour simulation. '+(options.windSource==='ATIS SayIntentions'?'La référence du vent ATIS peut différer des caps vrais. ':'')+(options.approximate?'Vent issu de la station voisine. ':'')+'Rôles A/D : seulement ceux explicitement annoncés dans l’ATIS. Piste active ≠ ensemble des pistes ouvertes.</p>'+'</section>';
+  return '<section class="wx-runways"><h4>Vue de dessus — pistes et vent</h4><div class="wx-runway-status'+(isActive?' wx-runway-status-active':'')+'">'+esc(meta+date)+'</div><div class="wx-runway-wind">💨 '+(options.windSource?esc('Vent · '+options.windSource)+' : ':'')+esc(windText(wind,options.approximate))+'</div>'+(valid.length?draw(valid,wind,sets)+legend+atis+parts:'<p class="wx-runway-note">Aucune piste renseignée dans la base OurAirports.</p>'+atis)+'<p class="wx-runway-note">Source : OurAirports. Caps vrais, dimensions en mètres ; largeur graphique agrandie pour la lisibilité. Composantes indicatives, pour simulation. '+(options.windSource==='ATIS SayIntentions'?'La référence du vent ATIS peut différer des caps vrais. ':'')+(options.approximate?'Vent issu de la station voisine. ':'')+'Rôles A/D : seulement ceux explicitement annoncés dans l’ATIS. Si le bulletin est ancien, le dessin représente la dernière configuration connue, non confirmée. Piste active ≠ ensemble des pistes ouvertes.</p>'+'</section>';
  }
  return {runwayCode,bearing,heading,components,activityState,projection,renderAtis,render};
 });
