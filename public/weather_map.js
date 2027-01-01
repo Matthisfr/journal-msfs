@@ -458,7 +458,7 @@ function weatherSourceControls(item,selection){
  const label=selection.source==='atis'?'ATIS SayIntentions':selection.source==='metar'?'METAR'+(selection.station?' · '+selection.station:'')+(item.report?.manual_source?' · '+item.report.manual_source:''):'Indisponible';
  const stamp=Number.isFinite(selection.observedAt)?' · '+new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(selection.observedAt))+' UTC':'';
  const buttons=[['atis','ATIS SayIntentions'],['metar','METAR']].map(([value,name])=>'<button type="button" data-wx-weather-source="'+value+'" data-wx-source-airport="'+safe(item.icao)+'" aria-pressed="'+(selection.source===value)+'">'+name+'</button>').join('');
- return '<div class="wx-source-switch"><div class="wx-source-buttons" role="group" aria-label="Source des dessins météo">'+buttons+'</div><div class="wx-source-current"><strong>Source des dessins : </strong>'+safe(label+stamp)+(selection.old?' · bulletin ancien':'')+(selection.reason?'<span> · '+safe(selection.reason)+'</span>':'')+'</div></div>';
+ return '<div class="wx-source-switch"><div class="wx-source-buttons" role="group" aria-label="Source des dessins météo">'+buttons+'</div><div class="wx-source-current"><strong>Source des dessins : </strong>'+'<span style="font-weight:600;color:'+(Number.isFinite(selection.observedAt)?Date.now()-selection.observedAt<=3600000?'#167044':Date.now()-selection.observedAt<=7200000?'#9a5700':'#b42318':'#526c7c')+'">'+safe(label+stamp)+'</span>'+(selection.old?' · bulletin ancien':'')+(selection.reason?'<span> · '+safe(selection.reason)+'</span>':'')+'</div></div>';
 }
 function radioSection(code){
  const bulletin=String(activityFor(code)?.atis||'');
