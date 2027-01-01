@@ -65,5 +65,58 @@
   if(kind==='precip')return p?.snow?'🌨️':'🌧️';
   return '';
  }
- return {windGeometry,label,render};
+
+ // Route-relative components use true ground track, not aircraft heading.
+ function trueBearing(a,b){
+  const lat1=numeric(a?.lat),lon1=numeric(a?.lon),lat2=numeric(b?.lat),lon2=numeric(b?.lon);
+  if([lat1,lon1,lat2,lon2].some(v=>v===null)||Math.abs(lat1)>90||Math.abs(lat2)>90)return null;
+  const r=Math.PI/180,phi1=lat1*r,phi2=lat2*r,dl=(lon2-lon1)*r;
+  const y=Math.sin(dl)*Math.cos(phi2),x=Math.cos(phi1)*Math.sin(phi2)-Math.sin(phi1)*Math.cos(phi2)*Math.cos(dl);
+  if(Math.hypot(x,y)<1e-8)return null;
+  return deg(Math.atan2(y,x)/r);
+ }
+ function trackAt(route,i){
+  const q=route?.[i];if(!q)return null;
+  for(let j=i+1;j<route.length;j++){const v=trueBearing(q,route[j]);if(v!==null)return v}
+  // At the arrival use the incoming track (final great-circle bearing).
+  for(let j=i-1;j>=0;j--){const v=trueBearing(q,route[j]);if(v!==null)return deg(v+180)}
+  return null;
+ }
+ function relativeWind(p){
+  const w=windGeometry(p),track=numeric(p?.trackTrue);
+  if(!w)return null;
+  if(w.speed===0)return {long:0,cross:0,track};
+  if(track===null||w.from===null)return null;
+  const a=(w.from-track)*Math.PI/180;
+  const long=-w.speed*Math.cos(a),cross=w.speed*Math.sin(a);
+  return {long:Math.abs(long)<1e-8?0:long,cross:Math.abs(cross)<1e-8?0:cross,track:deg(track)};
+ }
+ const signed=n=>Math.round(Math.abs(n))===0?'0':(n>0?'+':'−')+Math.round(Math.abs(n));
+ function crossLabel(c){return Math.round(Math.abs(c))===0?'—':(c>0?'D':'G')+' '+Math.round(Math.abs(c))+' kt'}
+ function relativeLabel(p){
+  const v=relativeWind(p);
+  if(!v)return label('winds',p)+' · Composantes indisponibles';
+  if(!v.long&&!v.cross)return 'Vent calme';
+  return label('winds',p)+' · Route vraie '+(v.track===null?'—':Math.round(v.track)%360+'°')+' · '+signed(v.long)+' kt longitudinal (− face, + arrière) · '+(Math.round(Math.abs(v.cross))?Math.round(Math.abs(v.cross))+' kt de travers depuis la '+(v.cross>0?'droite':'gauche'):'sans composante traversière significative');
+ }
+ function profileWind(p){
+  const v=relativeWind(p),w=windGeometry(p);
+  if(!v)return '<span class="efb-relative-wind efb-relative-unknown"><span class="efb-relative-neutral">—</span><span class="efb-relative-long">N/D</span></span>';
+  const magnitude=Math.abs(v.long),cross=Math.abs(v.cross),isLong=Math.round(magnitude)>0;
+  let art='',color='#72cfff',kind='cross';
+  if(isLong){
+   kind=v.long>0?'tail':'head';color=v.long>0?'#62dfa4':'#ff9198';
+   const len=clamp(10+magnitude*.42,10,57),duration=clamp(2.5-magnitude*.014,.75,2.4).toFixed(2);
+   art=[[-7,.7,-.35],[0,1,0],[7,.78,-.65]].map(([y,f,delay],i)=>{
+    const x0=-len*f/2,x1=len*f/2,d='M'+x0.toFixed(2)+' '+y+' L'+x1.toFixed(2)+' '+y;
+    return '<path d="'+d+'" stroke="'+color+'" stroke-opacity=".27" stroke-width="2" fill="none" stroke-linecap="round"/><path class="efb-wind-trace" pathLength="100" d="'+d+'" stroke="'+color+'" stroke-width="'+(i===1?2.8:1.9)+'" stroke-linecap="round" fill="none" style="--wx-duration:'+duration+'s;--wx-delay:'+delay+'s"/>'+(i===1?'<path d="M'+(x1-4).toFixed(2)+' -3.4 L'+x1.toFixed(2)+' 0 L'+(x1-4).toFixed(2)+' 3.4" stroke="'+color+'" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>':'');
+   }).join('');
+   art='<g transform="translate(36 14)'+(v.long<0?' rotate(180)':'')+'">'+art+'</g>';
+  } else if(Math.round(cross)>0){
+   // Perpendicular to the profile plane: dot or cross, with explicit FROM side below.
+   art='<circle cx="36" cy="14" r="8" fill="none" stroke="'+color+'" stroke-width="1.7"/>'+(v.cross>0?'<path d="M33 11 L39 17 M39 11 L33 17" stroke="'+color+'" stroke-width="2" stroke-linecap="round"/>':'<circle cx="36" cy="14" r="3" fill="'+color+'"/>');
+  } else {kind='calm';art='<circle cx="36" cy="14" r="4" fill="none" stroke="#a8bdc9" stroke-width="1.5"/>'}
+  return '<span class="efb-relative-wind efb-relative-'+kind+'" data-longitudinal="'+v.long.toFixed(2)+'" data-crosswind="'+v.cross.toFixed(2)+'"><svg viewBox="0 0 72 28" class="efb-relative-art" aria-hidden="true">'+art+'</svg><span class="efb-relative-long">'+(w.speed===0?'Calme':signed(v.long)+' kt')+'</span>'+(Math.round(cross)>0?'<span class="efb-relative-cross">'+crossLabel(v.cross)+'</span>':'')+'</span>';
+ }
+ return {windGeometry,label,render,trueBearing,trackAt,relativeWind,relativeLabel,profileWind};
 });
