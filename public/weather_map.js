@@ -886,27 +886,37 @@ document.addEventListener('DOMContentLoaded',()=>{if(location.hash==='#meteo')se
 const efbLayers=new Map();let efbRadar=null;
 let routeWxGroup=null,routeWxPoints=[],routeWxMap=null;
 // All dimensions match the CSS box exactly; coordinates are in screen pixels.
+// Tightly pack individual symbols and values without empty grid cells.
+function routeWxRows(kinds){
+ const sizes={clouds:[40,40],winds:[70,42],precip:[23,23],storms:[23,23],temp:[54,24],humidity:[52,24],cold:[26,24]};
+ const large=kinds.filter(k=>k==='clouds'||k==='winds'),small=kinds.filter(k=>k!=='clouds'&&k!=='winds');
+ const gap=3,limit=136,rows=[];
+ for(const items of [large,small]){
+  let row=null;
+  for(const kind of items){
+   const [w,h]=sizes[kind]||[24,24];
+   if(!row||row.w+gap+w>limit){row={cells:[],w:0,h:0};rows.push(row)}
+   row.w+=(row.cells.length?gap:0)+w;row.h=Math.max(row.h,h);
+   row.cells.push({kind,w,h});
+  }
+ }
+ return {rows,w:Math.max(1,...rows.map(r=>r.w)),h:rows.reduce((s,r)=>s+r.h,0)+Math.max(0,rows.length-1)*gap};
+}
 function routeWxLayout(points,size){
- const graphicKinds=new Set(['clouds','winds','precip','storms']);
  const active=points.filter(p=>p.x>=0&&p.x<=size.x&&p.y>=0&&p.y<=size.y);
- const overlap=(a,b,gap=5)=>a.x<b.x+b.w+gap&&a.x+a.w+gap>b.x&&a.y<b.y+b.h+gap&&a.y+a.h+gap>b.y;
- // Reserve actual route points (including compact fallback markers) before placing cards.
- const obstacles=active.map(p=>({x:p.x-12,y:p.y-12,w:24,h:24}));
+ const overlap=(a,b,gap=3)=>a.x<b.x+b.w+gap&&a.x+a.w+gap>b.x&&a.y<b.y+b.h+gap&&a.y+a.h+gap>b.y;
  const boxes=[],compact=[];
  for(const p of active){
-  const graphics=p.kinds.filter(k=>graphicKinds.has(k)),readings=p.kinds.filter(k=>!graphicKinds.has(k));
-  const cols=Math.min(2,Math.max(1,graphics.length,readings.length)),w=cols===2?166:90;
-  const gRows=Math.ceil(graphics.length/cols),rRows=Math.ceil(readings.length/cols);
-  const h=12+gRows*58+rRows*28+Math.max(0,gRows+rRows-1)*4;
-  const x=p.x,y=p.y;
-  // Prefer below/right then alternate sides and rows as the map gets denser.
-  const positions=[17,36,64,96].flatMap(gap=>[[x+gap,y+gap],[x-gap-w,y+gap],[x+gap,y-gap-h],[x-gap-w,y-gap-h],[x-w/2,y+gap],[x-w/2,y-gap-h],[x+gap,y-h/2],[x-gap-w,y-h/2]]);
+  const {rows,w,h}=routeWxRows(p.kinds),x=p.x,y=p.y;
+  // Start directly alongside the waypoint, not diagonally far away.
+  // Never send weather far across the map merely to fit a larger label.
+  const positions=[9,16,25,36].flatMap(gap=>[[x+gap,y-h/2],[x-gap-w,y-h/2],[x-w/2,y+gap],[x-w/2,y-gap-h],[x+gap,y+gap],[x-gap-w,y+gap],[x+gap,y-gap-h],[x-gap-w,y-gap-h]]);
   let placed=null;
   for(const [left,top] of positions){
    const b={x:left,y:top,w,h};
-   if(b.x<6||b.y<6||b.x+w>size.x-6||b.y+h>size.y-19)continue;
-   if(obstacles.some(o=>overlap(o,b,3))||boxes.some(o=>overlap(o,b,7)))continue;
-   placed={...b,p,cols,graphics,readings};break;
+   if(b.x<5||b.y<5||b.x+w>size.x-5||b.y+h>size.y-19)continue;
+   if(active.some(q=>q!==p&&overlap({x:q.x-12,y:q.y-12,w:24,h:24},b,3))||boxes.some(o=>overlap(o,b,6)))continue;
+   placed={...b,p,rows};break;
   }
   if(placed)boxes.push(placed);
   else {
@@ -928,13 +938,13 @@ function redrawRouteWeather(){
  const icons=window.MSFSFlightWeatherIcons;if(!icons)return;
  const projected=routeWxPoints.map(p=>{const q=map.latLngToContainerPoint([+p.lat,+p.lon]);return {...p,x:q.x,y:q.y}});
  const {boxes,compact}=routeWxLayout(projected,map.getSize());
- const groupHtml=(kinds,p,cols,reading)=>kinds.length?'<div class="efb-route-wx-grid '+(reading?'efb-route-wx-readings':'efb-route-wx-graphics')+'" style="--wx-cols:'+cols+'">'+kinds.map(k=>'<span class="efb-route-wx-cell '+k+'">'+icons.render(k,p)+'</span>').join('')+'</div>':'';
+ const groupHtml=(rows,p)=>rows.map(r=>'<div class="efb-route-wx-row" style="height:'+r.h+'px">'+r.cells.map(c=>'<span class="efb-route-wx-cell '+c.kind+'" style="width:'+c.w+'px;height:'+c.h+'px">'+icons.render(c.kind,p)+'</span>').join('')+'</div>').join('');
  for(const b of boxes){
   const p=b.p,ax=p.x-b.x,ay=p.y-b.y;
   // A fine leader ties the displaced weather panel to its exact sampling point.
   const ex=Math.max(0,Math.min(b.w,ax)),ey=Math.max(0,Math.min(b.h,ay)),len=Math.hypot(ax-ex,ay-ey),angle=Math.atan2(ay-ey,ax-ex)*180/Math.PI;
-  const link=len>36?'<i class="efb-route-wx-leader" style="left:'+ex+'px;top:'+ey+'px;width:'+len+'px;transform:rotate('+angle+'deg)"></i>':'';
-  const content='<div class="efb-route-wx-box">'+groupHtml(b.graphics,p,b.cols,false)+groupHtml(b.readings,p,b.cols,true)+'</div>';
+  const link=len>20?'<i class="efb-route-wx-leader" style="left:'+ex+'px;top:'+ey+'px;width:'+len+'px;transform:rotate('+angle+'deg)"></i>':'';
+  const content='<div class="efb-route-wx-box">'+groupHtml(b.rows,p)+'</div>';
   L.marker([+p.lat,+p.lon],{icon:L.divIcon({className:'efb-route-wx-marker',html:link+content,iconSize:[b.w,b.h],iconAnchor:[ax,ay]}),zIndexOffset:460,keyboard:true,title:p.name||'Point météo'}).bindPopup(routeWxDetails(p),{maxWidth:300,autoPan:false}).addTo(routeWxGroup);
  }
  // If the map is too zoomed out, expose all hidden detail via a compact, tappable marker.

@@ -138,18 +138,17 @@
 .efb-relative-legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px;padding:7px 10px 0;font:600 11px/1.3 system-ui,sans-serif;color:#a8bdc9}
 .efb-relative-legend .efb-relative-cross{font-size:11px}
 
-/* Forecast points on the geographical map: a single panel per point. */
+/* Compact floating weather symbols, positioned immediately next to the sampling point. */
 .efb-route-wx-marker{background:none!important;border:0!important;overflow:visible!important}
-.efb-route-wx-box{position:relative;display:flex;flex-direction:column;gap:4px;width:100%;height:100%;box-sizing:border-box;padding:5px;border:1px solid transparent;background:transparent;color:#eaf6ff;overflow:visible}
-.efb-route-wx-grid{display:grid;grid-template-columns:repeat(var(--wx-cols),minmax(0,1fr));gap:4px;align-items:center}
-.efb-route-wx-graphics{grid-auto-rows:58px}
-.efb-route-wx-readings{grid-auto-rows:28px}
-.efb-route-wx-cell{min-width:0;height:100%;display:flex;align-items:center;justify-content:center;line-height:1;font-size:25px;overflow:hidden}
-.efb-route-wx-cell .efb-wind-glyph{width:100%;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.efb-route-wx-cell .efb-wind-art{height:42px;width:54px;flex-shrink:0;filter:drop-shadow(0 1px 2px #09233766)}
-.efb-route-wx-cell .efb-wind-value{position:static;transform:none;padding:2px 1px;font:650 10px/1.1 system-ui,sans-serif;color:#163d54;background:rgba(241,249,252,.9);white-space:nowrap;box-shadow:0 1px 3px #09233733}
-.efb-route-wx-cell .efb-cloud-art{width:58px;height:55px;filter:drop-shadow(0 1px 2px #09233766)}
-.efb-route-wx-cell .efb-wx-reading{font-size:11px;max-width:100%;padding:4px 3px;box-shadow:none}
+.efb-route-wx-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;height:100%;box-sizing:border-box;padding:0;border:0;background:transparent;color:#eaf6ff;overflow:visible}
+.efb-route-wx-row{display:flex;align-items:center;justify-content:center;gap:3px;flex-shrink:0;white-space:nowrap}
+.efb-route-wx-cell{box-sizing:border-box;min-width:0;flex-shrink:0;display:flex;align-items:center;justify-content:center;line-height:1;font-size:21px;overflow:hidden}
+.efb-route-wx-cell .efb-wind-glyph{width:100%;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.efb-route-wx-cell .efb-wind-art{height:28px;width:40px;flex-shrink:0;filter:drop-shadow(0 1px 2px #09233766)}
+.efb-route-wx-cell .efb-wind-value{position:static;transform:none;padding:1px 2px;font:650 10px/1.1 system-ui,sans-serif;color:#163d54;background:rgba(241,249,252,.9);white-space:nowrap;box-shadow:0 1px 3px #09233733}
+.efb-route-wx-cell .efb-cloud-art{width:40px;height:40px;filter:drop-shadow(0 1px 2px #09233766)}
+.efb-route-wx-cell .efb-wx-reading{box-sizing:border-box;font:650 10px/1.15 system-ui,sans-serif;max-width:100%;padding:3px 3px;box-shadow:0 1px 3px #0003}
+.efb-route-wx-cell .efb-wx-cold{font-size:15px}
 .efb-route-wx-cell.precip{animation:efb-wx-fall 2s linear infinite}
 .efb-route-wx-cell.storms{animation:efb-wx-flash 3.2s ease-in-out infinite}
 .efb-route-wx-leader{position:absolute;height:1px;background:#b1dcef88;transform-origin:0 50%;pointer-events:none}
