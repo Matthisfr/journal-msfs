@@ -127,7 +127,7 @@
   const st=activityState(activity,options.now??Date.now()),date=activityDate(st);
   const refresh='<small class="wx-runway-note">ATIS : collecte automatique chaque heure ; Nice et les aéroports du dernier plan de vol publié toutes les 30 min environ. Le bouton Tout actualiser charge la dernière publication disponible.</small>';
   const bulletin=typeof activity?.atis==='string'&&activity.atis.trim()?activity.atis.trim():'';
-  const atis='<div class="wx-atis"><h4>ATIS SayIntentions</h4>'+(bulletin?'<p class="wx-atis-date'+(!st.recent?' wx-atis-stale':'')+'">'+esc((st.recent?'Dernier bulletin récupéré':'Bulletin ancien — à actualiser')+date)+'</p><pre class="wx-atis-text">'+esc(bulletin)+'</pre>':'<p class="wx-runway-note">Pas de bulletin ATIS SayIntentions disponible.</p>')+'</div>';
+  const atis='<div class="wx-atis"><h4>ATIS SayIntentions</h4>'+(bulletin?'<p class="wx-atis-date'+(!st.recent?' wx-atis-stale':'')+'" style="font-weight:600;color:'+(st.recent?'#167044':Number.isFinite(st.time)&&Date.now()-st.time<4*3600000?'#9a5700':'#b42318')+'">'+esc((st.recent?'Dernier bulletin récupéré':'Bulletin ancien — à actualiser')+date)+'</p><pre class="wx-atis-text">'+esc(bulletin)+'</pre>':'<p class="wx-runway-note">Pas de bulletin ATIS SayIntentions disponible.</p>')+'</div>';
   return atis+(options.liveConfigured?'':refresh);
  }
  function render(rows,activity,wind,options={}){
@@ -158,7 +158,8 @@
    const rows=['a','b'].filter(e=>r[e]).map(e=>{
     const hc=components(wind,heading(r,e)),role=r.closed?{}:rolesFor(r[e],sets),label=roleLabel(role),cls=role.arrival&&role.departure?'both':role.arrival?'arrival':role.departure?'departure':role.active?'active':'';
     const direction=hc?(hc.head<0?'Arrière '+fmt(-hc.head):'Face '+fmt(hc.head))+' kt · travers '+fmt(Math.abs(hc.cross))+' kt'+(hc.cross===0?'':hc.cross>0?' D':' G'):'Composantes non calculables';
-    return '<div class="wx-runway-end'+(cls?' wx-runway-end-'+cls:'')+'"><strong>'+esc(r[e])+(label?' · '+label:'')+'</strong><span>'+esc(direction)+'</span></div>';
+    const graphic=hc&&cls?'<span style="display:inline-flex;gap:8px;align-items:center;color:#17394d;font-weight:600" aria-label="'+esc(direction)+'"><span title="Vent longitudinal">'+(hc.head<0?'↑':'↓')+' '+fmt(Math.abs(hc.head))+' kt</span><span title="Vent traversier">'+(hc.cross>0?'←':hc.cross<0?'→':'↔')+' '+fmt(Math.abs(hc.cross))+' kt</span></span>':'';
+    return '<div class="wx-runway-end'+(cls?' wx-runway-end-'+cls:'')+'"><strong>'+esc(r[e])+(label?' · '+label:'')+'</strong><span>'+esc(direction)+'</span>'+graphic+'</div>';
    }).join('');
    return '<div class="wx-runway-row"><div class="wx-runway-row-head"><strong>'+esc(codes)+(r.closed?' · FERMÉE':'')+'</strong><span>'+fmt(r.length_m)+width+' m</span></div>'+rows+'</div>';
   }).join('');
