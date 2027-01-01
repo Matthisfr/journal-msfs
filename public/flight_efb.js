@@ -23,26 +23,67 @@ const dataLoad=async()=>{if(loaded)return;loaded=true;await Promise.allSettled([
 ]);render();window.MSFSFlightMap?.refreshPopup()};
 function departureDate(){const v=$('efb-departure-time')?.value;return v?new Date(v):new Date()}
 function etaFor(code){const c=context().coordinates||{},f=selected(),t=departureDate().getTime();if(code===origin())return t;if(code===dest()&&point(c[origin()])&&point(c[dest()]))return t+(seconds(f?.block_time)??estimate(c[origin()],c[dest()])*60)*1000;return null}
-const worldTafs={},tafLoads={};
+const worldTafs={},tafLoads={},tafStatuses={};
+const tafPartition=code=>code[0]<='M'?'a-m':'n-z';
 function tafFor(code){const local=met.tafs?.[code],global=worldTafs[code];return global&&(!local||Date.parse(global.issued)>Date.parse(local.issued))?global:local}
-function ensureTAF(code){if(!/^[A-Z0-9]{4}$/.test(code)||(tafFor(code)&&Date.parse(tafFor(code).to)>Date.now()))return;const key=code[0]<='M'?'a-m':'n-z';if(tafLoads[key])return;tafLoads[key]=fetchJson('taf_world_'+key+'.json').then(rows=>{const iso=n=>n?new Date(n*1000).toISOString():null;for(const [id,[raw,i,f,t,segments]] of Object.entries(rows))worldTafs[id]={raw,issued:iso(i),from:iso(f),to:iso(t),segments:segments.map(([a,b,change,becoming,wind_dir,wind_kt,gust_kt,visibility_sm,wx,clouds])=>({from:iso(a),to:iso(b),change,becoming:iso(becoming),wind_dir,wind_kt,gust_kt,visibility_sm,wx,clouds:clouds.map(([cover,base_ft])=>({cover,base_ft}))}))};window.MSFSFlightMap?.refreshAirport(code);window.MSFSFlightMap?.refreshPopup();render()}).catch(()=>{delete tafLoads[key]})}
+function tafStatus(code){return tafStatuses[tafPartition(code)]||'idle'}
+function ensureTAF(code){
+ if(!/^[A-Z0-9]{4}$/.test(code))return;
+ const key=tafPartition(code);if(tafLoads[key])return tafLoads[key];
+ // The local inventory cache can be valid but older than the globally collected bulletin.
+ tafStatuses[key]='loading';
+ tafLoads[key]=fetchJson('taf_world_'+key+'.json').then(rows=>{
+  const iso=n=>n?new Date(n*1000).toISOString():null;
+  for(const [id,row] of Object.entries(rows)){
+   if(!Array.isArray(row)||!Array.isArray(row[4]))continue;
+   const [raw,i,f,t,segments]=row;
+   worldTafs[id]={raw,issued:iso(i),from:iso(f),to:iso(t),segments:segments.map(([a,b,change,becoming,wind_dir,wind_kt,gust_kt,visibility_sm,wx,clouds])=>({from:iso(a),to:iso(b),change,becoming:iso(becoming),wind_dir,wind_kt,gust_kt,visibility_sm,wx,clouds:(clouds||[]).map(([cover,base_ft])=>({cover,base_ft}))}))};
+  }
+  tafStatuses[key]='ready';
+ }).catch(()=>{tafStatuses[key]='error';delete tafLoads[key]}).finally(()=>{window.MSFSFlightMap?.refreshAirport(code);window.MSFSFlightMap?.refreshPopup();render()});
+ return tafLoads[key];
+}
+function tafVisibility(value){
+ const raw=String(value??'').trim().toUpperCase().replace(/SM$/,'');
+ const more=raw.startsWith('P')||raw.endsWith('+'),less=raw.startsWith('M')||raw.endsWith('-');
+ const s=raw.replace(/^[PM]/,'').replace(/[+-]$/,'').trim();
+ if(!s)return null;
+ const n=s.match(/^(?:(\d+)\s+)?(\d+)\/(\d+)$/);
+ const miles=n?(Number(n[1]||0)+Number(n[2])/Number(n[3])):Number(s);
+ if(!Number.isFinite(miles)||miles<0)return null;
+ const km=miles*1.609344;
+ return {meters:km*1000,text:(more?'Au moins ':less?'Moins de ':'')+km.toLocaleString('fr-FR',{maximumFractionDigits:1})+' km'};
+}
 function tafSelection(code){const t=tafFor(code),when=etaFor(code)??Date.now();if(!t||when<Date.parse(t.from)||when>=Date.parse(t.to))return null;
  const seg=(t.segments||[]).filter(s=>!s.change||['FM','BECMG'].includes(s.change)).filter(s=>Date.parse(s.change==='BECMG'&&s.becoming?s.becoming:s.from)<=when).sort((a,b)=>Date.parse(a.change==='BECMG'&&a.becoming?a.becoming:a.from)-Date.parse(b.change==='BECMG'&&b.becoming?b.becoming:b.from));
  if(!seg.length)return null;const p=Object.assign({},...seg.map(s=>Object.fromEntries(Object.entries(s).filter(([k,v])=>v!=null&&(k!=='clouds'||v.length)))));
  const wind=p.wind_dir!=null&&p.wind_kt!=null?(String(p.wind_dir).toUpperCase()==='VRB'?'VRB':String(p.wind_dir).padStart(3,'0'))+String(p.wind_kt).padStart(2,'0')+(p.gust_kt?'G'+String(p.gust_kt).padStart(2,'0'):'')+'KT':'';
  const clouds=(p.clouds||[]).map(c=>c.cover+(num(c.base_ft)!=null?String(Math.round(c.base_ft/100)).padStart(3,'0'):'')).join(' ');
  const data=window.MSFSWeatherProfile?.parse([wind,p.wx,clouds].filter(Boolean).join(' '));if(!data)return null;
- if(num(p.visibility_sm)!=null)data.visibility={meters:Number(p.visibility_sm)*1609.344,text:(Number(p.visibility_sm)*1.609344).toFixed(1)+' km'};
- return {source:'taf',data,observedAt:Date.parse(t.issued),forecastLabel:new Date(when).toISOString().slice(11,16)+' UTC',reason:'Conditions dominantes prévues (TEMPO/PROB dans bulletin original)'};
+ const vis=tafVisibility(p.visibility_sm);if(vis)data.visibility=vis;
+ // NOAA encodes CAVOK/9999 as 6+ statute miles. Preserve the lower bound,
+ // and recover the exact 10 km convention when the raw bulletin establishes it.
+ if(vis&&String(p.visibility_sm)==='6+'&&/\b(?:CAVOK|9999)\b/.test(t.raw||'')&&!/\bP?6SM\b/.test(t.raw||''))data.visibility={meters:10000,text:'10 km ou plus'};
+ const temporary=(t.segments||[]).filter(s=>s.change&&!['FM','BECMG'].includes(s.change)&&Date.parse(s.from)<=when&&when<Date.parse(s.to));
+ return {source:'taf',data,observedAt:Date.parse(t.issued),forecastLabel:new Date(when).toISOString().slice(0,16).replace('T',' ')+' UTC',reason:'Conditions dominantes prévues'+(temporary.length?' · variations temporaires possibles (voir bulletin)':''),when,temporary};
 }
-function airportDetails(code){
+function tafBriefing(code,selection){
+ const t=tafFor(code),status=tafStatus(code),eta=etaFor(code),when=eta??Date.now();
+ const msg=status==='loading'?'⏳ Recherche du dernier TAF NOAA…':status==='error'?'Vérification mondiale indisponible : bulletin en cache conservé.':'';
+ if(!t)return '<section class="efb-airport"><h4>TAF NOAA · '+esc(code)+'</h4><p role="status">'+esc(msg||'Aucun TAF disponible pour cet aéroport.')+'</p></section>';
+ const valid=when>=Date.parse(t.from)&&when<Date.parse(t.to);
+ const temporary=selection?.temporary||[];
+ const extras=temporary.length?'<p><strong>Variations possibles à cette heure :</strong> '+temporary.map(s=>esc((s.change||'TEMPO')+' · '+[s.wx,...(s.clouds||[]).map(c=>c.cover+(num(c.base_ft)!=null?' '+c.base_ft+' ft':''))].filter(Boolean).join(' / '))).join(' · ')+'</p>':'';
+ return '<section class="efb-airport"><h4>TAF NOAA · Bulletin original</h4>'+(msg?'<p role="status">'+esc(msg)+'</p>':'')+'<p><b>Émis :</b> '+esc(utc(t.issued))+'<br><b>Validité :</b> '+esc(utc(t.from))+' → '+esc(utc(t.to))+'<br><b>'+ (eta!=null?'Heure prévue':'Heure consultée')+' :</b> '+esc(utc(new Date(when).toISOString()))+'</p><pre class="wx-metar-raw">'+esc(t.raw)+'</pre>'+(valid?extras:'<p><strong>Pas de prévision couvrant cette heure.</strong> Bulletin conservé à titre informatif.</p>')+'</section>';
+}
+function airportDetails(code,hideTaf=false){
  const t=tafFor(code),eta=etaFor(code),parts=t?.segments?.filter(s=>eta!=null&&Date.parse(s.from)<=eta&&eta<Date.parse(s.to))||[];
  const airport=[selected()?.origin,selected()?.destination,...(selected()?.alternates||[])].find(a=>a?.icao===code);
  const h=met.history?.[code]||[];
- const segment=s=>'<div class="efb-forecast-segment"><b>'+esc(s.change||'Conditions dominantes')+'</b> · '+esc(utc(s.from))+' → '+esc(utc(s.to))+'<br>Vent '+esc(s.wind_dir??'—')+'° / '+esc(s.wind_kt??'—')+' kt'+(s.gust_kt?' · rafales '+esc(s.gust_kt)+' kt':'')+' · VIS '+(num(s.visibility_sm)!=null?esc((Number(s.visibility_sm)*1.609344).toFixed(1))+' km':'—')+' '+esc(s.wx||'')+' '+(s.clouds||[]).map(c=>esc(c.cover)+' '+esc(c.base_ft??'')+' ft').join(' / ')+'</div>';
- return '<div class="efb-airport"><details open><summary>TAF · Prévision NOAA</summary>'+(eta!=null?'<p>Heure prévue : '+esc(utc(new Date(eta).toISOString()))+'</p>':'')+(parts.length?parts.map(segment).join(''):eta!=null?'<p>Pas de prévision couvrant cette heure.</p>':'')+(t?'<pre class="wx-metar-raw">'+esc(t.raw)+'</pre><small>Émis : '+esc(utc(t.issued))+' · Validité jusqu’à '+esc(utc(t.to))+'</small>':'<p>Aucun TAF local disponible dans le cache NOAA.</p>')+'</details><details><summary>Historique METAR ('+h.length+')</summary>'+(h.length?h.map(r=>'<p><small>'+esc(utc(r.observed_at))+'</small><br>'+esc(r.raw)+'</p>').join(''):'<p>Historique en cours de constitution.</p>')+'</details>'+(airport?'<p>OFP : altitude '+fmt(airport.elevation_ft,' ft')+' · TA '+fmt(airport.transition_altitude_ft,' ft')+' · TL '+fmt(airport.transition_level_ft,' ft')+' · piste prévue '+esc(airport.plan_rwy)+'</p>':'')+'<div class="efb-links"><a href="https://charts.navigraph.com/" target="_blank" rel="noopener">Navigraph ↗</a><a href="https://notams.aim.faa.gov/notamSearch/" target="_blank" rel="noopener">NOTAM ↗</a></div></div>';
+ const segment=s=>'<div class="efb-forecast-segment"><b>'+esc(s.change||'Conditions dominantes')+'</b> · '+esc(utc(s.from))+' → '+esc(utc(s.to))+'<br>Vent '+esc(s.wind_dir??'—')+'° / '+esc(s.wind_kt??'—')+' kt'+(s.gust_kt?' · rafales '+esc(s.gust_kt)+' kt':'')+' · VIS '+esc(tafVisibility(s.visibility_sm)?.text||'—')+' '+esc(s.wx||'')+' '+(s.clouds||[]).map(c=>esc(c.cover)+' '+esc(c.base_ft??'')+' ft').join(' / ')+'</div>';
+ return '<div class="efb-airport">'+(hideTaf?'':'<details open><summary>TAF · Prévision NOAA</summary>'+(eta!=null?'<p>Heure prévue : '+esc(utc(new Date(eta).toISOString()))+'</p>':'')+(parts.length?parts.map(segment).join(''):eta!=null?'<p>Pas de prévision couvrant cette heure.</p>':'')+(t?'<pre class="wx-metar-raw">'+esc(t.raw)+'</pre><small>Émis : '+esc(utc(t.issued))+' · Validité jusqu’à '+esc(utc(t.to))+'</small>':'<p>Aucun TAF local disponible dans le cache NOAA.</p>')+'</details>')+'<details><summary>Historique METAR ('+h.length+')</summary>'+(h.length?h.map(r=>'<p><small>'+esc(utc(r.observed_at))+'</small><br>'+esc(r.raw)+'</p>').join(''):'<p>Historique en cours de constitution.</p>')+'</details>'+(airport?'<p>OFP : altitude '+fmt(airport.elevation_ft,' ft')+' · TA '+fmt(airport.transition_altitude_ft,' ft')+' · TL '+fmt(airport.transition_level_ft,' ft')+' · piste prévue '+esc(airport.plan_rwy)+'</p>':'')+'<div class="efb-links"><a href="https://charts.navigraph.com/" target="_blank" rel="noopener">Navigraph ↗</a><a href="https://notams.aim.faa.gov/notamSearch/" target="_blank" rel="noopener">NOTAM ↗</a></div></div>';
 }
-window.MSFSFlightEFB={airportDetails,ensureTAF,hasTAF:code=>!!tafFor(code),tafSelection};
+window.MSFSFlightEFB={airportDetails,ensureTAF,hasTAF:code=>!!tafFor(code),tafSelection,tafBriefing,tafStatus};
 function renderSummary(){
  const f=selected(),c=context().coordinates||{},a=origin(),b=dest(),available=latest?.state==='ok';
  const m=$('efb-summary');if(!m)return;

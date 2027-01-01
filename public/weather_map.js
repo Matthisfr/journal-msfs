@@ -518,15 +518,19 @@ async function refreshPublishedRunways(force=false){
 }
 function airportWeatherSelection(item){
  const requested=weatherSourceChoices.get(item.icao)||'atis';
- const taf=requested==='taf'?window.MSFSFlightEFB?.tafSelection(item.icao):null;if(taf?.data)return taf;
- const chosen=profile()?.chooseWeatherSource(item.report,activityFor(item.icao),requested==='taf'?'atis':requested);
- if(requested==='taf'&&chosen)chosen.reason='TAF hors période ou indisponible · '+(chosen.reason||'source de secours');
+ if(requested==='taf'){
+  const api=window.MSFSFlightEFB,taf=api?.tafSelection(item.icao);
+  if(taf?.data)return {...taf,requested};
+  const status=api?.tafStatus(item.icao);
+  return {source:'none',requested,data:null,reason:status==='loading'?'Recherche du TAF NOAA…':api?.hasTAF(item.icao)?'Le TAF ne couvre pas l’heure consultée.':'Aucun TAF exploitable pour cet aéroport.'};
+ }
+ const chosen=profile()?.chooseWeatherSource(item.report,activityFor(item.icao),requested);
  return chosen||{source:'none',data:null,reason:'Module météo indisponible'};
 }
 function weatherSourceControls(item,selection){
- const label=selection.source==='taf'?'TAF NOAA · prévision '+selection.forecastLabel:selection.source==='atis'?'ATIS SayIntentions':selection.source==='metar'?'METAR'+(selection.station?' · '+selection.station:'')+(item.report?.manual_source?' · '+item.report.manual_source:''):'Indisponible';
+ const label=selection.source==='taf'?'TAF NOAA · prévision '+selection.forecastLabel:selection.source==='atis'?'ATIS SayIntentions':selection.requested==='taf'?'TAF NOAA · indisponible':selection.source==='metar'?'METAR'+(selection.station?' · '+selection.station:'')+(item.report?.manual_source?' · '+item.report.manual_source:''):'Indisponible';
  const stamp=Number.isFinite(selection.observedAt)?' · '+new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(selection.observedAt))+' UTC':'';
- const buttons=[['atis','ATIS SayIntentions'],['metar','METAR'],...(window.MSFSFlightEFB?.hasTAF(item.icao)?[['taf','TAF']]:[])].map(([value,name])=>'<button type="button" data-wx-weather-source="'+value+'" data-wx-source-airport="'+safe(item.icao)+'" aria-pressed="'+(selection.source===value)+'">'+name+'</button>').join('');
+ const buttons=[['atis','ATIS SayIntentions'],['metar','METAR'],['taf','TAF']].map(([value,name])=>'<button type="button" data-wx-weather-source="'+value+'" data-wx-source-airport="'+safe(item.icao)+'" aria-pressed="'+((selection.requested||selection.source)===value)+'">'+name+'</button>').join('');
  return '<div class="wx-source-switch"><div class="wx-source-buttons" role="group" aria-label="Source des dessins météo">'+buttons+'</div><div class="wx-source-current"><strong>Source des dessins : </strong>'+'<span style="font-weight:600;color:'+(selection.source==='taf'?'#176ba9':Number.isFinite(selection.observedAt)?Date.now()-selection.observedAt<=3600000?'#167044':Date.now()-selection.observedAt<=7200000?'#9a5700':'#b42318':'#526c7c')+'">'+safe(label+stamp)+'</span>'+(selection.old?' · bulletin ancien':'')+(selection.reason?'<span> · '+safe(selection.reason)+'</span>':'')+'</div></div>';
 }
 let radioIndex=null,radioLoading=false,radioFailed=false,radioReady=false,officialRadio={},radioChecked='';
@@ -660,7 +664,7 @@ function airportWeatherActions(code,embedded=false){
 function airportWeatherPopup(item,expanded=false,embedded=false){
  const code=item.icao,a=item.report,c=coordinates[code],selection=airportWeatherSelection(item);
  const title=safe(airportPopupTitle(code,c,a?.approximate?null:a?.name,item.name));
- const start='<div class="wx-popup"><h3>'+(['atis','taf'].includes(selection.source)?weatherIconFromProfile(selection.data).html:a?weatherIcon(a).html:'❔ ') +title+'</h3>';
+ const start='<div class="wx-popup"><h3>'+(['atis','taf'].includes(selection.source)?weatherIconFromProfile(selection.data).html:selection.requested==='taf'?'❔ ':a?weatherIcon(a).html:'❔ ') +title+'</h3>';
  const actions=airportWeatherActions(code,embedded),approx=a?.approximate===true,source=String(a?.source_icao||'');
  const origin=source+(a?.source_name&&a.source_name!==source?' — '+a.source_name:'');
  const warning=approx?'<div class="wx-nearby-warning"><strong>★ MÉTÉO APPROXIMATIVE (METAR)</strong><br>Pas de METAR local récent. Bulletin de la station voisine '+safe(origin)+' à '+safe(Number(a.distance_nm).toLocaleString('fr-FR',{maximumFractionDigits:1}))+' NM.<br>Les conditions locales peuvent être très différentes.</div>':'';
@@ -668,13 +672,14 @@ function airportWeatherPopup(item,expanded=false,embedded=false){
  const ofp=[activeSimbriefFlight?.origin,activeSimbriefFlight?.destination,...(activeSimbriefFlight?.alternates||[])].find(p=>p?.icao===code);
  const ta=Number(ofp?.transition_altitude_ft)||Number(String(activityFor(code)?.atis||'').match(/\b(?:TRANSITION ALTITUDE|TRANS ALT)\s*(?:IS\s*)?(\d[\d ,]{2,6})/i)?.[1]?.replace(/[ ,]/g,''))||null;
  const header=start+'<p class="efb-transition"><b>Altitude de transition :</b> '+(ta?safe(ta.toLocaleString('fr-FR'))+' ft · '+(ofp?.transition_altitude_ft?'OFP SimBrief':'ATIS SayIntentions'):'non renseignée')+'</p>'+actions+weatherSourceControls(item,selection);
- const weather=selection.source==='taf'?profile().renderParsed(selection.data,{sourceLabel:'TAF NOAA · '+selection.forecastLabel}):selection.source==='atis'?profile().renderParsed(selection.data,{sourceLabel:'ATIS SayIntentions'}):selection.source==='metar'?profile().render(a.raw,{approximate:approx,source,sourceLabel:'METAR'}):'<p>Aucun bulletin météo exploitable pour les dessins.</p>';
+ const tafBlock=selection.requested==='taf'?(window.MSFSFlightEFB?.tafBriefing(code,selection)||'<p>Module TAF indisponible.</p>'):'';
+ const weather=selection.source==='taf'?tafBlock+profile().renderParsed(selection.data,{sourceLabel:'TAF NOAA · '+selection.forecastLabel}):selection.source==='atis'?profile().renderParsed(selection.data,{sourceLabel:'ATIS SayIntentions'}):selection.source==='metar'?profile().render(a.raw,{approximate:approx,source,sourceLabel:'METAR'}) :selection.requested==='taf'?tafBlock+'<p>Pas de dessin TAF pour cette heure.</p>':'<p>Aucun bulletin météo exploitable pour les dessins.</p>';
  const runways=runwaySection(item,selection,expanded)+radioSection(code);
  const atis=expanded?(window.MSFSRunways?.renderAtis?.(activityFor(code),{liveConfigured:!!sayintentionsEndpoint})||''):'';
  const metar='<h4>METAR / Bulletin original</h4>'+warning+(a?'<p class="wx-observation"><strong>Observation METAR'+(approx?' de '+safe(source):'')+' :</strong> '+safe(stamp)+(a.manual_source?'<span class="wx-source-note">Source : VATSIM · actualisation locale sur cet appareil</span>':'')+'</p><pre class="wx-metar-raw">'+safe(a.raw||'METAR absent')+'</pre><h4>Décodage du METAR'+(approx?' voisin':'')+'</h4>'+decode(a.raw):'<p>Aucun METAR local récent ni bulletin voisin admissible dans un rayon de 50 NM.</p>');
  // Chaque colonne est indépendante de la hauteur de l'autre. Le METAR
  // et l'ATIS restent sous la météo, indépendamment de la hauteur des pistes.
- return header+(expanded?'<div class="wx-airport-columns"><div class="wx-airport-column wx-airport-weather-column">'+weather+atis+metar+(window.MSFSFlightEFB?.airportDetails(code)||'')+'</div><div class="wx-airport-column wx-airport-runways-column">'+runways+'</div></div>':weather+runways+metar+(window.MSFSFlightEFB?.airportDetails(code)||''))+'</div>';
+ return header+(expanded?'<div class="wx-airport-columns"><div class="wx-airport-column wx-airport-weather-column">'+weather+atis+metar+(window.MSFSFlightEFB?.airportDetails(code,selection.requested==='taf')||'')+'</div><div class="wx-airport-column wx-airport-runways-column">'+runways+'</div></div>':weather+runways+metar+(window.MSFSFlightEFB?.airportDetails(code,selection.requested==='taf')||''))+'</div>';
 }
 function setItemWeather(item,report){
  item.report=report||null;
@@ -745,7 +750,7 @@ document.addEventListener('click',e=>{
  const btn=e.target.closest?.('[data-wx-weather-source]');if(!btn)return;
  const code=btn.dataset.wxSourceAirport,value=btn.dataset.wxWeatherSource;
  if(!markerItem(code)||!['atis','metar','taf'].includes(value))return;
- e.preventDefault();weatherSourceChoices.set(code,value);updateAirportPopup(code);
+ e.preventDefault();weatherSourceChoices.set(code,value);if(value==='taf')window.MSFSFlightEFB?.ensureTAF(code);updateAirportPopup(code);
 });
 document.addEventListener('click',e=>{const btn=e.target.closest?.('[data-wx-refresh-airport]');if(btn){e.preventDefault();refreshAirportData(btn.dataset.wxRefreshAirport,true)}});
 
