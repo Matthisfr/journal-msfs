@@ -464,7 +464,14 @@ let radioIndex=null,radioLoading=false,radioFailed=false;
 async function loadRadioIndex(){
  if(radioIndex||radioLoading)return;
  radioLoading=true;
- try{const response=await fetch('airport_frequencies.json',{cache:'no-cache'});if(!response.ok)throw Error('Database unavailable');const data=await response.json();radioIndex=data.airports||{};radioFailed=false}
+ try{let data=null;
+ try{const response=await fetch('airport_frequencies.json',{cache:'no-cache'});if(response.ok)data=await response.json()}catch(_){}
+ if(!data?.airports){
+  for(const url of ['https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airport-frequencies.csv','https://raw.githubusercontent.com/davidmegginson/ourairports-data/master/airport-frequencies.csv']){
+   try{const response=await fetch(url);if(!response.ok)continue;const csv=await response.text();const parse=line=>[...line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map(m=>(m[1]??m[2]).replace(/""/g,'"'));const lines=csv.replace(/^\uFEFF/,'').split(/\r?\n/),headers=parse(lines.shift()),idx=k=>headers.indexOf(k),airports={};if(idx('airport_ident')<0||idx('frequency_mhz')<0)continue;for(const line of lines){const row=parse(line),code=row[idx('airport_ident')],freq=Number(row[idx('frequency_mhz')]);if(!code||freq<118||freq>136.975||!Number.isFinite(freq))continue;(airports[code]??=[]).push({type:row[idx('type')],mhz:freq.toFixed(3)})}if(Object.keys(airports).length>1000){data={airports};break}}catch(_){}
+  }
+ }
+ if(!data?.airports)throw Error('Database unavailable');radioIndex=data.airports;radioFailed=false}
  catch(_){radioFailed=true}
  finally{radioLoading=false;for(const item of [...weatherMarkers,...missingMarkers])if(item.marker.isPopupOpen()||item.icao===expandedAirportCode)updateAirportPopup(item.icao)}
 }
