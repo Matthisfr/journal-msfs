@@ -460,10 +460,24 @@ function weatherSourceControls(item,selection){
  const buttons=[['atis','ATIS SayIntentions'],['metar','METAR']].map(([value,name])=>'<button type="button" data-wx-weather-source="'+value+'" data-wx-source-airport="'+safe(item.icao)+'" aria-pressed="'+(selection.source===value)+'">'+name+'</button>').join('');
  return '<div class="wx-source-switch"><div class="wx-source-buttons" role="group" aria-label="Source des dessins météo">'+buttons+'</div><div class="wx-source-current"><strong>Source des dessins : </strong>'+'<span style="font-weight:600;color:'+(Number.isFinite(selection.observedAt)?Date.now()-selection.observedAt<=3600000?'#167044':Date.now()-selection.observedAt<=7200000?'#9a5700':'#b42318':'#526c7c')+'">'+safe(label+stamp)+'</span>'+(selection.old?' · bulletin ancien':'')+(selection.reason?'<span> · '+safe(selection.reason)+'</span>':'')+'</div></div>';
 }
+let radioIndex=null,radioLoading=false,radioFailed=false;
+async function loadRadioIndex(){
+ if(radioIndex||radioLoading)return;
+ radioLoading=true;
+ try{const response=await fetch('airport_frequencies.json',{cache:'no-cache'});if(!response.ok)throw Error('Database unavailable');const data=await response.json();radioIndex=data.airports||{};radioFailed=false}
+ catch(_){radioFailed=true}
+ finally{radioLoading=false;for(const item of [...weatherMarkers,...missingMarkers])if(item.marker.isPopupOpen()||item.icao===expandedAirportCode)updateAirportPopup(item.icao)}
+}
 function radioSection(code){
  const bulletin=String(activityFor(code)?.atis||'');
- const roles=[['ATIS','ATIS'],['DEL','CLEARANCE(?: DELIVERY)?|CLNC|DEL'],['GND','GROUND|GND'],['TWR','TOWER|TWR'],['DEP','DEPARTURE|DEP'],['APP','APPROACH|APP']];
- return '<section><h4>Fréquences radio · ATIS SayIntentions</h4><div class="wx-profile-values">'+roles.map(([label,pattern])=>{const m=bulletin.match(new RegExp('\\b(?:'+pattern+')\\s*(?:FREQ(?:UENCY)?\\s*)?[:=]?\\s*(1[123][0-9]\\.[0-9]{1,3})\\b','i'));return '<div style="background:#e8f0f6;color:#173b55;border-radius:6px;padding:8px"><strong>'+label+'</strong><br>'+safe(m?m[1]+' MHz':'—')+'</div>'}).join('')+'</div><small>Uniquement les fréquences explicitement annoncées dans le bulletin. — : non renseignée.</small></section>';
+ const roles=[['ATIS','ATIS|D-ATIS'],['DEL','CLEARANCE(?: DELIVERY)?|CLNC|DEL|CLD'],['GND','GROUND|GND'],['TWR','TOWER|TWR'],['DEP','DEPARTURE|DEP'],['APP','APPROACH|APP']];
+ const rows=radioIndex?.[code]||[];
+ return '<section><h4>Fréquences radio</h4><div class="wx-profile-values">'+roles.map(([label,pattern])=>{
+ const re=new RegExp('^(?:'+pattern+')$','i');
+ const values=rows.filter(x=>re.test(x.type)).map(x=>x.mhz);
+ const m=bulletin.match(new RegExp('\\b(?:'+pattern+')\\s*(?:FREQ(?:UENCY)?\\s*)?[:=]?\\s*(1[123][0-9]\\.[0-9]{1,3})\\b','i'));
+ if(m&&!values.some(v=>Number(v)===Number(m[1])))values.push(m[1]);
+ return '<div style="background:#e8f0f6;color:#173b55;border-radius:6px;padding:8px"><strong>'+label+'</strong><br>'+([...new Set(values)].map(v=>safe(v)+' MHz').join('<br>')||'—')+'</div>'}).join('')+'</div><small>'+ (radioLoading?'Chargement des fréquences…':radioFailed?'Base OurAirports momentanément indisponible. ':'')+'Sources : OurAirports et ATIS SayIntentions. Données indicatives pour simulation.</small></section>';
 }
 function runwaySection(item,selection,expanded=false){
  const module=window.MSFSRunways;
@@ -578,7 +592,7 @@ function createMapItem(code,c,name,report){
  item.marker.bindPopup(()=>airportWeatherPopup(item),popupOptions());
  item.marker.on('add',updateAirportLabelColors);
  item.marker.on('popupclose',()=>setTimeout(()=>{if(!restoringAirportCode)applyFilters()},0));
- item.marker.on('popupopen',()=>{Object.assign(item.marker.getPopup().options,popupOptions());item.marker.getPopup().update();installAirportPopupZoom(item);return refreshAirportData(code)});
+ item.marker.on('popupopen',()=>{Object.assign(item.marker.getPopup().options,popupOptions());item.marker.getPopup().update();installAirportPopupZoom(item);loadRadioIndex();return refreshAirportData(code)});
  (report?weatherMarkers:missingMarkers).push(item);
  return item;
 }
