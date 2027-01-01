@@ -91,3 +91,8 @@
 .efb-panel .efb-wx-point.efb-wx-selected{background:#315168;border-color:#ffd166;color:#ffe1a0}
 .efb-profile-wx-info{padding:8px 10px;color:#d4e5f4;line-height:1.45;font-size:12px}
 .efb-wx-aligned>small{display:block;padding:0 10px 3px}
+
+/* Altitude planifiée OFP dans chaque repère, sans masquer le nom ni l'heure. */
+.efb-wx-aligned .efb-wx-points-row{height:57px}
+.efb-wx-point .efb-wx-point-altitude{font-size:9px;font-weight:650;color:#9be2fc;font-variant-numeric:tabular-nums}
+.efb-panel .efb-wx-point.efb-wx-selected .efb-wx-point-altitude{color:#ffe1a0}

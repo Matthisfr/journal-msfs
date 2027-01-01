@@ -91,13 +91,14 @@ function profileGuides(maxT,altitudeY){
   return '<g data-profile-wx-key="'+i+'" class="efb-wx-guide"><title>'+esc((p.name||'Point')+' · '+profileElapsed(p.elapsedSec))+'</title><line x1="'+x+'" x2="'+x+'" y1="24" y2="249" stroke="#719bb7" stroke-width="1" stroke-dasharray="3 5" opacity=".65"/>'+(altitudeY&&alt!=null?'<circle cx="'+x+'" cy="'+altitudeY(alt)+'" r="3.5" fill="#e1f5ff" stroke="#1d5e83" stroke-width="1.5"/>':'')+'</g>';
  }).join('');
 }
+function profilePointAltitude(p){return num(p.altitude_ft)!=null?fmt(p.altitude_ft,' ft'):'— ft'}
 function profileWeather(maxT){
  if(!forecastEnabled())return '';
  if(!weatherPoints.length)return '<div class="efb-profile-weather efb-wx-aligned"><small>Prévision en attente ou indisponible.</small></div>';
  const position=p=>(profileFraction(p,maxT)*100).toFixed(4);
  const guides=weatherPoints.map((p,i)=>'<i class="efb-wx-column-line" data-profile-wx-key="'+i+'" style="left:'+position(p)+'%" aria-hidden="true"></i>').join('');
  const definitions=[['efb-clouds','Nuages','☁️','clouds',p=>num(p.cloud)>10],['efb-winds','Vent','💨','winds',p=>num(p.wind)!=null],['efb-precip','Précip.','🌧️','precip',p=>num(p.precip)>0],['efb-storms','Orages','⛈️','storms',p=>[95,96,99].includes(p.wxCode)]];
- const pointRow='<div class="efb-profile-wx-row efb-wx-points-row"><span>Point</span><div>'+guides+weatherPoints.map((p,i)=>'<button type="button" class="efb-wx-point" data-profile-wx-key="'+i+'" style="left:'+position(p)+'%" title="'+esc((p.name||'Point')+' · '+profileElapsed(p.elapsedSec))+'"><b>'+esc(p.name||('Point '+(i+1)))+'</b><small>'+esc(profileElapsed(p.elapsedSec))+'</small></button>').join('')+'</div></div>';
+ const pointRow='<div class="efb-profile-wx-row efb-wx-points-row"><span>Point</span><div>'+guides+weatherPoints.map((p,i)=>'<button type="button" class="efb-wx-point" data-profile-wx-key="'+i+'" style="left:'+position(p)+'%" title="'+esc((p.name||'Point')+' · '+profileElapsed(p.elapsedSec)+' · Altitude OFP : '+profilePointAltitude(p))+'"><b>'+esc(p.name||('Point '+(i+1)))+'</b><small>'+esc(profileElapsed(p.elapsedSec))+'</small><small class="efb-wx-point-altitude">'+esc(profilePointAltitude(p))+'</small></button>').join('')+'</div></div>';
  const rows=definitions.filter(([id])=>$(id)?.checked).map(([id,label,icon,kind,filter])=>'<div class="efb-profile-wx-row"><span>'+label+'</span><div>'+guides+weatherPoints.map((p,i)=>filter(p)?'<span class="efb-wx-symbol '+kind+'" data-profile-wx-key="'+i+'" style="left:'+position(p)+'%" title="'+esc((p.name||'Point')+' · '+(window.MSFSFlightWeatherIcons?.label(kind,p)||label)+' · '+p.detail)+'">'+(window.MSFSFlightWeatherIcons?.render(kind,p)||(kind==='precip'&&p.snow?'🌨️':icon))+'</span>':'').join('')+'</div></div>').join('');
  return '<div class="efb-profile-weather efb-wx-aligned">'+pointRow+rows+'<div class="efb-profile-wx-info" id="efb-profile-wx-info" aria-live="polite">Touchez un repère pour les détails météo du point. Temps écoulé depuis le départ.</div><small>Prévisions aux points du trajet · nuages et précipitations de surface ; vent 250 hPa, non au niveau de vol exact. Nord en haut.</small></div>';
 }
@@ -105,7 +106,7 @@ function selectProfileWeatherPoint(key){
  const p=weatherPoints[Number(key)],box=$('efb-profile'),info=$('efb-profile-wx-info');if(!p||!box||!info)return;
  for(const el of box.querySelectorAll('[data-profile-wx-key]'))el.classList.toggle('efb-wx-selected',el.dataset.profileWxKey===String(key));
  const wind=window.MSFSFlightWeatherIcons?.label('winds',p)||'Vent '+fmt(p.wind,' kt');
- info.textContent=(p.name||'Point')+' · '+profileElapsed(p.elapsedSec)+' · '+(p.estimated?'position indicative · ':'')+'Nuages '+fmt(p.cloud,'%')+' · '+wind+' · Précip. '+(num(p.precip)==null?'—':Number(p.precip).toLocaleString('fr-FR',{maximumFractionDigits:2})+' mm')+' · '+p.detail;
+ info.textContent=(p.name||'Point')+' · '+profileElapsed(p.elapsedSec)+' · '+(p.estimated?'position indicative · ':'')+'Altitude prévue '+profilePointAltitude(p)+' · Nuages '+fmt(p.cloud,'%')+' · '+wind+' · Précip. '+(num(p.precip)==null?'—':Number(p.precip).toLocaleString('fr-FR',{maximumFractionDigits:2})+' mm')+' · '+p.detail;
 }
 function profileCanvasOpen(){return '<div class="efb-profile-scroll'+(forecastEnabled()&&weatherPoints.length?' efb-profile-has-weather':'')+'"><div class="efb-profile-canvas">'}
 const profileCanvasClose='</div></div>';
