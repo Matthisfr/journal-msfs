@@ -149,7 +149,8 @@ const RANGE_MIN_PER_NM=0.12;
 const distanceForMinutes=minutes=>Math.max(0,(minutes-RANGE_FIXED_MIN)/RANGE_MIN_PER_NM);
 const minutesForDistance=nm=>Math.round(RANGE_FIXED_MIN+nm*RANGE_MIN_PER_NM);
 function airportPoint(code){
- const c=coordinates[String(code||'').trim().toUpperCase()];
+ const icao=String(code||'').trim().toUpperCase();
+ const c=coordinates[icao]||[activeSimbriefFlight?.origin,activeSimbriefFlight?.destination].find(a=>a?.icao===icao);
  return c&&Number.isFinite(Number(c.lat))&&Number.isFinite(Number(c.lon))?[Number(c.lat),Number(c.lon)]:null;
 }
 function haversineNm(a,b){
@@ -766,53 +767,41 @@ document.addEventListener('click',e=>{if(e.target.closest?.('#weather-refresh-bu
 setInterval(refreshWeatherIfNew,5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(manualWeatherWatch)checkManualWeather();else refreshWeatherIfNew()}});
 let lastFlightShown=false;
+function showLiveStatus(message,error=false){
+ const status=$('weather-last-flight-status'),efb=$('efb-live-status');
+ for(const el of [status,efb])if(el){el.textContent=message;el.classList.toggle('simbrief-live-error',error)}
+}
+async function applyLiveFlight(data){
+ const origin=String(data.origin?.icao||'').toUpperCase(),destination=String(data.destination?.icao||'').toUpperCase();
+ if(data.state!=='ok'||!/^[A-Z]{4}$/.test(origin)||!/^[A-Z]{4}$/.test(destination))throw Error('OFP incomplet');
+ activeSimbriefFlight=data;
+ for(const [id,value] of [['simbrief-departure',origin],['simbrief-arrival',destination],['simbrief-airline',data.airline],['simbrief-flight-number',data.flight_number]]){
+  const input=$(id);if(input&&value!=null&&value!=='')input.value=String(value);
+ }
+ await load();map?.invalidateSize();updateFlightRange();
+ lastFlightShown=true;const button=$('weather-last-flight-toggle');if(button){button.textContent='👁 Masquer le dernier vol';button.setAttribute('aria-pressed','true')}
+ document.dispatchEvent(new CustomEvent('msfs:flight-plan-change'));
+ const generated=data.generated_at?new Date(data.generated_at).toLocaleString('fr-FR',{timeZone:'Europe/Paris',dateStyle:'short',timeStyle:'short'}):'date inconnue';
+ showLiveStatus('✓ SimBrief direct : '+origin+' → '+destination+' · OFP généré le '+generated+' (Paris)');
+}
 async function toggleLastSimbriefFlight(force=false){
- const button=$('weather-last-flight-toggle'),status=$('weather-last-flight-status');
+ const button=$('weather-last-flight-toggle'),efbButton=$('efb-load');
  if(!button||button.disabled)return;
  if(lastFlightShown&&!force){
   lastFlightShown=false;activeSimbriefFlight=null;
   for(const id of ['simbrief-departure','simbrief-arrival']){const input=$(id);if(input){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}))}}
-  button.textContent='👁 Voir le dernier vol';
-  button.setAttribute('aria-pressed','false');
-  if(status)status.textContent='';
-  return;
+  button.textContent='👁 Voir le dernier vol';button.setAttribute('aria-pressed','false');showLiveStatus('');return;
  }
- button.disabled=true;button.textContent='⏳ Chargement…';
- try{
-  const response=await fetch('simbrief_last.json',{cache:'no-store'});
-  if(!response.ok)throw Error('Dernier OFP indisponible');
-  const data=await response.json();
-  const origin=String(data.origin?.icao||'').toUpperCase(),destination=String(data.destination?.icao||'').toUpperCase();
-  if(data.state!=='ok'||!/^[A-Z]{4}$/.test(origin)||!/^[A-Z]{4}$/.test(destination))throw Error('Dernier OFP incomplet');
-  activeSimbriefFlight=data;
-  for(const [id,code] of [['simbrief-departure',origin],['simbrief-arrival',destination]]){
-   const input=$(id);if(input){input.value=code;input.dispatchEvent(new Event('input',{bubbles:true}))}
-  }
-  await load();map?.invalidateSize();updateFlightRange();
-  lastFlightShown=true;button.textContent='👁 Masquer le dernier vol';button.setAttribute('aria-pressed','true');
-  if(status)status.textContent='';
- }catch(error){
-  if(status)status.textContent='Dernier vol indisponible : '+String(error.message||error);
-  button.textContent='👁 Voir le dernier vol';
- }finally{button.disabled=false}
+ button.disabled=true;button.textContent='⏳ Chargement…';if(efbButton)efbButton.disabled=true;
+ showLiveStatus('Interrogation de SimBrief en direct…');
+ try{const data=await window.MSFSSimbriefLive.fetchLatest();await applyLiveFlight(data)}
+ catch(error){showLiveStatus('SimBrief direct indisponible : '+String(error.message||error)+'. Aucun ancien OFP n’a été chargé à sa place.',true);button.textContent=lastFlightShown?'👁 Masquer le dernier vol':'👁 Voir le dernier vol'}
+ finally{button.disabled=false;if(efbButton)efbButton.disabled=false}
 }
 document.addEventListener('click',e=>{if(e.target.closest('#weather-last-flight-toggle'))toggleLastSimbriefFlight()});
 document.addEventListener('msfs:show-simbrief-on-weather-map',async e=>{
- const orig=String(e.detail?.origin||'').trim().toUpperCase(),dest=String(e.detail?.destination||'').trim().toUpperCase();
- if(!/^[A-Z]{4}$/.test(orig)||!/^[A-Z]{4}$/.test(dest))return;
- try{
-  const response=await fetch('simbrief_last.json',{cache:'no-store'});
-  if(!response.ok)throw Error('OFP non disponible');
-  const data=await response.json();
-  if(data.state!=='ok'||data.origin?.icao!==orig||data.destination?.icao!==dest)throw Error('OFP différent');
-  activeSimbriefFlight=data;
-  for(const [id,code] of [['simbrief-departure',orig],['simbrief-arrival',dest]]){
-   const input=$(id);if(input){input.value=code;input.dispatchEvent(new Event('input',{bubbles:true}))}
-  }
-  await load();map?.invalidateSize();updateFlightRange();
-  $('weather-map-shell')?.scrollIntoView({block:'center',behavior:'smooth'});
-  lastFlightShown=true;const btn=$('weather-last-flight-toggle');if(btn){btn.textContent='👁 Masquer le dernier vol';btn.setAttribute('aria-pressed','true')}
- }catch(error){const status=$('weather-last-flight-status');if(status)status.textContent='Impossible de charger la route SimBrief : '+error.message}
+ try{const data=e.detail?.flight||await window.MSFSSimbriefLive.fetchLatest();await applyLiveFlight(data);$('weather-map-shell')?.scrollIntoView({block:'center',behavior:'smooth'})}
+ catch(error){showLiveStatus('Impossible de charger le dernier OFP en direct : '+error.message,true)}
 });
 document.addEventListener('click',e=>{if(e.target.closest('[data-view="meteo"],[data-goto="meteo"]'))setTimeout(()=>{load();map?.invalidateSize()},120)});
 window.addEventListener('hashchange',()=>{if(location.hash==='#meteo')setTimeout(()=>{load();map?.invalidateSize()},120);else if(expandedAirportCode)closeAirportFullscreen(false)});

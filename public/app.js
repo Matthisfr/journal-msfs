@@ -202,20 +202,10 @@ function openSimbriefMap(){
  }
 }
 async function openSimbriefOnFlightPlanMap(){
- const button=$('#simbrief-map-eye');
- if(button)button.disabled=true;
- try{
-  const response=await fetch('simbrief_last.json',{cache:'no-store'});
-  if(!response.ok)throw new Error('OFP indisponible');
-  const data=await response.json();
-  const origin=String(data.origin?.icao||'').toUpperCase(),destination=String(data.destination?.icao||'').toUpperCase();
-  if(data.state!=='ok'||!/^[A-Z]{4}$/.test(origin)||!/^[A-Z]{4}$/.test(destination))throw new Error('Codes ICAO absents du dernier OFP');
-  switchView('meteo');
-  document.dispatchEvent(new CustomEvent('msfs:show-simbrief-on-weather-map',{detail:{origin,destination}}));
- }catch(error){
-  console.warn('Impossible d’ouvrir le dernier OFP sur la carte météo',error);
-  alert('Le dernier plan de vol SimBrief est indisponible pour la carte. Réessaie après la prochaine collecte.');
- }finally{if(button)button.disabled=false}
+ const button=$('#simbrief-map-eye');if(button)button.disabled=true;
+ try{const flight=await window.MSFSSimbriefLive.fetchLatest();switchView('meteo');document.dispatchEvent(new CustomEvent('msfs:show-simbrief-on-weather-map',{detail:{flight}}))}
+ catch(error){console.warn('SimBrief direct indisponible',error);alert('Impossible de récupérer le dernier OFP directement depuis SimBrief. Aucun ancien vol n’a été chargé.')}
+ finally{if(button)button.disabled=false}
 }
 $('#simbrief-map-eye')?.addEventListener('click',openSimbriefOnFlightPlanMap);
 
@@ -755,29 +745,14 @@ if(simbriefDispatchForm)simbriefDispatchForm.addEventListener('submit',e=>{
   window.open('https://dispatch.simbrief.com/options/custom?'+params.toString(),'_blank','noopener,noreferrer');
 });
 async function loadSimbriefFlight(){
- const el=$('#simbrief-flight-data'),button=$('#simbrief-live-load'),state=$('#simbrief-live-status');
- if(!el||!button)return;
+ const el=$('#simbrief-flight-data'),button=$('#simbrief-live-load'),state=$('#simbrief-live-status');if(!el||!button)return;
  button.disabled=true;button.textContent='⏳ Chargement…';
  if(state){state.hidden=false;state.textContent='Interrogation de SimBrief en direct…';state.classList.remove('simbrief-live-error')}
- try{
-  const response=await fetch('https://www.simbrief.com/api/xml.fetcher.php?username=Matthis&client=journal-msfs&json=v2',{cache:'no-store'});
-  if(!response.ok)throw new Error('HTTP '+response.status);
-  const d=await response.json();
-  const origin=d.origin||{},dest=d.destination||{},g=d.general||{},aircraft=d.aircraft||{},times=d.times||{};
-  const from=String(origin.icao_code||origin.icao||'').toUpperCase(),to=String(dest.icao_code||dest.icao||'').toUpperCase();
-  if(!/^[A-Z]{4}$/.test(from)||!/^[A-Z]{4}$/.test(to))throw new Error('Aucun OFP valide reçu');
-  const v=x=>esc(x??'—');
-  const rawDuration=times.est_time_enroute||times.est_block||'';
-  const duration=Number.isFinite(Number(rawDuration))&&String(rawDuration).trim()!==''?Math.floor(Number(rawDuration)/3600)+':'+String(Math.floor(Number(rawDuration)%3600/60)).padStart(2,'0'):String(rawDuration||'—');
-  const generated=d.params?.time_generated||d.params?.time_generated_utc||'';
-  el.innerHTML='<div class="tile-grid"><div><small>🛫 DÉPART</small><h3>'+v(from)+'</h3><p>'+v(origin.name)+'</p></div><div><small>🛬 ARRIVÉE</small><h3>'+v(to)+'</h3><p>'+v(dest.name)+'</p></div><div><small>✈ APPAREIL</small><h3>'+v(aircraft.icaocode||aircraft.name)+'</h3><p>'+v(g.flight_number||g.callsign)+'</p></div></div>'+
-  '<p><b>PLAN DE VOL :</b> '+v(g.route)+'</p><p><b>Altitude :</b> '+v(g.initial_altitude)+' · <b>Temps prévu :</b> '+v(duration)+'</p>'+
-  '<p class="fineprint">Dernier OFP interrogé directement sur SimBrief'+(generated?' · génération '+v(generated):'')+'. Planification, pas confirmation de vol effectué.</p>';
-  if(state){state.textContent='✓ Dernier OFP chargé directement depuis SimBrief.';state.classList.remove('simbrief-live-error')}
- }catch(error){
-  console.warn('SimBrief direct indisponible',error);
-  if(state){state.textContent='Lecture directe indisponible (restriction réseau ou SimBrief). Le dernier plan affiché est conservé ; la collecte du Journal reste disponible.';state.classList.add('simbrief-live-error')}
- }finally{button.disabled=false;button.textContent='↻ Charger le dernier vol'}
+ try{const d=await window.MSFSSimbriefLive.fetchLatest(),v=x=>esc(x??'—');
+ el.innerHTML='<div class="tile-grid"><div><small>🛫 DÉPART</small><h3>'+v(d.origin.icao)+'</h3><p>'+v(d.origin.name)+'</p></div><div><small>🛬 ARRIVÉE</small><h3>'+v(d.destination.icao)+'</h3><p>'+v(d.destination.name)+'</p></div><div><small>✈ APPAREIL</small><h3>'+v(d.aircraft)+'</h3><p>'+v(d.flight_number)+'</p></div></div><p><b>PLAN DE VOL :</b> '+v(d.route)+'</p><p><b>Altitude :</b> '+v(d.altitude)+' · <b>Temps en vol :</b> '+v(d.enroute_time)+'</p><p class="fineprint">OFP vérifié directement sur SimBrief · génération '+v(d.generated_at)+'</p>';
+ if(state){state.textContent='✓ Dernier OFP chargé directement depuis SimBrief.';state.classList.remove('simbrief-live-error')}
+ }catch(error){if(state){state.textContent='Lecture directe indisponible. Le précédent affichage est conservé, aucun ancien OFP n’est chargé à sa place.';state.classList.add('simbrief-live-error')}}
+ finally{button.disabled=false;button.textContent='↻ Charger le dernier vol'}
 }
 $('#simbrief-live-load')?.addEventListener('click',loadSimbriefFlight);
 // Le bouton Consulter SimBrief ouvre le service officiel : la lecture directe de l’API XML depuis GitHub Pages peut être bloquée par CORS.
