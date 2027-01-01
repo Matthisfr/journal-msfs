@@ -479,7 +479,7 @@ async function loadRadioIndex(){
 function radioSection(code){
  const bulletin=String(activityFor(code)?.atis||'');
  const official=officialRadio[code];
- const roles=[['ATIS','ATIS|D-ATIS'],['DEL','CLEARANCE(?: DELIVERY)?|CLNC|DEL|CLD'],['GND','GROUND|GND'],['TWR','TOWER|TWR'],['DEP','DEPARTURE|DEP'],['APP','APPROACH|APP']];
+ const roles=[['ATIS','ATIS|D-ATIS'],['CLEARANCE','CLEARANCE(?: DELIVERY)?|CLNC|DEL|CLD'],['GND','GROUND|GND'],['TWR','TOWER|TWR'],['DEP','DEPARTURE|DEP'],['APP','APPROACH|APP']];
  const extras=[['CTAF','CTAF'],['UNICOM','UNIC|UNICOM'],['AFIS','AFIS'],['AWOS','AWOS'],['ASOS','ASOS']];
  const rows=official?.rows?.map(x=>({type:x[0],mhz:x[1],label:x[2]||''}))||radioIndex?.[code]||[];
  for(const extra of extras)if(rows.some(x=>new RegExp('^(?:'+extra[1]+')$','i').test(x.type)))roles.push(extra);
