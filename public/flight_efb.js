@@ -94,7 +94,7 @@ function profileGuides(maxT,altitudeY){
 function profileWeather(maxT){
  if(!forecastEnabled())return '';
  if(!weatherPoints.length)return '<div class="efb-profile-weather efb-wx-aligned"><small>Prévision en attente ou indisponible.</small></div>';
- const position=p=>(profileFraction(p,maxT)*100).toFixed(4)+'%';
+ const position=p=>(profileFraction(p,maxT)*100).toFixed(4);
  const guides=weatherPoints.map((p,i)=>'<i class="efb-wx-column-line" data-profile-wx-key="'+i+'" style="left:'+position(p)+'%" aria-hidden="true"></i>').join('');
  const definitions=[['efb-clouds','Nuages','☁️','clouds',p=>num(p.cloud)>10],['efb-winds','Vent','💨','winds',p=>num(p.wind)!=null],['efb-precip','Précip.','🌧️','precip',p=>num(p.precip)>0],['efb-storms','Orages','⛈️','storms',p=>[95,96,99].includes(p.wxCode)]];
  const pointRow='<div class="efb-profile-wx-row efb-wx-points-row"><span>Point</span><div>'+guides+weatherPoints.map((p,i)=>'<button type="button" class="efb-wx-point" data-profile-wx-key="'+i+'" style="left:'+position(p)+'%" title="'+esc((p.name||'Point')+' · '+profileElapsed(p.elapsedSec))+'"><b>'+esc(p.name||('Point '+(i+1)))+'</b><small>'+esc(profileElapsed(p.elapsedSec))+'</small></button>').join('')+'</div></div>';
