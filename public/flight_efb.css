@@ -54,3 +54,10 @@
 .wx-icons-paused .efb-cloud-drift,.wx-icons-paused .efb-wind-trace,.wx-icons-paused .efb-wind-head{animation:none;stroke-dashoffset:0;opacity:1}
 @media(prefers-reduced-motion:reduce){.efb-cloud-drift,.efb-wind-trace,.efb-wind-head{animation:none;stroke-dashoffset:0;opacity:1}}
 @media(max-width:600px){.efb-profile-wx-row .efb-wx-symbol.clouds,.efb-profile-wx-row .efb-wx-symbol.winds{width:34px;height:34px;top:5px;margin-left:-17px}}
+
+/* True wind bearing (meteorological FROM) and speed, independent of the rotating artwork. */
+.efb-wind-glyph{display:block;position:relative;width:100%;height:100%;line-height:0}
+.efb-wind-value{position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);white-space:nowrap;line-height:1.2;font:600 10px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.15px;color:#163d54;background:rgba(241,249,252,.9);padding:1px 3px;border-radius:4px;box-shadow:0 1px 3px #09233733;pointer-events:none}
+.efb-profile-wx-row:has(.efb-wind-glyph){height:59px}
+.efb-profile-wx-row .efb-wind-value{bottom:-9px;color:#e3f7ff;background:#18384b;box-shadow:none;font-size:9px}
+@media(max-width:600px){.efb-profile-wx-row:has(.efb-wind-glyph){height:72px}.efb-profile-wx-row .efb-wind-value{bottom:-10px;font-size:9px}.efb-profile-wx-row .efb-wx-symbol.winds:nth-child(even) .efb-wind-value{bottom:-24px}}

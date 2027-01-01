@@ -49,7 +49,12 @@
  }
  function render(kind,p){
   if(kind==='clouds')return clouds(p);
-  if(kind==='winds')return wind(p);
+  if(kind==='winds'){
+   const w=windGeometry(p);
+   const from=w?.from===null||w?.from===undefined?'—':String(Math.round(w.from)%360).padStart(3,'0')+'°';
+   const value=!w?'—':w.speed===0?'Calme · 0 kt':from+' · '+Math.round(w.speed)+' kt';
+   return '<span class="efb-wind-glyph">'+wind(p)+'<span class="efb-wind-value">'+value+'</span></span>';
+  }
   if(kind==='storms')return '⛈️';
   if(kind==='precip')return p?.snow?'🌨️':'🌧️';
   return '';
