@@ -65,3 +65,29 @@
 /* White, unobtrusive ND-inspired flight-phase arrows, with a thin dark contrast outline. */
 .efb-milestone{background:transparent!important;border:0!important;box-shadow:none!important;text-align:center}
 .efb-nd-milestone{width:34px;height:34px;display:block;overflow:visible;filter:drop-shadow(0 1px 2px #142f4644)}
+
+/* One coordinate system: chart x=90…750 in the 780-wide SVG,
+   and weather track x=11.538462%…96.153846% of that same canvas. */
+.efb-profile-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain;border-radius:8px}
+.efb-profile-canvas{width:100%;min-width:0}
+.efb-profile-has-weather .efb-profile-canvas{min-width:720px}
+.efb-profile-canvas .efb-profile-svg{display:block;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:780/250;margin:9px 0 0;border-radius:8px 8px 0 0}
+.efb-wx-aligned{padding:0 0 8px;margin:0 0 7px;border-radius:0 0 8px 8px;background:#102b40;overflow:hidden}
+.efb-wx-aligned .efb-profile-wx-row{display:block;position:relative;height:48px;gap:0;border-bottom:1px solid #28465a}
+.efb-wx-aligned .efb-profile-wx-row>span{position:absolute;left:0;top:50%;transform:translateY(-50%);width:7.3%;padding:0 3px;text-align:center;box-sizing:border-box;font-size:10px}
+.efb-wx-aligned .efb-profile-wx-row>div{position:absolute;left:11.538462%;right:3.846154%;top:0;height:100%;margin:0}
+.efb-wx-column-line{position:absolute;top:0;bottom:0;border-left:1px dashed #719bb7;opacity:.5;pointer-events:none}
+.efb-wx-aligned .efb-wx-points-row{height:45px}
+.efb-panel .efb-wx-point{position:absolute;top:4px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 4px;line-height:1.15;background:#142e42;border:1px solid #345e79;border-radius:5px;color:#e9f6ff;font:600 10px/1.1 system-ui,sans-serif;white-space:nowrap;z-index:2;min-width:37px}
+.efb-wx-point small{font-size:9px;font-weight:400;color:#9fb7cc}
+.efb-wx-aligned .efb-wx-symbol.clouds,.efb-wx-aligned .efb-wx-symbol.winds{top:0;width:44px;height:44px;margin-left:-22px}
+.efb-wx-aligned .efb-profile-wx-row:has(.efb-wind-glyph){height:61px}
+.efb-wx-aligned .efb-wind-value{bottom:-9px;font-size:9px}
+.efb-wx-aligned .efb-profile-wx-row .efb-wx-symbol.winds:nth-child(even) .efb-wind-value{bottom:-9px}
+.efb-wx-aligned .efb-wx-symbol{cursor:pointer}
+.efb-wx-column-line.efb-wx-selected{border-color:#ffd166;opacity:1;border-left-width:2px}
+.efb-wx-guide.efb-wx-selected line{stroke:#ffd166;stroke-width:2;opacity:1}
+.efb-wx-profile-dot.efb-wx-selected{fill:#ffd166;stroke:#ffd166;r:5}
+.efb-panel .efb-wx-point.efb-wx-selected{background:#315168;border-color:#ffd166;color:#ffe1a0}
+.efb-profile-wx-info{padding:8px 10px;color:#d4e5f4;line-height:1.45;font-size:12px}
+.efb-wx-aligned>small{display:block;padding:0 10px 3px}
