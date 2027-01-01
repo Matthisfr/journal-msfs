@@ -3,7 +3,7 @@
 let map,layer,loading=false,rangeCircle=null,routeLine=null,routeTimeMarker=null,coordinates={};const weatherMarkers=[];const missingMarkers=[];let nearbyCoverageStatus='';
 const $=id=>document.getElementById(id);
 let activeSimbriefFlight=null;
-let airportDialog=null,expandedAirportCode=null;
+let airportDialog=null,expandedAirportCode=null,restoringAirportCode=null;
 function simbriefDuration(raw){const m=String(raw||'').match(/^(\d+):(\d{2})(?::\d{2})?$/);return m?Number(m[1])+' h '+m[2]:null}
 function validSimbriefPoint(p){return p&&Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lon))<=180}
 
@@ -132,7 +132,7 @@ function applyFilters(){
  const fc=new Set([...document.querySelectorAll('#wx-flight input:checked')].map(x=>x.value));
  let shown=0,shownNearby=0;
  const showNearby=$('wx-nearby-enabled')?.checked!==false;
- const visible=(item,show)=>{if(show&&!layer.hasLayer(item.marker))layer.addLayer(item.marker);else if(!show&&layer.hasLayer(item.marker))layer.removeLayer(item.marker)};
+ const visible=(item,show)=>{show=show||item.marker.isPopupOpen()||item.icao===expandedAirportCode||item.icao===restoringAirportCode;if(show&&!layer.hasLayer(item.marker))layer.addLayer(item.marker);else if(!show&&layer.hasLayer(item.marker))layer.removeLayer(item.marker)};
  for(const x of weatherMarkers){const show=(!x.approximate||showNearby)&&fc.has(x.flight)&&x.kinds.some(k=>wx.has(k));visible(x,show);if(show){shown++;if(x.approximate)shownNearby++}}
  for(const item of missingMarkers)visible(item,wx.size===7&&fc.size===4);
  const count=$('weather-map-count');if(count){const nearby=weatherMarkers.filter(x=>x.approximate).length;count.textContent=shown+' météos affichées (dont '+shownNearby+' approximatives) · '+(weatherMarkers.length-nearby)+' METAR locaux · '+nearby+' météos voisines · '+missingMarkers.length+' sans météo'+(nearbyCoverageStatus==='partial'?' · Cache mondial indisponible : stations du Journal seulement':nearbyCoverageStatus==='unavailable'?' · Météo voisine indisponible':'');}
@@ -576,6 +576,7 @@ function createMapItem(code,c,name,report){
  setItemWeather(item,report);
  item.marker.bindPopup(()=>airportWeatherPopup(item),popupOptions());
  item.marker.on('add',updateAirportLabelColors);
+ item.marker.on('popupclose',()=>setTimeout(()=>{if(!restoringAirportCode)applyFilters()},0));
  item.marker.on('popupopen',()=>{Object.assign(item.marker.getPopup().options,popupOptions());item.marker.getPopup().update();installAirportPopupZoom(item);refreshPublishedRunways();return refreshAirportData(code)});
  (report?weatherMarkers:missingMarkers).push(item);
  return item;
@@ -664,8 +665,9 @@ function renderWeatherStations(weather,coords,names){
    createMapItem(icao,c,names.get(icao),report);
    if(report)bounds.push([Number(c.lat),Number(c.lon)]);
   }
-  applyFilters();
-  if(openCode){const item=markerItem(openCode);if(item&&layer.hasLayer(item.marker))item.marker.openPopup()}
+  restoringAirportCode=openCode||null;
+  try{applyFilters();
+  if(openCode){const item=markerItem(openCode);if(item&&layer.hasLayer(item.marker))item.marker.openPopup()}}finally{restoringAirportCode=null}
   if(expandedAirportCode){const item=markerItem(expandedAirportCode);if(item)renderAirportDialog(item);else closeAirportFullscreen(false)}
   return bounds;
 }
