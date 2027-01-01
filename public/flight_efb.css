@@ -96,3 +96,31 @@
 .efb-wx-aligned .efb-wx-points-row{height:57px}
 .efb-wx-point .efb-wx-point-altitude{font-size:9px;font-weight:650;color:#9be2fc;font-variant-numeric:tabular-nums}
 .efb-panel .efb-wx-point.efb-wx-selected .efb-wx-point-altitude{color:#ffe1a0}
+
+/* Compact cockpit-style icon palette. Native checkboxes stay keyboard accessible. */
+.efb-wx-palette-panel{padding:10px 12px}
+.efb-wx-palette-panel h3{font-size:13px;font-weight:650;color:#d4e4f3;margin:0 0 2px}
+.efb-wx-palette{display:flex;align-items:end;flex-wrap:wrap;gap:12px;padding:7px 0}
+.efb-wx-palette-group{display:flex;flex-direction:column;gap:4px}
+.efb-wx-palette-label{color:#92aabd;font-size:10px;font-weight:600;line-height:1}
+.efb-wx-palette-buttons{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.efb-wx-palette .efb-wx-toggle{box-sizing:border-box;position:relative;display:grid;place-items:center;width:39px;height:37px;padding:0!important;border:1px solid #38536a;border-radius:8px;color:#d6e8f5;background:#162b3c;cursor:pointer;font-size:20px;line-height:1;transition:background .15s,border-color .15s,box-shadow .15s;flex:0 0 auto}
+.efb-wx-toggle input{position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:pointer;margin:0}
+.efb-wx-toggle span{pointer-events:none;filter:grayscale(.45);opacity:.73}
+.efb-wx-toggle:has(input:checked),.efb-wx-toggle[aria-pressed="true"]{background:#1b5268;border-color:#76d2ed;box-shadow:0 0 0 1px #76d2ed40 inset}
+.efb-wx-toggle:has(input:checked) span,.efb-wx-toggle[aria-pressed="true"] span{filter:none;opacity:1}
+.efb-wx-toggle:focus-visible,.efb-wx-toggle:has(input:focus-visible){outline:2px solid #c1eaff;outline-offset:2px}
+.efb-wx-toggle:hover{border-color:#94cee6}
+.efb-wx-refresh{font-size:24px!important;color:#a6e2fc!important}
+#efb-profile-palette{margin:8px 0 0;border-top:1px solid #263d50}
+#efb-profile-palette .efb-wx-palette{padding:7px 0 3px}
+#efb-profile-palette .efb-wx-toggle{width:35px;height:32px;font-size:18px}
+#efb-forecast-status,#efb-radar-status{margin:4px 0 0;color:#b9d1e4}
+.efb-wx-symbol.temp,.efb-wx-symbol.humidity,.efb-wx-symbol.cold{animation:none;filter:none;line-height:24px}
+.efb-wx-reading{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1.15;font:650 10px/1.2 system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:3px 4px;border:1px solid #4d7589;border-radius:6px;color:#d9f3ff;background:#18384b;box-shadow:0 1px 3px #0003}
+.efb-wx-temperature{color:#ffdcab;border-color:#8f7759}
+.efb-wx-humidity{color:#b0e8ff;border-color:#4b9dbd}
+.efb-wx-cold{color:#ffe0a2;background:#3e3421;border-color:#b99450;font-size:17px}
+.efb-wx-aligned .efb-profile-wx-row .efb-wx-symbol.temp,.efb-wx-aligned .efb-profile-wx-row .efb-wx-symbol.humidity,.efb-wx-aligned .efb-profile-wx-row .efb-wx-symbol.cold{width:52px;margin-left:-26px;top:11px;text-align:center;line-height:21px}
+.efb-wx-aligned .efb-profile-wx-row>span{font-size:9px;white-space:normal;line-height:1.1}
+@media(max-width:600px){.efb-wx-palette{gap:9px}.efb-wx-palette .efb-wx-toggle{width:35px;height:34px}.efb-wx-palette-label{font-size:10px}}

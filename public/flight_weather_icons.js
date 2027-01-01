@@ -18,9 +18,12 @@
  }
  function label(kind,p){
   if(kind==='clouds'){const coverage=numeric(p?.cloud);return coverage===null?'Couverture nuageuse inconnue':'Nuages : '+Math.round(coverage)+' %'}
-  if(kind==='winds'){const w=windGeometry(p);return !w?'Vent non renseigné':w.speed===0?'Vent calme · 250 hPa':'Vent 250 hPa · '+Math.round(w.speed)+' kt'+(w.from===null?' · direction inconnue':' · du '+Math.round(w.from)+'° vers '+Math.round(w.toward)+'°')}
-  if(kind==='storms')return 'Orage';
-  if(kind==='precip')return p?.snow?'Neige prévue':'Précipitations prévues';
+  if(kind==='winds'){const w=windGeometry(p);return !w?'Vent non renseigné':w.speed===0?'Vent calme · '+(p?.levelLabel||'niveau indiqué'):'Vent · '+Math.round(w.speed)+' kt'+(w.from===null?' · direction inconnue':' · du '+Math.round(w.from)+'° vers '+Math.round(w.toward)+'°')}
+  if(kind==='temp')return 'Température : '+(numeric(p?.temp)==null?'—':Math.round(p.temp)+' °C');
+  if(kind==='humidity')return 'Humidité relative : '+(numeric(p?.humidity)==null?'—':Math.round(p.humidity)+' %');
+  if(kind==='cold')return 'Conditions froides et humides · indicateur, pas diagnostic de givrage';
+  if(kind==='storms')return 'Orage dans la zone';
+  if(kind==='precip')return p?.snow?'Neige prévue au sol':'Précipitations prévues au sol';
   return '';
  }
  function clouds(point){
@@ -41,7 +44,7 @@
   const lines=[{y:-9,f:.68,delay:-.35},{y:0,f:1,delay:0},{y:9,f:.78,delay:-.65}];
   const art=lines.map((l,i)=>{
    const len=w.length*l.f,x0=-len/2,x1=len/2,y=l.y;
-   const d='M'+x0.toFixed(2)+' '+y+' Q0 '+(y-2.6)+' '+x1.toFixed(2)+' '+y;
+   const d='M'+x0.toFixed(2)+' '+y+' L'+x1.toFixed(2)+' '+y;
    // The faint static track and small head preserve the direction even when animation is disabled.
    return '<path d="'+d+'" stroke="#163d54" stroke-opacity=".65" stroke-width="'+(i===1?4.8:3.8)+'" stroke-linecap="round" fill="none"/><path d="'+d+'" stroke="#7ab5cd" stroke-opacity=".48" stroke-width="1.4" stroke-linecap="round" fill="none"/><path class="efb-wind-trace" pathLength="100" d="'+d+'" stroke="'+(i===1?'#e4faff':'#9ee3fc')+'" stroke-width="'+(i===1?2.8:2.1)+'" stroke-linecap="round" fill="none" style="--wx-delay:'+l.delay+'s;--wx-duration:'+duration+'s"/>'+(i===1?'<path class="efb-wind-head" d="M'+(x1-4.5).toFixed(2)+' -3.2 L'+x1.toFixed(2)+' 0 L'+(x1-4.5).toFixed(2)+' 3.2" stroke="#e4faff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" style="--wx-duration:'+duration+'s"/>':'');
   }).join('');
@@ -55,6 +58,9 @@
    const value=!w?'—':w.speed===0?'Calme · 0 kt':from+' · '+Math.round(w.speed)+' kt';
    return '<span class="efb-wind-glyph">'+wind(p)+'<span class="efb-wind-value">'+value+'</span></span>';
   }
+  if(kind==='temp')return '<span class="efb-wx-reading efb-wx-temperature">🌡 '+(numeric(p?.temp)==null?'—':Math.round(p.temp)+'°')+'</span>';
+  if(kind==='humidity')return '<span class="efb-wx-reading efb-wx-humidity">💧 '+(numeric(p?.humidity)==null?'—':Math.round(p.humidity)+'%')+'</span>';
+  if(kind==='cold')return '<span class="efb-wx-reading efb-wx-cold" aria-label="Froid et humide">❄</span>';
   if(kind==='storms')return '⛈️';
   if(kind==='precip')return p?.snow?'🌨️':'🌧️';
   return '';

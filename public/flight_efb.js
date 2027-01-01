@@ -15,7 +15,7 @@ const code=id=>$(id)?.value.trim().toUpperCase()||'';
 const origin=()=>code('simbrief-departure'),dest=()=>code('simbrief-arrival');
 const selected=()=>{const f=context().flight;return f?.origin?.icao===origin()&&f?.destination?.icao===dest()?f:null};
 const fetchJson=async url=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()};
-let met={tafs:{},history:{}},owned=new Set(),latest=null,loaded=false,weatherPoints=[],forecastRun=0,lastRoute='',radarBusy=false,radarLayer=false;
+let met={tafs:{},history:{}},owned=new Set(),latest=null,loaded=false,weatherPoints=[],forecastRun=0,forecastPendingKey='',lastRoute='',radarBusy=false,radarLayer=false;
 const dataLoad=async()=>{if(loaded)return;loaded=true;await Promise.allSettled([
  fetchJson('flight_weather.json').then(x=>met=x),
  fetchJson('airports.json').then(x=>owned=new Set((Array.isArray(x)?x:x.airports||[]).map(a=>a.icao))),
@@ -58,7 +58,21 @@ function renderFinder(){
  target.innerHTML=records.slice(0,15).map(x=>'<button type="button" class="efb-result" data-efb-airport="'+esc(x.icao)+'"><b>'+esc(x.icao)+'</b><span>'+esc(x.p.name||x.name||'')+' · '+esc(x.p.country_code||'—')+'</span><small>'+duration(x.minutes)+' · '+fmt(x.distance,' NM')+' · '+(x.runway?fmt(x.runway,' m'):'piste inconnue')+' · '+esc(x.flight||'météo inconnue')+(x.report?.approximate?'*':'')+'</small></button>').join('')||'Aucune destination correspondant à ces filtres.';
  if(records.length>15)target.insertAdjacentHTML('beforeend','<small>'+records.length+' résultats · 15 les plus proches du temps choisi.</small>');
 }
-function forecastEnabled(){return ['efb-clouds','efb-winds','efb-precip','efb-storms'].some(id=>$(id)?.checked)}
+const WX_PALETTE=[
+ {label:'Route',items:[['efb-waypoints','◇','Waypoints OFP']]},
+ {label:'À l’altitude prévue',items:[['efb-clouds','☁️','Couverture nuageuse'],['efb-winds','💨','Vent'],['efb-temp','🌡️','Température'],['efb-humidity','💧','Humidité relative'],['efb-cold','❄️','Conditions froides et humides (indication seulement)']]},
+ {label:'Surface',items:[['efb-precip','🌧️','Précipitations au sol'],['efb-storms','⛈️','Orages prévus / METAR'],['efb-radar','◉','Radar pluie (carte uniquement)']]}
+];
+function weatherPalette(mirror=false){
+ return '<div class="efb-wx-palette" role="group" aria-label="Couches météo">'+WX_PALETTE.map(group=>{
+  const items=group.items.filter(([id])=>!mirror||id!=='efb-radar');
+  return items.length?'<div class="efb-wx-palette-group" role="group" aria-label="'+esc(group.label)+'"><span class="efb-wx-palette-label">'+esc(group.label)+'</span><div class="efb-wx-palette-buttons">'+items.map(([id,icon,label])=>mirror?'<button type="button" class="efb-wx-toggle" data-wx-toggle="'+id+'" aria-pressed="false" aria-label="'+esc(label)+'" title="'+esc(label)+'"><span aria-hidden="true">'+icon+'</span></button>':'<label class="efb-wx-toggle" title="'+esc(label)+'"><input id="'+id+'" type="checkbox" aria-label="'+esc(label)+'" '+(id==='efb-waypoints'?'checked':'')+'><span aria-hidden="true">'+icon+'</span></label>').join('')+'</div></div>':'';
+ }).join('')+(mirror?'':'<button type="button" class="efb-wx-toggle efb-wx-refresh" id="efb-forecast" title="Actualiser les prévisions météo" aria-label="Actualiser les prévisions météo">↻</button>')+'</div>';
+}
+function syncPalette(){
+ document.querySelectorAll('[data-wx-toggle]').forEach(button=>button.setAttribute('aria-pressed',String(!!$(button.dataset.wxToggle)?.checked)));
+}
+function forecastEnabled(){return ['efb-clouds','efb-winds','efb-temp','efb-humidity','efb-cold','efb-precip','efb-storms'].some(id=>$(id)?.checked)}
 // Both the altitude graph and its weather rows use the same timeline.
 const PROFILE_LEFT=90,PROFILE_RIGHT=750,PROFILE_WIDTH=780;
 function profileFraction(p,maxT){
@@ -97,16 +111,16 @@ function profileWeather(maxT){
  if(!weatherPoints.length)return '<div class="efb-profile-weather efb-wx-aligned"><small>Prévision en attente ou indisponible.</small></div>';
  const position=p=>(profileFraction(p,maxT)*100).toFixed(4);
  const guides=weatherPoints.map((p,i)=>'<i class="efb-wx-column-line" data-profile-wx-key="'+i+'" style="left:'+position(p)+'%" aria-hidden="true"></i>').join('');
- const definitions=[['efb-clouds','Nuages','☁️','clouds',p=>num(p.cloud)>10],['efb-winds','Vent','💨','winds',p=>num(p.wind)!=null],['efb-precip','Précip.','🌧️','precip',p=>num(p.precip)>0],['efb-storms','Orages','⛈️','storms',p=>[95,96,99].includes(p.wxCode)]];
+ const definitions=[['efb-clouds','Nuages','☁️','clouds',p=>num(p.cloud)>10],['efb-winds','Vent','💨','winds',p=>num(p.wind)!=null],['efb-temp','Temp.','🌡️','temp',p=>num(p.temp)!=null],['efb-humidity','Humidité','💧','humidity',p=>num(p.humidity)!=null],['efb-cold','Froid + humide','❄️','cold',p=>p.coldHumid===true],['efb-precip','Pluie/neige sol','🌧️','precip',p=>num(p.precip)>0],['efb-storms','Orages zone','⛈️','storms',p=>[95,96,99].includes(p.wxCode)]];
  const pointRow='<div class="efb-profile-wx-row efb-wx-points-row"><span>Point</span><div>'+guides+weatherPoints.map((p,i)=>'<button type="button" class="efb-wx-point" data-profile-wx-key="'+i+'" style="left:'+position(p)+'%" title="'+esc((p.name||'Point')+' · '+profileElapsed(p.elapsedSec)+' · Altitude OFP : '+profilePointAltitude(p))+'"><b>'+esc(p.name||('Point '+(i+1)))+'</b><small>'+esc(profileElapsed(p.elapsedSec))+'</small><small class="efb-wx-point-altitude">'+esc(profilePointAltitude(p))+'</small></button>').join('')+'</div></div>';
  const rows=definitions.filter(([id])=>$(id)?.checked).map(([id,label,icon,kind,filter])=>'<div class="efb-profile-wx-row"><span>'+label+'</span><div>'+guides+weatherPoints.map((p,i)=>filter(p)?'<span class="efb-wx-symbol '+kind+'" data-profile-wx-key="'+i+'" style="left:'+position(p)+'%" title="'+esc((p.name||'Point')+' · '+(window.MSFSFlightWeatherIcons?.label(kind,p)||label)+' · '+p.detail)+'">'+(window.MSFSFlightWeatherIcons?.render(kind,p)||(kind==='precip'&&p.snow?'🌨️':icon))+'</span>':'').join('')+'</div></div>').join('');
- return '<div class="efb-profile-weather efb-wx-aligned">'+pointRow+rows+'<div class="efb-profile-wx-info" id="efb-profile-wx-info" aria-live="polite">Touchez un repère pour les détails météo du point. Temps écoulé depuis le départ.</div><small>Prévisions aux points du trajet · nuages et précipitations de surface ; vent 250 hPa, non au niveau de vol exact. Nord en haut.</small></div>';
+ return '<div class="efb-profile-weather efb-wx-aligned">'+pointRow+rows+'<div class="efb-profile-wx-info" id="efb-profile-wx-info" aria-live="polite">Touchez un repère pour les détails météo du point. Temps écoulé depuis le départ.</div><small>Open-Meteo · Vent, température, humidité et couverture nuageuse interpolés à l’altitude OFP lorsque disponible. Altitude OFP assimilée à hauteur MSL (approximation). Près du sol : données 2/10 m et nuages bas. Pluie/neige, orages et radar : surface/zone, pas à l’altitude du vol. Froid + humide : simple indicateur, pas un diagnostic de givrage. Nord en haut.</small></div>';
 }
 function selectProfileWeatherPoint(key){
  const p=weatherPoints[Number(key)],box=$('efb-profile'),info=$('efb-profile-wx-info');if(!p||!box||!info)return;
  for(const el of box.querySelectorAll('[data-profile-wx-key]'))el.classList.toggle('efb-wx-selected',el.dataset.profileWxKey===String(key));
  const wind=window.MSFSFlightWeatherIcons?.label('winds',p)||'Vent '+fmt(p.wind,' kt');
- info.textContent=(p.name||'Point')+' · '+profileElapsed(p.elapsedSec)+' · '+(p.estimated?'position indicative · ':'')+'Altitude prévue '+profilePointAltitude(p)+' · Nuages '+fmt(p.cloud,'%')+' · '+wind+' · Précip. '+(num(p.precip)==null?'—':Number(p.precip).toLocaleString('fr-FR',{maximumFractionDigits:2})+' mm')+' · '+p.detail;
+ info.textContent=(p.name||'Point')+' · '+profileElapsed(p.elapsedSec)+' · '+(p.estimated?'position indicative · ':'')+'Altitude prévue '+profilePointAltitude(p)+' · '+p.levelLabel+' · Nuages '+fmt(p.cloud,'%')+' ('+p.cloudSource+') · '+wind+' · Temp. '+fmt(p.temp,' °C')+' · Humidité '+fmt(p.humidity,'%')+(p.coldHumid?' · Conditions froides et humides (indicatives)':'')+' · Précip. au sol '+(num(p.precip)==null?'—':Number(p.precip).toLocaleString('fr-FR',{maximumFractionDigits:2})+' mm')+' · '+p.detail;
 }
 function profileCanvasOpen(){return '<div class="efb-profile-scroll'+(forecastEnabled()&&weatherPoints.length?' efb-profile-has-weather':'')+'"><div class="efb-profile-canvas">'}
 const profileCanvasClose='</div></div>';
@@ -134,7 +148,7 @@ function renderProfile(){
  const x=p=>profileX({elapsedSec:seconds(p.time_total)},maxT),y=h=>220-190*h/maxH, line=points.map(p=>x(p)+','+y(p.altitude_ft)).join(' ');
  const labels=points.filter(p=>/^(TOC|TOD|T\/C|T\/D)$/i.test(p.name||''));
  const terrain=points.filter(p=>num(p.ground_height_ft)!=null);const bars=terrain.map(p=>'<line x1="'+x(p)+'" x2="'+x(p)+'" y1="220" y2="'+y(p.ground_height_ft)+'" stroke="#828b77" opacity=".8" stroke-width="3"/>').join('');
- box.innerHTML='<div class="efb-profile-heading"><b>'+esc(f.origin.icao)+' → '+esc(f.destination.icao)+'</b><span class="efb-profile-tag '+(preview?'':'efb-profile-real')+'">'+(preview?'APERÇU DU DERNIER OFP':'OFP SIMBRIEF')+'</span><small>'+esc(utc(f.generated_at))+'</small></div>'+profileCanvasOpen()+'<svg class="efb-profile-svg" width="780" height="250" viewBox="0 0 780 250" role="img" aria-label="Profil vertical OFP SimBrief">'+[0,10000,20000,30000,40000].map(h=>'<path d="M90 '+y(h)+' H750" stroke="#465161" stroke-dasharray="3 5"/><text x="84" y="'+(y(h)+4)+'" text-anchor="end">'+(h/1000)+'k</text>').join('')+bars+profileGuides(maxT,null)+($('efb-waypoints')?.checked?points.filter(p=>p.name&&!/^(TOC|TOD|T\/C|T\/D)$/i.test(p.name)).map(p=>'<circle cx="'+x(p)+'" cy="'+y(p.altitude_ft)+'" r="2.5" fill="#70d9ff"><title>'+esc(p.name)+'</title></circle>').join(''):'')+'<polyline points="'+line+'" fill="none" stroke="#38bcfa" stroke-width="3"/>'+ (forecastEnabled()?weatherPoints.map((p,i)=>num(p.altitude_ft)!=null?'<circle class="efb-wx-profile-dot" data-profile-wx-key="'+i+'" cx="'+profileX(p,maxT)+'" cy="'+y(p.altitude_ft)+'" r="3.5" fill="#e1f5ff" stroke="#1d5e83" stroke-width="1.5"><title>'+esc((p.name||'Point')+' · '+profileElapsed(p.elapsedSec))+'</title></circle>':'').join(''):'')+labels.map(p=>'<circle cx="'+x(p)+'" cy="'+y(p.altitude_ft)+'" r="3" fill="#f3faff" stroke="#142f46" stroke-width="1"/><g transform="translate('+(x(p)-12)+' '+Math.max(1,y(p.altitude_ft)-30)+') scale(.82)">'+(window.MSFSFlightMap?.milestoneArrow(p.name)||'')+'<title>'+esc(p.name)+' · '+fmt(p.altitude_ft,' ft')+' · '+esc(p.time_total)+'</title></g>').join('')+'<text x="90" y="242">'+esc(f.origin.icao)+'</text><text x="750" y="242" text-anchor="end">'+esc(f.destination.icao)+'</text></svg>'+profileWeather(maxT)+profileCanvasClose+'<p class="efb-muted">Bleu : altitude planifiée (ft) · gris : terrain aux points OFP, pas un profil continu. Vent et température SimBrief dans les waypoints de la carte. Pas de diagnostic de givrage ou turbulence.</p>'+(preview||!selected()?openButton:'');
+ box.innerHTML='<div class="efb-profile-heading"><b>'+esc(f.origin.icao)+' → '+esc(f.destination.icao)+'</b><span class="efb-profile-tag '+(preview?'':'efb-profile-real')+'">'+(preview?'APERÇU DU DERNIER OFP':'OFP SIMBRIEF')+'</span><small>'+esc(utc(f.generated_at))+'</small></div>'+profileCanvasOpen()+'<svg class="efb-profile-svg" width="780" height="250" viewBox="0 0 780 250" role="img" aria-label="Profil vertical OFP SimBrief">'+[0,10000,20000,30000,40000].map(h=>'<path d="M90 '+y(h)+' H750" stroke="#465161" stroke-dasharray="3 5"/><text x="84" y="'+(y(h)+4)+'" text-anchor="end">'+(h/1000)+'k</text>').join('')+bars+profileGuides(maxT,null)+($('efb-waypoints')?.checked?points.filter(p=>p.name&&!/^(TOC|TOD|T\/C|T\/D)$/i.test(p.name)).map(p=>'<circle cx="'+x(p)+'" cy="'+y(p.altitude_ft)+'" r="2.5" fill="#70d9ff"><title>'+esc(p.name)+'</title></circle>').join(''):'')+'<polyline points="'+line+'" fill="none" stroke="#38bcfa" stroke-width="3"/>'+ (forecastEnabled()?weatherPoints.map((p,i)=>num(p.altitude_ft)!=null?'<circle class="efb-wx-profile-dot" data-profile-wx-key="'+i+'" cx="'+profileX(p,maxT)+'" cy="'+y(p.altitude_ft)+'" r="3.5" fill="#e1f5ff" stroke="#1d5e83" stroke-width="1.5"><title>'+esc((p.name||'Point')+' · '+profileElapsed(p.elapsedSec))+'</title></circle>':'').join(''):'')+labels.map(p=>'<circle cx="'+x(p)+'" cy="'+y(p.altitude_ft)+'" r="3" fill="#f3faff" stroke="#142f46" stroke-width="1"/><g transform="translate('+(x(p)-12)+' '+Math.max(1,y(p.altitude_ft)-30)+') scale(.82)">'+(window.MSFSFlightMap?.milestoneArrow(p.name)||'')+'<title>'+esc(p.name)+' · '+fmt(p.altitude_ft,' ft')+' · '+esc(p.time_total)+'</title></g>').join('')+'<text x="90" y="242">'+esc(f.origin.icao)+'</text><text x="750" y="242" text-anchor="end">'+esc(f.destination.icao)+'</text></svg>'+profileWeather(maxT)+profileCanvasClose+'<p class="efb-muted">Bleu : altitude planifiée (ft) · gris : terrain aux points OFP, pas un profil continu. Les prévisions en altitude sont des estimations du modèle, pas des données opérationnelles.</p>'+(preview||!selected()?openButton:'');
 }
 function renderChecklist(){
  const f=selected(),list=$('efb-checklist');if(!list)return;
@@ -149,10 +163,13 @@ function overlay(){
  const way=$('efb-waypoints')?.checked?(f?.route_points||[]).filter(p=>point(p)&&!/^(TOC|TOD|T\/C|T\/D)$/i.test(p.name||'')).map(p=>({...p,label:p.name,detail:[p.airway,fmt(p.altitude_ft,' ft'),fmt(p.wind_dir,'°')+' / '+fmt(p.wind_kt,' kt'),fmt(p.oat_c,' °C')].join(' · ')})):[];
  layers.overlay('waypoints',way,'#70d9ff');
  const storms=$('efb-storms')?.checked?(c.reports||[]).filter(r=>r.report&&!r.report.approximate&&/\b(?:[+-]?TS[A-Z]*|VCTS)\b/.test(r.report.raw||'')).map(r=>({...c.coordinates[r.icao],label:r.icao+' · orage',detail:r.report.raw})):[];
- layers.overlay('storms',[...storms,...($('efb-storms')?.checked?weatherPoints.filter(p=>[95,96,99].includes(p.wxCode)).map(p=>({...p,label:'Orage prévu'})):[])],'#ffb347');
+ layers.overlay('storms',[...storms,...($('efb-storms')?.checked?weatherPoints.filter(p=>[95,96,99].includes(p.wxCode)) .map(p=>({...p,label:'Orage prévu dans la zone'})):[])],'#ffb347');
  layers.overlay('clouds',$('efb-clouds')?.checked?weatherPoints.filter(p=>num(p.cloud)>10).map(p=>({...p,label:'Nuages '+fmt(p.cloud,'%'),detail:p.detail})):[],'#b5bde7');
  layers.overlay('precip',$('efb-precip')?.checked?weatherPoints.filter(p=>num(p.precip)>0).map(p=>({...p,label:'Précipitations '+fmt(p.precip,' mm')})):[],'#5caaff');
- layers.overlay('winds',$('efb-winds')?.checked?weatherPoints.map(p=>({...p,label:'Vent 250 hPa '+fmt(p.wind,' kt')+' / '+fmt(p.direction,'°'),detail:p.detail})):[],'#42e4b7');
+ layers.overlay('winds',$('efb-winds')?.checked?weatherPoints.filter(p=>num(p.wind)!=null):[],'#42e4b7');
+ layers.overlay('temp',$('efb-temp')?.checked?weatherPoints.filter(p=>num(p.temp)!=null):[],'#f8b56b');
+ layers.overlay('humidity',$('efb-humidity')?.checked?weatherPoints.filter(p=>num(p.humidity)!=null):[],'#5ac5f7');
+ layers.overlay('cold',$('efb-cold')?.checked?weatherPoints.filter(p=>p.coldHumid):[],'#e7c56e');
 }
 // Les deux encadrés partagent le rendu et les données de la carte.
 function renderAirportBriefings(onlyCode){
@@ -181,20 +198,33 @@ function renderAirportBriefings(onlyCode){
 }
 
 function render(){renderSummary();renderFinder();renderProfile();renderChecklist();renderAirportBriefings();overlay()}
-async function forecast(){
- const f=selected(),c=context().coordinates||{},a=c[origin()],b=c[dest()],run=++forecastRun,msg=$('efb-forecast-status');
+async function forecast(force=false){
+ const f=selected(),c=context().coordinates||{},a=c[origin()],b=c[dest()],msg=$('efb-forecast-status'),module=window.MSFSFlightWeatherLevels;
  if(!point(a)||!point(b)){msg.textContent='Choisissez un itinéraire.';return}
+ if(!module){msg.textContent='Module météo indisponible.';return}
  const actualTimes=(f?.route_points||[]).map(q=>seconds(q.time_total)).filter(t=>t!=null);
  const totalSec=Math.max(1,seconds(f?.enroute_time)??estimate(a,b)*60,...actualTimes),start=departureDate().getTime(),total=totalSec*1000;
+ if(!Number.isFinite(start)||start<Date.now()-3600000||start+total>Date.now()+6*86400000){msg.textContent='Choisissez un départ entre maintenant et les 6 prochains jours.';return}
+ const key=[origin(),dest(),f?.generated_at||'manual',start,totalSec].join('|');
+ if(!force&&forecastPendingKey===key)return;
+ const run=++forecastRun;forecastPendingKey=key;
  const p=forecastSamples(f,a,b,origin(),dest(),totalSec);
- if(start<Date.now()-3600000||start+total>Date.now()+6*86400000){msg.textContent='Choisissez un départ entre maintenant et les 6 prochains jours.';return}
- msg.textContent='Chargement Open-Meteo…';
+ msg.textContent='⏳ Chargement des niveaux atmosphériques…';
  try{
- const qs=new URLSearchParams({latitude:p.map(x=>Number(x.lat).toFixed(4)).join(','),longitude:p.map(x=>Number(x.lon).toFixed(4)).join(','),hourly:'cloud_cover,precipitation,weather_code,snowfall,wind_speed_250hPa,wind_direction_250hPa,temperature_250hPa',wind_speed_unit:'kn',timezone:'GMT',forecast_days:'7'});
+ const qs=new URLSearchParams({latitude:p.map(x=>Number(x.lat).toFixed(4)).join(','),longitude:p.map(x=>Number(x.lon).toFixed(4)).join(','),hourly:module.variables.join(','),wind_speed_unit:'kn',timezone:'GMT',...module.dateRange(start,start+total)});
  const result=await fetchJson('https://api.open-meteo.com/v1/forecast?'+qs);if(run!==forecastRun)return;
- const rows=Array.isArray(result)?result:[result];weatherPoints=p.map((q,i)=>{const h=rows[i]?.hourly;if(!h?.time?.length)return null;const t=start+q.elapsedSec*1000,idx=h.time.reduce((best,s,j)=>Math.abs(Date.parse(s+'Z')-t)<Math.abs(Date.parse(h.time[best]+'Z')-t)?j:best,0);return {...q,fraction:q.elapsedSec/totalSec,precip:h.precipitation?.[idx],snow:Number(h.snowfall?.[idx])>0,wxCode:h.weather_code?.[idx],cloud:h.cloud_cover?.[idx],wind:h.wind_speed_250hPa?.[idx],direction:h.wind_direction_250hPa?.[idx],detail:'Open-Meteo · '+h.time[idx]+' UTC · précip. '+fmt(h.precipitation?.[idx],' mm')+' · T° 250 hPa '+fmt(h.temperature_250hPa?.[idx],' °C')}}).filter(Boolean);
- msg.textContent=weatherPoints.length+' points prévisionnels · vent à 250 hPa, non au FL exact';overlay();renderProfile();
- }catch(e){if(run===forecastRun)msg.textContent='Prévision indisponible : '+e.message}
+ const rows=Array.isArray(result)?result:[result];
+ weatherPoints=p.map((q,i)=>{
+  const t=start+q.elapsedSec*1000,m=module.sample(rows[i],t,q.altitude_ft,q.estimated);
+  if(!m)return null;
+  const alt=profilePointAltitude(q),surface='Précip. sol '+(num(m.precip)==null?'—':Number(m.precip).toLocaleString('fr-FR',{maximumFractionDigits:2})+' mm');
+  return {...q,...m,fraction:q.elapsedSec/totalSec,detail:(q.name||'Point')+' · Alt. OFP '+alt+' · '+m.levelLabel+' · '+new Date(t).toISOString().slice(0,16).replace('T',' ')+' UTC · '+surface};
+ }).filter(Boolean);
+ const at=weatherPoints.filter(p=>p.method==='level').length,g=weatherPoints.filter(p=>p.method==='ground'||p.method==='surface').length,na=weatherPoints.length-at-g;
+ msg.textContent=weatherPoints.length+' points · '+at+' en altitude'+(g?' · '+g+' surface/proche sol':'')+(na?' · '+na+' sans données altitude':'')+' · Open-Meteo';
+ overlay();renderProfile();
+ }catch(e){if(run===forecastRun){msg.textContent='Prévision indisponible : '+e.message;renderProfile()}}
+ finally{if(run===forecastRun)forecastPendingKey=''}
 }
 async function radar(enabled){
  if(!enabled){window.MSFSFlightMap?.radar(null);return}
@@ -207,20 +237,21 @@ function mount(){
  $('efb-airport-brief').innerHTML='<div class="efb-briefing-airports-title">Aéroports du vol</div><details class="efb-panel efb-airport-accordion" id="efb-airport-departure"><summary>Départ</summary><div class="efb-airport-content"></div></details><details class="efb-panel efb-airport-accordion" id="efb-airport-arrival"><summary>Arrivée</summary><div class="efb-airport-content"></div></details>';
  for(const id of ['efb-airport-departure','efb-airport-arrival'])$(id).addEventListener('toggle',e=>{const panel=e.currentTarget;if(panel.open){panel.dataset.requested='';renderAirportBriefings(panel.dataset.icao)}});
  document.addEventListener('msfs:airport-briefing-refresh',e=>renderAirportBriefings(e.detail?.icao));
- $('flight-efb-map-tools').innerHTML='<details class="efb-panel"><summary>Couches de carte et météo en route</summary><div class="efb-filters"><label><input id="efb-waypoints" type="checkbox" checked> Waypoints OFP</label><label><input id="efb-storms" type="checkbox"> Orages METAR / prévus</label><label><input id="efb-radar" type="checkbox"> Radar pluie (carte)</label><label><input id="efb-clouds" type="checkbox"> Nuages prévus</label><label><input id="efb-winds" type="checkbox"> Vents prévus</label><label><input id="efb-precip" type="checkbox"> Précipitations prévues</label><button type="button" id="efb-forecast">Charger la prévision route</button></div><small id="efb-radar-status"></small><small id="efb-forecast-status"></small></details>';
- $('flight-efb-bottom').innerHTML='<details class="efb-panel" id="efb-profile-panel" open><summary>Profil vertical du vol</summary><div id="efb-profile"></div></details><details class="efb-panel"><summary>Checklist de préparation</summary><div id="efb-checklist"></div></details>';
+ $('flight-efb-map-tools').innerHTML='<section class="efb-panel efb-wx-palette-panel"><div class="efb-heading"><h3>Météo en route</h3></div>'+weatherPalette()+'<small id="efb-radar-status"></small><small id="efb-forecast-status" role="status" aria-live="polite"></small></section>';
+ $('flight-efb-bottom').innerHTML='<details class="efb-panel" id="efb-profile-panel" open><summary>Profil vertical du vol</summary><div id="efb-profile-palette">'+weatherPalette(true)+'</div><div id="efb-profile"></div></details><details class="efb-panel"><summary>Checklist de préparation</summary><div id="efb-checklist"></div></details>';
  const local=new Date(Date.now()-new Date().getTimezoneOffset()*60000);$('efb-departure-time').value=local.toISOString().slice(0,16);
  const loadLatest=()=>window.MSFSFlightMap?.loadLatest();
  $('efb-load').onclick=loadLatest;
  $('efb-show-profile').onclick=()=>{const p=$('efb-profile-panel');p.open=true;p.scrollIntoView({behavior:'smooth',block:'center'})};
  $('efb-profile').addEventListener('click',e=>{if(e.target.closest('[data-efb-load-profile]'))loadLatest();const p=e.target.closest('[data-profile-wx-key]');if(p)selectProfileWeatherPoint(p.dataset.profileWxKey)});
- $('efb-forecast').onclick=forecast;$('efb-radar').onchange=e=>radar(e.target.checked);
+ $('efb-forecast').onclick=()=>forecast(true);$('efb-radar').onchange=e=>radar(e.target.checked);
+ $('efb-profile-palette').addEventListener('click',e=>{const b=e.target.closest('[data-wx-toggle]'),input=b&&$(b.dataset.wxToggle);if(input){input.checked=!input.checked;input.dispatchEvent(new Event('change',{bubbles:true}))}});syncPalette();
  $('flight-efb-prep').addEventListener('change',renderFinder);
- $('flight-efb').addEventListener('change',()=>{forecastRun++;weatherPoints=[];render();if(forecastEnabled())forecast();window.MSFSFlightMap?.refreshPopup()});
- $('flight-efb-map-tools').addEventListener('change',()=>{overlay();renderProfile();if(forecastEnabled()&&!weatherPoints.length)forecast()});
+ $('flight-efb').addEventListener('change',()=>{forecastRun++;forecastPendingKey='';weatherPoints=[];render();if(forecastEnabled())forecast();window.MSFSFlightMap?.refreshPopup()});
+ $('flight-efb-map-tools').addEventListener('change',()=>{syncPalette();overlay();renderProfile();if(forecastEnabled()&&!weatherPoints.length)forecast()});
  $('efb-results').addEventListener('click',e=>{const b=e.target.closest('[data-efb-airport]');if(b)window.MSFSFlightMap?.setAirport('arrival',b.dataset.efbAirport)});
  document.addEventListener('msfs:simbrief-live',e=>{latest=e.detail;render()});
- document.addEventListener('msfs:flight-plan-change',()=>{const route=origin()+':'+dest()+':'+(selected()?.generated_at||'');if(route!==lastRoute){lastRoute=route;forecastRun++;weatherPoints=[];if(forecastEnabled())setTimeout(forecast,100)}render()});
+ document.addEventListener('msfs:flight-plan-change',()=>{const route=origin()+':'+dest()+':'+(selected()?.generated_at||'');if(route!==lastRoute){lastRoute=route;forecastRun++;forecastPendingKey='';weatherPoints=[];if(forecastEnabled())setTimeout(forecast,100)}render()});
  document.addEventListener('msfs:weather-data-change',render);
  document.addEventListener('click',e=>{const b=e.target.closest('[data-efb-jump]');if(b)$(b.dataset.efbJump)?.scrollIntoView({behavior:'smooth',block:'start'})});
  const start=()=>{if(location.hash==='#meteo'||!$('meteo')?.hidden&&$('meteo')?.getClientRects().length)dataLoad()};window.addEventListener('hashchange',start);document.addEventListener('click',e=>{if(e.target.closest('[data-view="meteo"],[data-goto="meteo"]'))dataLoad()});start();render();
