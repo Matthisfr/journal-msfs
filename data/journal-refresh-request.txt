@@ -1,1 +1,1 @@
-2027-01-01T07:00:23+01:00 — Collecte totale matinale : données du jour absentes.
+2027-01-01T08:57:48+01:00 — Rattrapage après échec de l'audit catalogues ; collecte totale après correction du workflow.
