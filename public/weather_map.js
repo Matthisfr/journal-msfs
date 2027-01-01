@@ -127,7 +127,7 @@ function applyFilters(){
  const count=$('weather-map-count');if(count){const nearby=weatherMarkers.filter(x=>x.approximate).length;count.textContent=shown+' météos affichées (dont '+shownNearby+' approximatives) · '+(weatherMarkers.length-nearby)+' METAR locaux · '+nearby+' météos voisines · '+missingMarkers.length+' sans météo'+(nearbyCoverageStatus==='partial'?' · Cache mondial indisponible : stations du Journal seulement':nearbyCoverageStatus==='unavailable'?' · Météo voisine indisponible':'');}
 }
 document.addEventListener('change',e=>{if(e.target.closest('#wx-filters'))applyFilters()});
-document.addEventListener('click',e=>{if(e.target.closest('#wx-reset')){document.querySelectorAll('#wx-filters input[type=checkbox]').forEach(x=>x.checked=true);applyFilters()}});
+document.addEventListener('click',e=>{const button=e.target.closest('#wx-filters [data-wx-filter-all]');if(button){document.querySelectorAll('#wx-filters input[type=checkbox]').forEach(x=>x.checked=button.dataset.wxFilterAll==='on');applyFilters()}});
 
 // Modèle exploratoire A320 non calibré sur des OFP SimBrief. Temps bloc indicatif.
 // Estimation bloc A320 calibree sur trois OFP SimBrief (EIDW-LFPG, KSEA-KLAS, LFPG-LGMK).

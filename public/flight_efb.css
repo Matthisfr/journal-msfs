@@ -156,3 +156,15 @@
 .efb-route-wx-compact{display:grid;place-items:center;box-sizing:border-box;border:1px solid #88cce7;background:#17384b;color:#e3f7ff;border-radius:7px;box-shadow:0 2px 5px #0006;font:700 16px/1 system-ui,sans-serif}
 .efb-route-wx-popup{font-size:12px;line-height:1.5}.efb-route-wx-popup small{color:#486477}
 @media(prefers-reduced-motion:reduce){.efb-route-wx-cell.precip,.efb-route-wx-cell.storms{animation:none}}
+
+/* Compact top status and bulk actions for each weather palette. */
+#meteo .efb-top-metrics{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;padding:0;color:#a8b8c5;font:11px/1.3 system-ui,sans-serif}
+#meteo .efb-top-metrics>div{display:flex;align-items:baseline;gap:5px;border:1px solid #354552;border-radius:6px;padding:4px 8px;background:#141e26;min-width:0}
+#meteo .efb-top-metrics strong{color:#e5edf5;font:650 12px/1.3 system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+#meteo .efb-top-metrics span{white-space:nowrap}
+#meteo .efb-wx-bulk{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:3px 0 5px}
+#meteo .efb-wx-bulk .efb-wx-bulk-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid #38536a;border-radius:6px;padding:5px 8px;min-height:32px;background:#162b3c;color:#cbe2f0;font:600 11px/1.2 system-ui,sans-serif;cursor:pointer}
+#meteo .efb-wx-bulk .efb-wx-bulk-btn:hover{color:#fff;border-color:#76d2ed}
+#meteo .efb-wx-bulk .efb-wx-bulk-btn:focus-visible{outline:2px solid #c1eaff;outline-offset:2px}
+#meteo #wx-reset.efb-wx-bulk-btn span{font-size:11px;line-height:1.2}
+@media(max-width:600px){#meteo .efb-top-metrics{gap:4px}#meteo .efb-top-metrics>div{padding:3px 5px;gap:3px}#meteo .efb-top-metrics span{font-size:10px}}
