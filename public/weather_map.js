@@ -7,21 +7,10 @@ let airportDialog=null,expandedAirportCode=null,restoringAirportCode=null;
 function simbriefDuration(raw){const m=String(raw||'').match(/^(\d+):(\d{2})(?::\d{2})?$/);return m?Number(m[1])+' h '+m[2]:null}
 function validSimbriefPoint(p){return p&&Number.isFinite(Number(p.lat))&&Number.isFinite(Number(p.lon))&&Math.abs(Number(p.lat))<=90&&Math.abs(Number(p.lon))<=180}
 
-const ANIMATION_KEY='msfs-weather-icons-animated';
-function iconAnimationEnabled(){try{return localStorage.getItem(ANIMATION_KEY)!=='off'}catch{return true}}
-function updateIconAnimation(){
- const enabled=iconAnimationEnabled();
- document.documentElement.classList.toggle('wx-icons-paused',!enabled);
- const checkbox=$('wx-animate-icons');
- if(checkbox)checkbox.checked=enabled;
-}
-document.addEventListener('change',e=>{
- if(e.target?.id==='wx-animate-icons'){
-  try{localStorage.setItem(ANIMATION_KEY,e.target.checked?'on':'off')}catch(_){}
-  updateIconAnimation();
- }
-});
-updateIconAnimation();
+// The journal weather icons run without an app-level on/off control.
+// Clear legacy preference; system reduced-motion CSS remains respected.
+document.documentElement.classList.remove('wx-icons-paused');
+try{localStorage.removeItem('msfs-weather-icons-animated')}catch(_){}
 
 const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function airportCountrySuffix(c){
