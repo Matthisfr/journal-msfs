@@ -170,13 +170,19 @@ function overlay(){
  const way=$('efb-waypoints')?.checked?(f?.route_points||[]).filter(p=>point(p)&&!/^(TOC|TOD|T\/C|T\/D)$/i.test(p.name||'')).map(p=>({...p,label:p.name,detail:[p.airway,fmt(p.altitude_ft,' ft'),fmt(p.wind_dir,'°')+' / '+fmt(p.wind_kt,' kt'),fmt(p.oat_c,' °C')].join(' · ')})):[];
  layers.overlay('waypoints',way,'#70d9ff');
  const storms=$('efb-storms')?.checked?(c.reports||[]).filter(r=>r.report&&!r.report.approximate&&/\b(?:[+-]?TS[A-Z]*|VCTS)\b/.test(r.report.raw||'')).map(r=>({...c.coordinates[r.icao],label:r.icao+' · orage',detail:r.report.raw})):[];
- layers.overlay('storms',[...storms,...($('efb-storms')?.checked?weatherPoints.filter(p=>[95,96,99].includes(p.wxCode)) .map(p=>({...p,label:'Orage prévu dans la zone'})):[])],'#ffb347');
- layers.overlay('clouds',$('efb-clouds')?.checked?weatherPoints.filter(p=>num(p.cloud)>10).map(p=>({...p,label:'Nuages '+fmt(p.cloud,'%'),detail:p.detail})):[],'#b5bde7');
- layers.overlay('precip',$('efb-precip')?.checked?weatherPoints.filter(p=>num(p.precip)>0).map(p=>({...p,label:'Précipitations '+fmt(p.precip,' mm')})):[],'#5caaff');
- layers.overlay('winds',$('efb-winds')?.checked?weatherPoints.filter(p=>num(p.wind)!=null):[],'#42e4b7');
- layers.overlay('temp',$('efb-temp')?.checked?weatherPoints.filter(p=>num(p.temp)!=null):[],'#f8b56b');
- layers.overlay('humidity',$('efb-humidity')?.checked?weatherPoints.filter(p=>num(p.humidity)!=null):[],'#5ac5f7');
- layers.overlay('cold',$('efb-cold')?.checked?weatherPoints.filter(p=>p.coldHumid):[],'#e7c56e');
+ // The observed airport storms remain a separate map layer. All forecast values
+ // at a route sample share a single, collision-aware map marker.
+ layers.overlay('storms',storms,'#ffb347');
+ const definitions=[
+  ['efb-clouds','clouds',p=>num(p.cloud)>10],
+  ['efb-winds','winds',p=>num(p.wind)!=null],
+  ['efb-precip','precip',p=>num(p.precip)>0],
+  ['efb-storms','storms',p=>[95,96,99].includes(p.wxCode)],
+  ['efb-temp','temp',p=>num(p.temp)!=null],
+  ['efb-humidity','humidity',p=>num(p.humidity)!=null],
+  ['efb-cold','cold',p=>p.coldHumid]
+ ];
+ layers.routeWeather?.(weatherPoints.map(p=>({...p,kinds:definitions.filter(([id,kind,test])=>$(id)?.checked&&test(p)).map(([,kind])=>kind)})).filter(p=>p.kinds.length));
 }
 // Les deux encadrés partagent le rendu et les données de la carte.
 function renderAirportBriefings(onlyCode){

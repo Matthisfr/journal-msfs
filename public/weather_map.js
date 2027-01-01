@@ -877,7 +877,68 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-view="meteo"],[
 window.addEventListener('hashchange',()=>{if(location.hash==='#meteo')setTimeout(()=>{load();map?.invalidateSize()},120);else if(expandedAirportCode)closeAirportFullscreen(false)});
 document.addEventListener('DOMContentLoaded',()=>{if(location.hash==='#meteo')setTimeout(load,250)});
 
+
 const efbLayers=new Map();let efbRadar=null;
+let routeWxGroup=null,routeWxPoints=[],routeWxMap=null;
+// All dimensions match the CSS box exactly; coordinates are in screen pixels.
+function routeWxLayout(points,size){
+ const graphicKinds=new Set(['clouds','winds','precip','storms']);
+ const active=points.filter(p=>p.x>=0&&p.x<=size.x&&p.y>=0&&p.y<=size.y);
+ const overlap=(a,b,gap=5)=>a.x<b.x+b.w+gap&&a.x+a.w+gap>b.x&&a.y<b.y+b.h+gap&&a.y+a.h+gap>b.y;
+ // Reserve actual route points (including compact fallback markers) before placing cards.
+ const obstacles=active.map(p=>({x:p.x-12,y:p.y-12,w:24,h:24}));
+ const boxes=[],compact=[];
+ for(const p of active){
+  const graphics=p.kinds.filter(k=>graphicKinds.has(k)),readings=p.kinds.filter(k=>!graphicKinds.has(k));
+  const cols=Math.min(2,Math.max(1,graphics.length,readings.length)),w=cols===2?166:90;
+  const gRows=Math.ceil(graphics.length/cols),rRows=Math.ceil(readings.length/cols);
+  const h=12+gRows*58+rRows*28+Math.max(0,gRows+rRows-1)*4;
+  const x=p.x,y=p.y;
+  // Prefer below/right then alternate sides and rows as the map gets denser.
+  const positions=[17,36,64,96].flatMap(gap=>[[x+gap,y+gap],[x-gap-w,y+gap],[x+gap,y-gap-h],[x-gap-w,y-gap-h],[x-w/2,y+gap],[x-w/2,y-gap-h],[x+gap,y-h/2],[x-gap-w,y-h/2]]);
+  let placed=null;
+  for(const [left,top] of positions){
+   const b={x:left,y:top,w,h};
+   if(b.x<6||b.y<6||b.x+w>size.x-6||b.y+h>size.y-19)continue;
+   if(obstacles.some(o=>overlap(o,b,3))||boxes.some(o=>overlap(o,b,7)))continue;
+   placed={...b,p,cols,graphics,readings};break;
+  }
+  if(placed)boxes.push(placed);
+  else {
+   const near=compact.find(c=>Math.hypot(c.p.x-x,c.p.y-y)<26);
+   if(near)near.points.push(p);
+   else compact.push({p,points:[p]});
+  }
+ }
+ return {boxes,compact};
+}
+function routeWxDetails(p){
+ const icons=window.MSFSFlightWeatherIcons;
+ return '<div class="efb-route-wx-popup"><b>'+safe(p.name||'Point météo')+'</b><br>'+p.kinds.map(k=>safe(icons?.label(k,p)||k)).join('<br>')+'<br><small>'+safe(p.detail||'')+'</small></div>';
+}
+function redrawRouteWeather(){
+ if(!map||!routeWxGroup)return;
+ routeWxGroup.clearLayers();
+ if(!routeWxPoints.length)return;
+ const icons=window.MSFSFlightWeatherIcons;if(!icons)return;
+ const projected=routeWxPoints.map(p=>{const q=map.latLngToContainerPoint([+p.lat,+p.lon]);return {...p,x:q.x,y:q.y}});
+ const {boxes,compact}=routeWxLayout(projected,map.getSize());
+ const groupHtml=(kinds,p,cols,reading)=>kinds.length?'<div class="efb-route-wx-grid '+(reading?'efb-route-wx-readings':'efb-route-wx-graphics')+'" style="--wx-cols:'+cols+'">'+kinds.map(k=>'<span class="efb-route-wx-cell '+k+'">'+icons.render(k,p)+'</span>').join('')+'</div>':'';
+ for(const b of boxes){
+  const p=b.p,ax=p.x-b.x,ay=p.y-b.y;
+  // A fine leader ties the displaced weather panel to its exact sampling point.
+  const ex=Math.max(0,Math.min(b.w,ax)),ey=Math.max(0,Math.min(b.h,ay)),len=Math.hypot(ax-ex,ay-ey),angle=Math.atan2(ay-ey,ax-ex)*180/Math.PI;
+  const link='<i class="efb-route-wx-leader" style="left:'+ex+'px;top:'+ey+'px;width:'+len+'px;transform:rotate('+angle+'deg)"></i><i class="efb-route-wx-anchor" style="left:'+ax+'px;top:'+ay+'px"></i>';
+  const content='<div class="efb-route-wx-box">'+groupHtml(b.graphics,p,b.cols,false)+groupHtml(b.readings,p,b.cols,true)+'</div>';
+  L.marker([+p.lat,+p.lon],{icon:L.divIcon({className:'efb-route-wx-marker',html:link+content,iconSize:[b.w,b.h],iconAnchor:[ax,ay]}),zIndexOffset:460,keyboard:true,title:p.name||'Point météo'}).bindPopup(routeWxDetails(p),{maxWidth:300,autoPan:false}).addTo(routeWxGroup);
+ }
+ // If the map is too zoomed out, expose all hidden detail via a compact, tappable marker.
+ for(const c of compact){
+  const label=c.points.length>1?String(c.points.length):'⋯';
+  L.marker([+c.p.lat,+c.p.lon],{icon:L.divIcon({className:'efb-route-wx-compact',html:'<span aria-label="Météo de '+c.points.length+' point(s)">'+label+'</span>',iconSize:[24,24],iconAnchor:[12,12]}),zIndexOffset:470,keyboard:true,title:'Afficher les informations météo'}).bindPopup(c.points.map(routeWxDetails).join('<hr>'),{maxWidth:300,autoPan:false,maxHeight:240}).addTo(routeWxGroup);
+ }
+}
+
 window.MSFSFlightMap={
  milestoneArrow,
  context:()=>({coordinates,flight:activeSimbriefFlight,runways:runwayIndex,reports:[...weatherMarkers,...missingMarkers].map(({icao,report,flight,name})=>({icao,report,flight,name}))}),
@@ -903,6 +964,12 @@ window.MSFSFlightMap={
    const marker=art?L.marker([+p.lat,+p.lon],{icon:L.divIcon({className:'efb-weather-marker'+(drawn?' efb-weather-drawn':''),html:'<span class="efb-wx-symbol '+name+'">'+art+'</span>',iconSize:drawn?[60,60]:reading?[54,26]:[32,32],iconAnchor:name==='clouds'?[56,40]:name==='winds'?[4,32]:name==='temp'?[58,0]:name==='humidity'?[-4,0]:name==='cold'?[27,56]:[16,name==='precip'?-14:16]}),zIndexOffset:300}):L.circleMarker([+p.lat,+p.lon],{radius:5,color,fillColor:color,fillOpacity:.85,weight:2});
    marker.bindTooltip(safe(window.MSFSFlightWeatherIcons?.label(name,p)||p.label||name)+'<br>'+safe(p.detail||''),{direction:'top'}).addTo(group)
   }
+ },
+ routeWeather(points){
+  routeWxPoints=points.filter(p=>p.lat!=null&&p.lon!=null&&Number.isFinite(+p.lat)&&Number.isFinite(+p.lon)&&p.kinds?.length);
+  if(!map)return;
+  if(routeWxMap!==map){routeWxMap=map;routeWxGroup=L.layerGroup().addTo(map);map.on('moveend zoomend resize',redrawRouteWeather)}
+  redrawRouteWeather();
  },
  radar(url){if(!map)return;if(efbRadar){map.removeLayer(efbRadar);efbRadar=null}if(url)efbRadar=L.tileLayer(url,{opacity:.55,maxNativeZoom:7,maxZoom:19,attribution:'Radar © RainViewer'}).addTo(map)}
 };
