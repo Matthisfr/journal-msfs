@@ -1,173 +1,173 @@
 {
   "state": "ok",
   "username": "Matthis",
-  "retrieved_at": "2026-12-31T08:08:42.151117+00:00",
+  "retrieved_at": "2027-01-01T08:02:17.546783+00:00",
   "origin": {
-    "icao": "EGLL",
-    "name": "HEATHROW"
+    "icao": "ENGM",
+    "name": "GARDERMOEN"
   },
   "destination": {
-    "icao": "LFMN",
-    "name": "NICE/COTE D'AZUR"
+    "icao": "LSGG",
+    "name": "GENEVA"
   },
   "flight_number": "2809",
   "aircraft": "A320",
-  "route": "MAXI1F MAXIT Y803 MID L612 BOGNA UL612 VEULE DCT KOTAP DCT KETEX DCT KOTIS DCT KUKOR DCT UTUVA DCT LERGA DCT LIQID DCT LATAM DCT TUNUR DCT NISAR NISA8R",
-  "altitude": "33000",
-  "enroute_time": "01:36:48",
-  "scheduled_departure": "2026-12-30T17:45:00Z",
-  "scheduled_arrival": "2026-12-30T19:45:00Z",
-  "generated_at": "2026-12-30T17:11:54Z",
+  "route": "VIPA1A VIPPA DCT BINRO DCT LASRO DCT LUTIR DCT ITMIZ DCT NVO DCT LIRSU DCT LIMGO N852 SUTAL DCT GTQ DCT POGOL DCT LASAT DCT MOROK Z24 AKITO AKIT3R",
+  "altitude": "36000",
+  "enroute_time": "02:25:09",
+  "scheduled_departure": "2026-12-31T09:25:00Z",
+  "scheduled_arrival": "2026-12-31T12:10:00Z",
+  "generated_at": "2026-12-31T08:54:24Z",
   "route_points": [
     {
-      "lat": 51.467039,
-      "lon": -0.595836,
-      "name": "D255E"
+      "lat": 60.256944,
+      "lon": 11.115,
+      "name": "GM436"
     },
     {
-      "lat": 51.395003,
-      "lon": -0.608947,
-      "name": "D223H"
+      "lat": 60.288333,
+      "lon": 11.105556,
+      "name": "GM437"
     },
     {
-      "lat": 51.3513,
-      "lon": -0.584989,
-      "name": "D208I"
+      "lat": 60.325,
+      "lon": 10.8,
+      "name": "GM439"
     },
     {
-      "lat": 51.295181,
-      "lon": -0.554297,
-      "name": "D195L"
+      "lat": 60.164167,
+      "lon": 10.598611,
+      "name": "GM614"
     },
     {
-      "lat": 51.249744,
-      "lon": -0.561897,
-      "name": "MAXIT"
+      "lat": 59.588642,
+      "lon": 10.39985,
+      "name": "NANON"
     },
     {
-      "lat": 51.053953,
-      "lon": -0.625003,
-      "name": "MID"
+      "lat": 59.169111,
+      "lon": 10.259267,
+      "name": "NEDZA"
     },
     {
-      "lat": 50.701944,
-      "lon": -0.251547,
-      "name": "BOGNA"
+      "lat": 58.9425,
+      "lon": 10.228611,
+      "name": "VIPPA"
     },
     {
-      "lat": 50.451322,
-      "lon": 0.010197,
-      "name": "BENBO"
-    },
-    {
-      "lat": 50.374047,
-      "lon": 0.090214,
-      "name": "HAWKE"
-    },
-    {
-      "lat": 50.204514,
-      "lon": 0.264675,
-      "name": "XAMAB"
-    },
-    {
-      "lat": 49.926097,
-      "lon": 0.549575,
+      "lat": 58.415526,
+      "lon": 9.928175,
       "name": "TOC"
     },
     {
-      "lat": 49.856667,
-      "lon": 0.62,
-      "name": "VEULE"
+      "lat": 58.160619,
+      "lon": 9.786192,
+      "name": "BINRO"
     },
     {
-      "lat": 48.283333,
-      "lon": 2.3,
-      "name": "KOTAP"
+      "lat": 56.073056,
+      "lon": 8.813889,
+      "name": "LASRO"
     },
     {
-      "lat": 48.133333,
-      "lon": 2.359722,
-      "name": "KETEX"
+      "lat": 55.064167,
+      "lon": 8.416111,
+      "name": "LUTIR"
     },
     {
-      "lat": 47.23,
-      "lon": 2.8025,
-      "name": "KOTIS"
+      "lat": 53.105278,
+      "lon": 7.660278,
+      "name": "ITMIZ"
     },
     {
-      "lat": 46.541833,
-      "lon": 3.129167,
-      "name": "KUKOR"
+      "lat": 50.822675,
+      "lon": 6.636536,
+      "name": "NVO"
     },
     {
-      "lat": 45.86325,
-      "lon": 3.491083,
-      "name": "UTUVA"
+      "lat": 50.186667,
+      "lon": 6.453333,
+      "name": "LIRSU"
     },
     {
-      "lat": 45.257278,
-      "lon": 3.750167,
-      "name": "LERGA"
+      "lat": 49.637222,
+      "lon": 6.281667,
+      "name": "LIMGO"
     },
     {
-      "lat": 45.142778,
-      "lon": 4.001778,
-      "name": "LIQID"
+      "lat": 49.466667,
+      "lon": 6.391667,
+      "name": "SUTAL"
     },
     {
-      "lat": 45.033861,
-      "lon": 4.239111,
-      "name": "LATAM"
+      "lat": 48.986444,
+      "lon": 6.716222,
+      "name": "GTQ"
     },
     {
-      "lat": 44.640278,
-      "lon": 4.84,
-      "name": "TUNUR"
+      "lat": 48.399028,
+      "lon": 6.693361,
+      "name": "POGOL"
     },
     {
-      "lat": 44.495278,
-      "lon": 5.071389,
-      "name": "NISAR"
+      "lat": 48.158944,
+      "lon": 6.684139,
+      "name": "LASAT"
     },
     {
-      "lat": 44.407088,
-      "lon": 5.211308,
+      "lat": 47.396583,
+      "lon": 6.6555,
+      "name": "MOROK"
+    },
+    {
+      "lat": 47.213333,
+      "lon": 6.64875,
+      "name": "AKITO"
+    },
+    {
+      "lat": 46.939607,
+      "lon": 6.291062,
       "name": "TOD"
     },
     {
-      "lat": 44.372778,
-      "lon": 5.265556,
-      "name": "XIRBI"
+      "lat": 46.907139,
+      "lon": 6.248972,
+      "name": "GG518"
     },
     {
-      "lat": 44.156389,
-      "lon": 5.501111,
-      "name": "DOTIG"
+      "lat": 46.667778,
+      "lon": 5.938333,
+      "name": "BOLGI"
     },
     {
-      "lat": 43.857222,
-      "lon": 5.823333,
-      "name": "VEDIK"
+      "lat": 46.570944,
+      "lon": 5.814306,
+      "name": "LIRKO"
     },
     {
-      "lat": 43.595833,
-      "lon": 6.101111,
-      "name": "AMFOU"
+      "lat": 46.495278,
+      "lon": 5.890556,
+      "name": "DINIG"
     },
     {
-      "lat": 43.503889,
-      "lon": 6.434444,
-      "name": "TIPIK"
+      "lat": 46.337472,
+      "lon": 6.048444,
+      "name": "SOVAD"
     },
     {
-      "lat": 43.384583,
-      "lon": 6.606361,
-      "name": "MUS"
+      "lat": 46.440861,
+      "lon": 6.199889,
+      "name": "GG507"
     },
     {
-      "lat": 43.665278,
-      "lon": 7.215,
-      "name": "LFMN"
+      "lat": 46.540194,
+      "lon": 6.346917,
+      "name": "GG514"
+    },
+    {
+      "lat": 46.238333,
+      "lon": 6.109444,
+      "name": "LSGG"
     }
   ]
 }

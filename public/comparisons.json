@@ -519,9 +519,9 @@
         "url": "https://contrail.shop/products/flightbeam-jetstream-kphx-phoenix-sky-harbor-airport-msfs-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_cae6cd8c-fc19-4d95-b62b-5c7ebd7c69ee_1200x1200.jpg?v=1796332173",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.0.0",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       },
       {
         "publisher": "Glideslope Pro",
@@ -549,9 +549,9 @@
         "url": "https://contrail.shop/products/dreamflight-kpvd-providence-airport-msfs-2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_7839d334-0e6b-457d-8041-be3f054de806_1200x1200.jpg?v=1763072048",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.0.0",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       },
       {
         "publisher": "FL2",
@@ -939,9 +939,9 @@
         "url": "https://contrail.shop/products/taimodels-vobl-kempegowda-airport-msfs2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/vobl_thumb_d35bd6d0-ea45-422e-9379-3e047a4163c3_1200x1200.png?v=1778611821",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.1.0",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",
@@ -1139,9 +1139,9 @@
         "url": "https://contrail.shop/products/mk-studios-eddl-dusseldorf-airport-msfs-2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_0e1943d5-ff21-4979-b910-6a68e7adec37_1200x1200.webp?v=1748426034",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.1.1",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Partagé",
@@ -2212,9 +2212,9 @@
         "url": "https://contrail.shop/products/mm-simulations-eyvi-vilnius-international-airport-msfs",
         "image": "https://contrail.shop/cdn/shop/files/thumb_fc0bad74-5a46-470d-a6ca-c0412a2a9921_1200x1200.webp?v=1719338418",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.1.3",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -2588,9 +2588,9 @@
         "url": "https://contrail.shop/products/mk-studios-lszh-zurich-airport-msfs",
         "image": "https://contrail.shop/cdn/shop/files/thumb_3d6bc5c9-3cf7-45ba-bbb8-5e1a632c5c24_1200x1200.webp?v=1733858281",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.1.2",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "MK Studios (visuel)",
@@ -2664,9 +2664,9 @@
         "url": "https://contrail.shop/products/scenerytr-ltfj-istanbul-sabiha-gokcen-airport-msfs-2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_73973cf1-1228-4e94-80fc-9f289577a3e1_1200x1200.jpg?v=1770105851",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.0.5",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
