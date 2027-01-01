@@ -460,31 +460,49 @@ function weatherSourceControls(item,selection){
  const buttons=[['atis','ATIS SayIntentions'],['metar','METAR']].map(([value,name])=>'<button type="button" data-wx-weather-source="'+value+'" data-wx-source-airport="'+safe(item.icao)+'" aria-pressed="'+(selection.source===value)+'">'+name+'</button>').join('');
  return '<div class="wx-source-switch"><div class="wx-source-buttons" role="group" aria-label="Source des dessins météo">'+buttons+'</div><div class="wx-source-current"><strong>Source des dessins : </strong>'+'<span style="font-weight:600;color:'+(Number.isFinite(selection.observedAt)?Date.now()-selection.observedAt<=3600000?'#167044':Date.now()-selection.observedAt<=7200000?'#9a5700':'#b42318':'#526c7c')+'">'+safe(label+stamp)+'</span>'+(selection.old?' · bulletin ancien':'')+(selection.reason?'<span> · '+safe(selection.reason)+'</span>':'')+'</div></div>';
 }
-let radioIndex=null,radioLoading=false,radioFailed=false;
+let radioIndex=null,radioLoading=false,radioFailed=false,radioReady=false,officialRadio={},radioChecked='';
 async function loadRadioIndex(){
- if(radioIndex||radioLoading)return;
+ if(radioReady||radioLoading)return;
  radioLoading=true;
  try{let data=null;
+ const officialPromise=fetch('airport_frequencies_official.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d?.airports)officialRadio=d.airports}).catch(()=>{});
  try{const response=await fetch('airport_frequencies.json',{cache:'no-cache'});if(response.ok)data=await response.json()}catch(_){}
  if(!data?.airports){
   for(const url of ['https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airport-frequencies.csv','https://raw.githubusercontent.com/davidmegginson/ourairports-data/master/airport-frequencies.csv']){
    try{const response=await fetch(url);if(!response.ok)continue;const csv=await response.text();const parse=line=>[...line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map(m=>(m[1]??m[2]).replace(/""/g,'"'));const lines=csv.replace(/^\uFEFF/,'').split(/\r?\n/),headers=parse(lines.shift()),idx=k=>headers.indexOf(k),airports={};if(idx('airport_ident')<0||idx('frequency_mhz')<0)continue;for(const line of lines){const row=parse(line),code=row[idx('airport_ident')],freq=Number(row[idx('frequency_mhz')]);if(!code||freq<118||freq>136.975||!Number.isFinite(freq))continue;(airports[code]??=[]).push({type:row[idx('type')],mhz:freq.toFixed(3)})}if(Object.keys(airports).length>1000){data={airports};break}}catch(_){}
   }
  }
- if(!data?.airports)throw Error('Database unavailable');radioIndex=data.airports;radioFailed=false}
+ await officialPromise; if(!data?.airports&&!Object.keys(officialRadio).length)throw Error('Database unavailable');radioIndex=data?.airports||{};radioChecked=data?.checked_at||'';radioFailed=false;radioReady=true}
  catch(_){radioFailed=true}
  finally{radioLoading=false;for(const item of [...weatherMarkers,...missingMarkers])if(item.marker.isPopupOpen()||item.icao===expandedAirportCode)updateAirportPopup(item.icao)}
 }
 function radioSection(code){
  const bulletin=String(activityFor(code)?.atis||'');
+ const official=officialRadio[code];
  const roles=[['ATIS','ATIS|D-ATIS'],['DEL','CLEARANCE(?: DELIVERY)?|CLNC|DEL|CLD'],['GND','GROUND|GND'],['TWR','TOWER|TWR'],['DEP','DEPARTURE|DEP'],['APP','APPROACH|APP']];
- const rows=radioIndex?.[code]||[];
+ const extras=[['CTAF','CTAF'],['UNICOM','UNIC|UNICOM'],['AFIS','AFIS'],['AWOS','AWOS'],['ASOS','ASOS']];
+ const rows=official?.rows?.map(x=>({type:x[0],mhz:x[1],label:x[2]||''}))||radioIndex?.[code]||[];
+ for(const extra of extras)if(rows.some(x=>new RegExp('^(?:'+extra[1]+')$','i').test(x.type)))roles.push(extra);
+ const source=official?.source==='SIA'?'SIA · AIP France':official?.source==='FAA'?'FAA · NASR':'OurAirports';
+ const cycle=official?.cycle||'';
+ const stale=cycle&&Date.now()>=Date.parse(cycle+'T00:00:00Z')+28*86400000;
+ const validCycle=/^\d{4}-\d{2}-\d{2}$/.test(cycle);
+ const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+ const dateParts=cycle.split('-');
+ const sourceLink=official?.source==='SIA'&&validCycle?'https://www.sia.aviation-civile.gouv.fr/media/dvd/eAIP_'+dateParts[2]+'_'+months[Number(dateParts[1])-1]+'_'+dateParts[0]+'/FRANCE/AIRAC-'+cycle+'/html/eAIP/FR-AD-2.'+encodeURIComponent(code)+'-fr-FR.html':official?.source==='FAA'?'https://www.faa.gov/air_traffic/flight_info/aeronav/Aero_Data/NASR_Subscription/'+(validCycle?cycle+'/':''):'https://ourairports.com/data/';
+ let sourceText='<a href="'+sourceLink+'" target="_blank" rel="noopener noreferrer">'+safe(source)+'</a>';
+ if(cycle)sourceText+=' · AIRAC du '+safe(cycle)+(stale?' · cycle ancien':'');
+ else if(radioChecked)sourceText+=' · collecte '+safe(radioChecked.slice(0,10));
  return '<section><h4>Fréquences radio</h4><div class="wx-profile-values">'+roles.map(([label,pattern])=>{
  const re=new RegExp('^(?:'+pattern+')$','i');
- const values=rows.filter(x=>re.test(x.type)).map(x=>x.mhz);
- const m=bulletin.match(new RegExp('\\b(?:'+pattern+')\\s*(?:FREQ(?:UENCY)?\\s*)?[:=]?\\s*(1[123][0-9]\\.[0-9]{1,3})\\b','i'));
- if(m&&!values.some(v=>Number(v)===Number(m[1])))values.push(m[1]);
- return '<div style="background:#e8f0f6;color:#173b55;border-radius:6px;padding:8px"><strong>'+label+'</strong><br>'+([...new Set(values)].map(v=>safe(v)+' MHz').join('<br>')||'—')+'</div>'}).join('')+'</div><small>'+ (radioLoading?'Chargement des fréquences…':radioFailed?'Base OurAirports momentanément indisponible. ':'')+'Sources : OurAirports et ATIS SayIntentions. Données indicatives pour simulation.</small></section>';
+ const values=rows.filter(x=>re.test(x.type)).map(x=>({mhz:x.mhz,label:x.label||''}));
+ // SayIntentions is a simulation-only supplement, never overrides official values.
+ if(!official){
+  const m=bulletin.match(new RegExp('\\b(?:'+pattern+')\\s*(?:FREQ(?:UENCY)?\\s*)?[:=]?\\s*(1[123][0-9]\\.[0-9]{1,3})\\b','i'));
+  if(m&&!values.some(v=>Number(v.mhz)===Number(m[1])))values.push({mhz:m[1],label:'SI'});
+ }
+ const seen=new Set(), display=values.filter(v=>!seen.has(v.mhz+'|'+v.label)&&seen.add(v.mhz+'|'+v.label)).map(v=>safe(v.mhz)+' MHz'+(v.label?' <small>· '+safe(v.label)+'</small>':'')).join('<br>');
+ return '<div style="background:#e8f0f6;color:#173b55;border-radius:6px;padding:8px"><strong>'+label+'</strong><br>'+ (display||'—')+'</div>'}).join('')+'</div><small>'+ (radioLoading?'Chargement des fréquences… ':radioFailed?'Bases momentanément indisponibles. ':'')+(official?'<strong>Source officielle :</strong> ': 'Source secondaire : ')+sourceText+' · Données indicatives pour simulation uniquement.</small></section>';
 }
 function runwaySection(item,selection,expanded=false){
  const module=window.MSFSRunways;
