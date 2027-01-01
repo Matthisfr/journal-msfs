@@ -1,13 +1,7 @@
 name: Airport radio frequencies
+# La collecte quotidienne est intégrée à journal.yml pour éviter les annulations concurrentes.
 on:
-  push:
-    paths:
-      - '.github/workflows/airport-frequencies.yml'
-      - 'scripts/fetch_official_frequencies.py'
-      - 'tests/test_official_frequencies.py'
   workflow_dispatch:
-  schedule:
-    - cron: '25 3 * * *'
 permissions:
   contents: write
 concurrency:
