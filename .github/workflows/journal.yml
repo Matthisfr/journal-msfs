@@ -218,6 +218,7 @@ jobs:
 
       - name: Rechercher de nouvelles fiches produit (hebdomadaire)
         if: steps.gate.outputs.collect == 'true'
+        continue-on-error: true
         run: |
           # La vérification des versions se fait chaque matin sur les fiches
           # existantes. Les catalogues entiers sont rescannés le samedi.
