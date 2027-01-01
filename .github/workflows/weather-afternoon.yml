@@ -67,7 +67,7 @@ jobs:
         run: |
           git config user.name "journal-msfs-bot"
           git config user.email "journal-msfs-bot@users.noreply.github.com"
-          git add public/weather_all.json public/flight_weather.json
+          git add public/weather_all.json public/flight_weather.json public/taf_world_a-m.json public/taf_world_n-z.json
           if git diff --cached --quiet; then
             echo "Pas de changement météo à enregistrer"
             exit 0
@@ -94,11 +94,14 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/weather-pages" origin/gh-pages
           git show origin/main:public/weather_all.json > "$RUNNER_TEMP/weather-pages/weather_all.json"
           git show origin/main:public/flight_weather.json > "$RUNNER_TEMP/weather-pages/flight_weather.json"
+          git show origin/main:public/taf_world_a-m.json > "$RUNNER_TEMP/weather-pages/taf_world_a-m.json"
+          git show origin/main:public/taf_world_n-z.json > "$RUNNER_TEMP/weather-pages/taf_world_n-z.json"
           cd "$RUNNER_TEMP/weather-pages"
-          git add weather_all.json flight_weather.json
+          git add weather_all.json flight_weather.json taf_world_a-m.json taf_world_n-z.json
           if ! git diff --cached --quiet; then
             git commit -m "Journal: publication météo de 15h"
             git push origin HEAD:gh-pages
           fi
           git fetch origin gh-pages
           git show origin/gh-pages:weather_all.json | python -c 'import json,sys; print("Météo publiée :",json.load(sys.stdin)["checked_at"])'
+

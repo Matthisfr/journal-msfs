@@ -25,7 +25,7 @@ def collect(root=ROOT, local=None):
         result={}
         for node in tree.findall('.//TAF'):
             code=node.findtext('station_id')
-            if code not in coords: continue
+            if not code or len(code)!=4: continue
             seg=[]
             for f in node.findall('forecast'):
                 row={k:f.findtext(v) for k,v in {'from':'fcst_time_from','to':'fcst_time_to','change':'change_indicator','becoming':'time_becoming','wind_dir':'wind_dir_degrees','wind_kt':'wind_speed_kt','gust_kt':'wind_gust_kt','visibility_sm':'visibility_statute_mi','wx':'wx_string'}.items() if f.findtext(v) is not None}
@@ -33,7 +33,21 @@ def collect(root=ROOT, local=None):
                 seg.append(row)
             result[code]={'raw':node.findtext('raw_text'),'issued':node.findtext('issue_time'),'from':node.findtext('valid_time_from'),'to':node.findtext('valid_time_to'),'segments':seg}
         if not result: raise ValueError('TAF empty')
-        tafs=result
+        tafs={code:value for code,value in result.items() if code in coords}
+        def epoch(value):
+            if not value: return None
+            try: return int(dt.datetime.fromisoformat(value.replace('Z','+00:00')).timestamp())
+            except ValueError: return None
+        def pack(value):
+            return [value['raw'],epoch(value['issued']),epoch(value['from']),epoch(value['to']),[
+                [epoch(s.get('from')),epoch(s.get('to')),s.get('change'),epoch(s.get('becoming')),
+                 *[s.get(k) for k in ('wind_dir','wind_kt','gust_kt','visibility_sm','wx')],
+                 [[c.get('cover'),c.get('base_ft')] for c in s['clouds']]] for s in value['segments']]]
+        for suffix, test in [('a-m',lambda c:c[0]<='M'),('n-z',lambda c:c[0]>'M')]:
+            path=root/f'taf_world_{suffix}.json'
+            tmp=path.with_suffix('.tmp')
+            tmp.write_text(json.dumps({code:pack(v) for code,v in result.items() if test(code)},ensure_ascii=True,separators=(',',':')))
+            tmp.replace(path)
         checked=dt.datetime.now(dt.timezone.utc).isoformat()
     except Exception as exc: print('TAF not refreshed, previous data retained:',exc)
     data={'checked_at':checked,'tafs':tafs,'history':history}
@@ -41,3 +55,4 @@ def collect(root=ROOT, local=None):
     print(f'{len(tafs)} TAF / {len(history)} METAR stations')
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--local-taf');a=p.parse_args();collect(local=a.local_taf)
+

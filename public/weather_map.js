@@ -1,6 +1,6 @@
 /* Carte météo des aéroports du Journal — observations réelles uniquement. */
 (()=>{'use strict';
-let map,layer,loading=false,rangeCircle=null,routeLine=null,routeTimeMarker=null,coordinates={};const weatherMarkers=[];const missingMarkers=[];let nearbyCoverageStatus='';
+let map,layer,loading=false,rangeCircle=null,routeLine=null,routeTimeMarker=null,routeMilestones=null,coordinates={};const weatherMarkers=[];const missingMarkers=[];let nearbyCoverageStatus='';
 const $=id=>document.getElementById(id);
 let activeSimbriefFlight=null;
 let airportDialog=null,expandedAirportCode=null,restoringAirportCode=null;
@@ -132,7 +132,7 @@ function applyFilters(){
  const fc=new Set([...document.querySelectorAll('#wx-flight input:checked')].map(x=>x.value));
  let shown=0,shownNearby=0;
  const showNearby=$('wx-nearby-enabled')?.checked!==false;
- const visible=(item,show)=>{show=show||item.marker.isPopupOpen()||item.icao===expandedAirportCode||item.icao===restoringAirportCode;if(show&&!layer.hasLayer(item.marker))layer.addLayer(item.marker);else if(!show&&layer.hasLayer(item.marker))layer.removeLayer(item.marker)};
+ const visible=(item,show)=>{show=show||selectedAirportCodes().includes(item.icao)||item.marker.isPopupOpen()||item.icao===expandedAirportCode||item.icao===restoringAirportCode;if(show&&!layer.hasLayer(item.marker))layer.addLayer(item.marker);else if(!show&&layer.hasLayer(item.marker))layer.removeLayer(item.marker)};
  for(const x of weatherMarkers){const show=(!x.approximate||showNearby)&&fc.has(x.flight)&&x.kinds.some(k=>wx.has(k));visible(x,show);if(show){shown++;if(x.approximate)shownNearby++}}
  for(const item of missingMarkers)visible(item,wx.size===7&&fc.size===4);
  const count=$('weather-map-count');if(count){const nearby=weatherMarkers.filter(x=>x.approximate).length;count.textContent=shown+' météos affichées (dont '+shownNearby+' approximatives) · '+(weatherMarkers.length-nearby)+' METAR locaux · '+nearby+' météos voisines · '+missingMarkers.length+' sans météo'+(nearbyCoverageStatus==='partial'?' · Cache mondial indisponible : stations du Journal seulement':nearbyCoverageStatus==='unavailable'?' · Météo voisine indisponible':'');}
@@ -214,6 +214,7 @@ function updateRouteLegend(f,legs){
 
 function updateFlightRange(){
  const info=$('flight-range-info'),orig=$('simbrief-departure')?.value.trim().toUpperCase()||'',dest=$('simbrief-arrival')?.value.trim().toUpperCase()||'';
+ if(map&&layer){for(const code of [orig,dest])if(code)ensureSelectedAirport(code);for(const code of dynamicAirports)if(![orig,dest].includes(code)){const item=markerItem(code);if(item&&!item.marker.isPopupOpen()&&code!==expandedAirportCode){layer.removeLayer(item.marker);for(const list of [weatherMarkers,missingMarkers]){const i=list.indexOf(item);if(i>=0)list.splice(i,1)}dynamicAirports.delete(code)}}}
  updateAirportLabelColors();
  const minutes=Number($('flight-duration')?.value||120),nm=distanceForMinutes(minutes);
  const forecast=$('simbrief-estimated-time');
@@ -221,6 +222,7 @@ function updateFlightRange(){
  if(!info)return;
  if(map&&rangeCircle){map.removeLayer(rangeCircle);rangeCircle=null}
  if(map&&routeLine){map.removeLayer(routeLine);routeLine=null}
+ if(map&&routeMilestones){map.removeLayer(routeMilestones);routeMilestones=null}
  if(map)updateRouteLegend(null,[]);
  if(map&&routeTimeMarker){map.removeLayer(routeTimeMarker);routeTimeMarker=null}
  const a=airportPoint(orig),b=airportPoint(dest);
@@ -233,6 +235,8 @@ function updateFlightRange(){
    if(exact&&fixes.length>=2){
     const legs=procedureLegs(exact,a,b);
     routeLine=L.featureGroup(legs.map(l=>L.polyline(l.points,{color:procedureColors[l.kind],weight:l.kind==='route'?3:4,opacity:.95,interactive:false}))).addTo(map);
+    routeMilestones=L.layerGroup().addTo(map);
+    for(const p of exact.route_points||[]){const name=String(p.name||'').toUpperCase().replace('/','');if(!validSimbriefPoint(p)||!['TOC','TOD','TC','TD'].includes(name))continue;const label=['TOC','TC'].includes(name)?'TOC':'TOD';L.marker([+p.lat,+p.lon],{zIndexOffset:1300,icon:L.divIcon({className:'efb-milestone',html:'<span class="'+label.toLowerCase()+'">'+label+'</span>',iconSize:[48,25],iconAnchor:[24,12]})}).bindTooltip(label+' · '+safe(p.altitude_ft??'—')+' ft · '+safe(p.time_total||'—')).addTo(routeMilestones)}
     updateRouteLegend(exact,legs);
    }else routeLine=L.polyline(points,{color:procedureColors.route,weight:3,dashArray:'8 6',interactive:false}).addTo(map);
    const duration=minutesForDistance(dist);
@@ -304,7 +308,31 @@ function popupAirportActions(icao){
  return '<div class="wx-popup-actions"><button type="button" data-flight-airport="'+code+'" data-flight-field="departure">✈ Départ</button><button type="button" data-flight-airport="'+code+'" data-flight-field="arrival">⌖ Arrivée</button></div>';
 }
 
-let worldIndexPromise;
+let worldIndexPromise,worldRunwayPromise,worldMetadataPromise;const dynamicAirports=new Set(),airportLookupPending=new Set(),airportLookupFailed=new Map();
+function selectedAirportCodes(){return ['simbrief-departure','simbrief-arrival'].map(id=>$(id)?.value.trim().toUpperCase()).filter(Boolean)}
+function loadWorldAirportIndex(){return worldIndexPromise??=(fetch('world_airports.json').then(r=>{if(!r.ok)throw Error('Index indisponible');return r.json()}).catch(e=>{worldIndexPromise=null;throw e}))}
+async function ensureSelectedAirport(code){
+ if(!/^[A-Z0-9]{4}$/.test(code)||markerItem(code)||airportLookupPending.has(code)||Date.now()-(airportLookupFailed.get(code)||0)<60000)return;
+ airportLookupPending.add(code);
+ try{const world=await loadWorldAirportIndex().catch(()=>({})),a=world[code],f=[activeSimbriefFlight?.origin,activeSimbriefFlight?.destination,...(activeSimbriefFlight?.alternates||[])].find(x=>x?.icao===code);
+ const p=a?{lat:+a[0],lon:+a[1],name:a[2],country_code:a[3]||f?.country_code}:f?{lat:+f.lat,lon:+f.lon,name:f.name,country_code:f.country_code}:null;
+ if(!p||!Number.isFinite(p.lat)||!Number.isFinite(p.lon)){airportLookupFailed.set(code,Date.now());return}
+ if(!selectedAirportCodes().includes(code)||markerItem(code))return;
+ coordinates[code]={...p,...coordinates[code]};dynamicAirports.add(code);createMapItem(code,coordinates[code],p.name,null);applyFilters();
+ updateFlightRange();window.MSFSFlightEFB?.ensureTAF(code);refreshAirportWeather(code);ensureWorldMetadata(code);
+ }finally{airportLookupPending.delete(code)}
+}
+async function ensureWorldMetadata(code){if(coordinates[code]?.country_code)return;try{
+ worldMetadataPromise??=fetch('https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(csv=>{const parse=s=>[...s.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map(m=>(m[1]??m[2]).replace(/""/g,'"')),lines=csv.split(/\r?\n/),cols=parse(lines.shift()),out={};for(const line of lines){const row=parse(line),v=k=>row[cols.indexOf(k)],id=v('ident');if(id?.length===4)out[id]={country_code:v('iso_country'),elevation_ft:v('elevation_ft')};}return out}).catch(e=>{worldMetadataPromise=null;throw e});
+ const info=(await worldMetadataPromise)[code];if(info&&coordinates[code]){Object.assign(coordinates[code],info);updateAirportPopup(code);}
+ }catch(e){console.warn('Métadonnées mondiales indisponibles',e)}}
+async function ensureWorldRunways(code){
+ if(runwayIndex[code]?.length)return;
+ try{worldRunwayPromise??=fetch('https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/runways.csv').then(r=>{if(!r.ok)throw Error(r.status);return r.text()}).then(csv=>{const parse=s=>[...s.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map(m=>(m[1]??m[2]).replace(/""/g,'"')),lines=csv.split(/\r?\n/),cols=parse(lines.shift()),out={};for(const line of lines){const row=parse(line),v=k=>row[cols.indexOf(k)],n=k=>v(k)?Number(v(k)):null,id=v('airport_ident');if(!id||!v('le_ident')||!v('he_ident'))continue;const pos=e=>{const lat=n(e+'_latitude_deg'),lon=n(e+'_longitude_deg');return lat!=null&&lon!=null?[lat,lon]:null};(out[id]??=[]).push({a:v('le_ident'),b:v('he_ident'),length_m:Math.round((n('length_ft')||0)*.3048),width_m:Math.round((n('width_ft')||0)*.3048),surface:v('surface'),closed:v('closed')==='1',a_pos:pos('le'),b_pos:pos('he'),a_heading:n('le_heading_degT'),b_heading:n('he_heading_degT')})}return out}).catch(e=>{worldRunwayPromise=null;throw e});
+ const rows=(await worldRunwayPromise)[code];if(rows?.length){runwayIndex[code]=rows;updateAirportPopup(code)}
+ }catch(e){console.warn('Pistes mondiales indisponibles',e)}
+}
+
 function wishlistLink(code){
  return 'https://github.com/Matthisfr/journal-msfs/issues/new?title='+encodeURIComponent('[AIRPORT-WISHLIST] ADD '+code)+'&body='+encodeURIComponent('Demande personnelle pour le Journal MSFS.');
 }
@@ -315,8 +343,7 @@ function installAirportLongPress(el){
  async function identify(pos){
   const popup=L.popup({maxWidth:340}).setLatLng(pos).setContent('Identification de l’aéroport…').openOn(map);
   try{
-   if(!worldIndexPromise)worldIndexPromise=fetch('world_airports.json').then(r=>{if(!r.ok)throw Error('Index indisponible');return r.json()}).catch(e=>{worldIndexPromise=null;throw e});
-   const index=await worldIndexPromise;
+   const index=await loadWorldAirportIndex();
    let best=null,min=12000;
    for(const [code,a] of Object.entries(index)){
     if(!Array.isArray(a)||!Number.isFinite(Number(a[0]))||!Number.isFinite(Number(a[1])))continue;
@@ -446,12 +473,15 @@ async function refreshLiveSayIntentions(code,force=false){
   const roles=pattern=>[...new Set([...atis.toUpperCase().matchAll(pattern)].flatMap(m=>codes(m[1])))];
   const arrival=roles(/\b(?:ARVG|ARRIVING|ARRIVAL|LANDING)\s+(?:RWYS?|RUNWAYS?)\s+((?:\d{1,2}[LRC]?)(?:\s*(?:,|AND|\/)\s*\d{1,2}[LRC]?)*)/g);
   const departure=roles(/\b(?:DPTG|DEPARTING|DEPARTURE|TAKEOFF)\s+(?:RWYS?|RUNWAYS?)\s+((?:\d{1,2}[LRC]?)(?:\s*(?:,|AND|\/)\s*\d{1,2}[LRC]?)*)/g);
+  const combined=roles(/\b(?:ARVG|ARRIVING|ARRIVAL|LANDING|ARR|DPTG|DEPARTING|DEPARTURE|TAKEOFF|DEP)S?\s*(?:AND|&|\/|ET)\s*(?:ARVG|ARRIVING|ARRIVAL|LANDING|ARR|DPTG|DEPARTING|DEPARTURE|TAKEOFF|DEP)S?\s+(?:RWYS?|RUNWAYS?)\s+((?:\d{1,2}[LRC]?)(?:\s*(?:,|AND|\/)\s*\d{1,2}[LRC]?)*)/g);
+  for(const rw of combined){if(!arrival.includes(rw))arrival.push(rw);if(!departure.includes(rw))departure.push(rw)}
   liveRunwayActivity.set(code,{atis,arrival,departure,active:codes(a.active_runway),checked_at:new Date().toISOString(),state:'ok'});
   airportSIStatus.set(code,atis?'✓ ATIS SayIntentions actualisé.':'SayIntentions : aucun ATIS disponible.');
  }catch(_){airportSIStatus.set(code,'SayIntentions : actualisation indisponible ; vérifie les clés ou réessaie.')}finally{clearTimeout(timeout);updateAirportPopup(code)}
 }
 async function refreshAirportData(code,force=false){
  if(!/^[A-Z0-9]{4}$/.test(code)||!markerItem(code)||airportDataPending.has(code))return;
+ window.MSFSFlightEFB?.ensureTAF(code);ensureWorldRunways(code);ensureWorldMetadata(code);
  const previous=airportRefreshAttempts.get(code);
  if(!force&&previous!==undefined&&Date.now()-previous<LIVE_REFRESH_MS)return;
  airportRefreshAttempts.set(code,Date.now());airportDataPending.add(code);
@@ -492,13 +522,17 @@ async function refreshPublishedRunways(force=false){
  return runwayActivityPending;
 }
 function airportWeatherSelection(item){
- return profile()?.chooseWeatherSource(item.report,activityFor(item.icao),weatherSourceChoices.get(item.icao)||'atis')||{source:'none',data:null,reason:'Module météo indisponible'};
+ const requested=weatherSourceChoices.get(item.icao)||'atis';
+ const taf=requested==='taf'?window.MSFSFlightEFB?.tafSelection(item.icao):null;if(taf?.data)return taf;
+ const chosen=profile()?.chooseWeatherSource(item.report,activityFor(item.icao),requested==='taf'?'atis':requested);
+ if(requested==='taf'&&chosen)chosen.reason='TAF hors période ou indisponible · '+(chosen.reason||'source de secours');
+ return chosen||{source:'none',data:null,reason:'Module météo indisponible'};
 }
 function weatherSourceControls(item,selection){
- const label=selection.source==='atis'?'ATIS SayIntentions':selection.source==='metar'?'METAR'+(selection.station?' · '+selection.station:'')+(item.report?.manual_source?' · '+item.report.manual_source:''):'Indisponible';
+ const label=selection.source==='taf'?'TAF NOAA · prévision '+selection.forecastLabel:selection.source==='atis'?'ATIS SayIntentions':selection.source==='metar'?'METAR'+(selection.station?' · '+selection.station:'')+(item.report?.manual_source?' · '+item.report.manual_source:''):'Indisponible';
  const stamp=Number.isFinite(selection.observedAt)?' · '+new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(selection.observedAt))+' UTC':'';
- const buttons=[['atis','ATIS SayIntentions'],['metar','METAR']].map(([value,name])=>'<button type="button" data-wx-weather-source="'+value+'" data-wx-source-airport="'+safe(item.icao)+'" aria-pressed="'+(selection.source===value)+'">'+name+'</button>').join('');
- return '<div class="wx-source-switch"><div class="wx-source-buttons" role="group" aria-label="Source des dessins météo">'+buttons+'</div><div class="wx-source-current"><strong>Source des dessins : </strong>'+'<span style="font-weight:600;color:'+(Number.isFinite(selection.observedAt)?Date.now()-selection.observedAt<=3600000?'#167044':Date.now()-selection.observedAt<=7200000?'#9a5700':'#b42318':'#526c7c')+'">'+safe(label+stamp)+'</span>'+(selection.old?' · bulletin ancien':'')+(selection.reason?'<span> · '+safe(selection.reason)+'</span>':'')+'</div></div>';
+ const buttons=[['atis','ATIS SayIntentions'],['metar','METAR'],...(window.MSFSFlightEFB?.hasTAF(item.icao)?[['taf','TAF']]:[])].map(([value,name])=>'<button type="button" data-wx-weather-source="'+value+'" data-wx-source-airport="'+safe(item.icao)+'" aria-pressed="'+(selection.source===value)+'">'+name+'</button>').join('');
+ return '<div class="wx-source-switch"><div class="wx-source-buttons" role="group" aria-label="Source des dessins météo">'+buttons+'</div><div class="wx-source-current"><strong>Source des dessins : </strong>'+'<span style="font-weight:600;color:'+(selection.source==='taf'?'#176ba9':Number.isFinite(selection.observedAt)?Date.now()-selection.observedAt<=3600000?'#167044':Date.now()-selection.observedAt<=7200000?'#9a5700':'#b42318':'#526c7c')+'">'+safe(label+stamp)+'</span>'+(selection.old?' · bulletin ancien':'')+(selection.reason?'<span> · '+safe(selection.reason)+'</span>':'')+'</div></div>';
 }
 let radioIndex=null,radioLoading=false,radioFailed=false,radioReady=false,officialRadio={},radioChecked='';
 async function loadRadioIndex(){
@@ -547,7 +581,7 @@ function radioSection(code){
 function runwaySection(item,selection,expanded=false){
  const module=window.MSFSRunways;
  if(!module)return '';
- return module.render(runwayIndex[item.icao],activityFor(item.icao),selection.data?.wind||null,{icao:item.icao,approximate:selection.approximate===true,windSource:selection.source==='atis'?'ATIS SayIntentions':selection.source==='metar'?'METAR':'',includeAtis:!expanded,liveConfigured:!!sayintentionsEndpoint});
+ return module.render(runwayIndex[item.icao],activityFor(item.icao),selection.data?.wind||null,{icao:item.icao,approximate:selection.approximate===true,windSource:selection.source==='taf'?'TAF · prévision':selection.source==='atis'?'ATIS SayIntentions':selection.source==='metar'?'METAR':'',includeAtis:!expanded,liveConfigured:!!sayintentionsEndpoint});
 }
 
 
@@ -631,13 +665,15 @@ function airportWeatherActions(code,embedded=false){
 function airportWeatherPopup(item,expanded=false,embedded=false){
  const code=item.icao,a=item.report,c=coordinates[code],selection=airportWeatherSelection(item);
  const title=safe(airportPopupTitle(code,c,a?.approximate?null:a?.name,item.name));
- const start='<div class="wx-popup"><h3>'+(selection.source==='atis'?weatherIconFromProfile(selection.data).html:a?weatherIcon(a).html:'❔ ') +title+'</h3>';
+ const start='<div class="wx-popup"><h3>'+(['atis','taf'].includes(selection.source)?weatherIconFromProfile(selection.data).html:a?weatherIcon(a).html:'❔ ') +title+'</h3>';
  const actions=airportWeatherActions(code,embedded),approx=a?.approximate===true,source=String(a?.source_icao||'');
  const origin=source+(a?.source_name&&a.source_name!==source?' — '+a.source_name:'');
  const warning=approx?'<div class="wx-nearby-warning"><strong>★ MÉTÉO APPROXIMATIVE (METAR)</strong><br>Pas de METAR local récent. Bulletin de la station voisine '+safe(origin)+' à '+safe(Number(a.distance_nm).toLocaleString('fr-FR',{maximumFractionDigits:1}))+' NM.<br>Les conditions locales peuvent être très différentes.</div>':'';
  const d=new Date(a?.observed_at),stamp=Number.isFinite(d.getTime())?new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)+' UTC':'Heure inconnue';
- const header=start+actions+weatherSourceControls(item,selection);
- const weather=selection.source==='atis'?profile().renderParsed(selection.data,{sourceLabel:'ATIS SayIntentions'}):selection.source==='metar'?profile().render(a.raw,{approximate:approx,source,sourceLabel:'METAR'}):'<p>Aucun bulletin météo exploitable pour les dessins.</p>';
+ const ofp=[activeSimbriefFlight?.origin,activeSimbriefFlight?.destination,...(activeSimbriefFlight?.alternates||[])].find(p=>p?.icao===code);
+ const ta=Number(ofp?.transition_altitude_ft)||Number(String(activityFor(code)?.atis||'').match(/\b(?:TRANSITION ALTITUDE|TRANS ALT)\s*(?:IS\s*)?(\d[\d ,]{2,6})/i)?.[1]?.replace(/[ ,]/g,''))||null;
+ const header=start+'<p class="efb-transition"><b>Altitude de transition :</b> '+(ta?safe(ta.toLocaleString('fr-FR'))+' ft · '+(ofp?.transition_altitude_ft?'OFP SimBrief':'ATIS SayIntentions'):'non renseignée')+'</p>'+actions+weatherSourceControls(item,selection);
+ const weather=selection.source==='taf'?profile().renderParsed(selection.data,{sourceLabel:'TAF NOAA · '+selection.forecastLabel}):selection.source==='atis'?profile().renderParsed(selection.data,{sourceLabel:'ATIS SayIntentions'}):selection.source==='metar'?profile().render(a.raw,{approximate:approx,source,sourceLabel:'METAR'}):'<p>Aucun bulletin météo exploitable pour les dessins.</p>';
  const runways=runwaySection(item,selection,expanded)+radioSection(code);
  const atis=expanded?(window.MSFSRunways?.renderAtis?.(activityFor(code),{liveConfigured:!!sayintentionsEndpoint})||''):'';
  const metar='<h4>METAR / Bulletin original</h4>'+warning+(a?'<p class="wx-observation"><strong>Observation METAR'+(approx?' de '+safe(source):'')+' :</strong> '+safe(stamp)+(a.manual_source?'<span class="wx-source-note">Source : VATSIM · actualisation locale sur cet appareil</span>':'')+'</p><pre class="wx-metar-raw">'+safe(a.raw||'METAR absent')+'</pre><h4>Décodage du METAR'+(approx?' voisin':'')+'</h4>'+decode(a.raw):'<p>Aucun METAR local récent ni bulletin voisin admissible dans un rayon de 50 NM.</p>');
@@ -713,7 +749,7 @@ async function refreshAirportWeather(code){
 document.addEventListener('click',e=>{
  const btn=e.target.closest?.('[data-wx-weather-source]');if(!btn)return;
  const code=btn.dataset.wxSourceAirport,value=btn.dataset.wxWeatherSource;
- if(!markerItem(code)||!['atis','metar'].includes(value))return;
+ if(!markerItem(code)||!['atis','metar','taf'].includes(value))return;
  e.preventDefault();weatherSourceChoices.set(code,value);updateAirportPopup(code);
 });
 document.addEventListener('click',e=>{const btn=e.target.closest?.('[data-wx-refresh-airport]');if(btn){e.preventDefault();refreshAirportData(btn.dataset.wxRefreshAirport,true)}});
@@ -742,8 +778,8 @@ function renderWeatherStations(weather,coords,names){
   }
   for(const [icao,c] of Object.entries(coords)){
    const report=published.get(icao);
-   if(!validCoords(c)||(!report&&!names.has(icao)))continue;
-   createMapItem(icao,c,names.get(icao),report);
+   if(!validCoords(c)||(!report&&!names.has(icao)&&!dynamicAirports.has(icao)))continue;
+   createMapItem(icao,c,names.get(icao)||c.name,report);
    if(report)bounds.push([Number(c.lat),Number(c.lon)]);
   }
   restoringAirportCode=openCode||null;
@@ -855,21 +891,25 @@ window.MSFSFlightMap={
  airportBriefing(code){
   const item=markerItem(code);if(item)return airportWeatherPopup(item,true,true);
   const airport=[activeSimbriefFlight?.origin,activeSimbriefFlight?.destination].find(a=>a?.icao===code);
-  if(airport)return '<div class="wx-popup"><h3>'+safe(airportPopupTitle(code,coordinates[code],airport.name))+'</h3><p>Aéroport hors de la carte météo. Bulletin de l’OFP uniquement, non actualisé.</p>'+(airport.metar?'<pre class="wx-metar-raw">'+safe(airport.metar)+'</pre>':'')+(airport.taf?'<h4>TAF de l’OFP</h4><pre class="wx-metar-raw">'+safe(airport.taf)+'</pre>':'')+'</div>';
-  if(map)return '<p class="efb-muted">Cet aéroport n’est pas disponible dans la carte météo.</p>';
+  if(airport)return '<div class="wx-popup"><h3>'+safe(airportPopupTitle(code,coordinates[code],airport.name))+'</h3><p>Chargement de l’aéroport mondial. Bulletin de l’OFP en attendant.</p>'+(airport.metar?'<pre class="wx-metar-raw">'+safe(airport.metar)+'</pre>':'')+(airport.taf?'<h4>TAF de l’OFP</h4><pre class="wx-metar-raw">'+safe(airport.taf)+'</pre>':'')+'</div>';
+  if(map)return '<p class="efb-muted">Recherche dans l’index mondial des aéroports…</p>';
   return null;
  },
- openAirportBriefing(code){if(!markerItem(code))return;loadRadioIndex();refreshAirportData(code)},
+ openAirportBriefing(code){if(!markerItem(code)){ensureSelectedAirport(code);return;}loadRadioIndex();refreshAirportData(code)},
+ refreshAirport: updateAirportPopup,
  refreshPopup:()=>{for(const item of [...weatherMarkers,...missingMarkers])if(item.marker.isPopupOpen()||item.icao===expandedAirportCode)updateAirportPopup(item.icao)},
  overlay(name,points,color){
   if(!map)return;let group=efbLayers.get(name);
   if(!group){group=L.layerGroup().addTo(map);efbLayers.set(name,group)}
   group.clearLayers();
   for(const p of points){if(p.lat==null||p.lon==null||!Number.isFinite(Number(p.lat))||!Number.isFinite(Number(p.lon)))continue;
-   L.circleMarker([Number(p.lat),Number(p.lon)],{radius:name==='storms'?12:5,color,fillColor:color,fillOpacity:name==='storms'?.25:.85,weight:2}).bindTooltip(safe(p.label||name)+'<br>'+safe(p.detail||''),{direction:'top'}).addTo(group)
+   const symbols={storms:'⛈️',clouds:'☁️',winds:'💨',precip:p.snow?'🌨️':'🌧️'};
+   const marker=symbols[name]?L.marker([+p.lat,+p.lon],{icon:L.divIcon({className:'efb-weather-marker',html:'<span class="efb-wx-symbol '+name+'">'+symbols[name]+'</span>',iconSize:[32,32],iconAnchor:[name==='clouds'?30:name==='winds'?0:16,name==='precip'?0:16]}),zIndexOffset:300}):L.circleMarker([+p.lat,+p.lon],{radius:5,color,fillColor:color,fillOpacity:.85,weight:2});
+   marker.bindTooltip(safe(p.label||name)+'<br>'+safe(p.detail||''),{direction:'top'}).addTo(group)
   }
  },
  radar(url){if(!map)return;if(efbRadar){map.removeLayer(efbRadar);efbRadar=null}if(url)efbRadar=L.tileLayer(url,{opacity:.55,maxNativeZoom:7,maxZoom:19,attribution:'Radar © RainViewer'}).addTo(map)}
 };
 
 })();
+

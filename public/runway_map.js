@@ -71,15 +71,15 @@
     const inset=Math.min(6,d*.08),length=Math.min(36,Math.max(14,d*.42));
     const scale=Math.min(1,length/30),head=Math.min(15,length*.55);
     start=[start[0]+u*inset-v*offset,start[1]+v*inset+u*offset];
-    const colors={arrival:['#b8ecff','#073e68'],departure:['#ccffd9','#064829'],active:['#f5fff6','#214f3a']};
+    const colors={arrival:['#63d4ff','#073e68'],departure:['#78f09b','#064829'],active:['#f5fff6','#214f3a']};
     const [fill,stroke]=colors[role],points=arrowPoints(start,u,v,length,head,(offset?6.5:8)*scale,2.4*scale);
     const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
     arrowBoxes.push({x:(minX+maxX)/2,y:(minY+maxY)/2,w:maxX-minX,h:maxY-minY});
-    arrows.push('<polygon points="'+points.map(pt).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.25" stroke-linejoin="round" data-runway-role="'+role+'"/>');
+    arrows.push('<polygon points="'+points.map(pt).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.25" stroke-linejoin="round" data-runway-role="'+role+'"><title>'+roleLabel({arrival:role==='arrival',departure:role==='departure',active:role==='active'})+'</title></polygon>');
    };
    for(const [start,u,v,role] of [[a,ux,uy,ar],[b,-ux,-uy,br]]){
-    if(role.arrival)dirArrow(start,u,v,'arrival',role.departure?-8:0);
-    if(role.departure)dirArrow(start,u,v,'departure',role.arrival?8:0);
+    if(role.arrival)dirArrow(start,u,v,'arrival',role.departure?-14:0);
+    if(role.departure)dirArrow(start,u,v,'departure',role.arrival?14:0);
     if(role.active&&!role.arrival&&!role.departure)dirArrow(start,u,v,'active');
    }
    if(proj.lines.length<=5){
@@ -167,3 +167,4 @@
  }
  return {runwayCode,bearing,heading,components,activityState,projection,renderAtis,render};
 });
+
