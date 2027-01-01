@@ -104,11 +104,12 @@ const WX_PALETTE=[
  {label:'À l’altitude prévue',items:[['efb-clouds','☁️','Couverture nuageuse'],['efb-winds','💨','Vent'],['efb-temp','🌡️','Température'],['efb-humidity','💧','Humidité relative'],['efb-cold','❄️','Conditions froides et humides (indication seulement)']]},
  {label:'Surface',items:[['efb-precip','🌧️','Précipitations au sol'],['efb-storms','⛈️','Orages prévus / METAR'],['efb-radar','◉','Radar pluie (carte uniquement)']]}
 ];
+function paletteBulk(){return '<span class="efb-wx-bulk" role="group" aria-label="Commandes de la palette"><button type="button" class="efb-wx-bulk-btn" data-wx-all="on" title="Tout activer" aria-label="Tout activer">✓ <span>Tout activer</span></button><button type="button" class="efb-wx-bulk-btn" data-wx-all="off" title="Tout désactiver" aria-label="Tout désactiver">× <span>Tout désactiver</span></button></span>';}
 function weatherPalette(mirror=false){
  return '<div class="efb-wx-palette" role="group" aria-label="Couches météo">'+WX_PALETTE.map(group=>{
   const items=group.items.filter(([id])=>!mirror||id!=='efb-radar');
   return items.length?'<div class="efb-wx-palette-group" role="group" aria-label="'+esc(group.label)+'"><span class="efb-wx-palette-label">'+esc(group.label)+'</span><div class="efb-wx-palette-buttons">'+items.map(([id,icon,label])=>mirror?'<button type="button" class="efb-wx-toggle" data-wx-toggle="'+id+'" aria-pressed="false" aria-label="'+esc(label)+'" title="'+esc(label)+'"><span aria-hidden="true">'+icon+'</span></button>':'<label class="efb-wx-toggle" title="'+esc(label)+'"><input id="'+id+'" type="checkbox" aria-label="'+esc(label)+'" '+(id==='efb-waypoints'?'checked':'')+'><span aria-hidden="true">'+icon+'</span></label>').join('')+'</div></div>':'';
- }).join('')+(mirror?'':'<button type="button" class="efb-wx-toggle efb-wx-refresh" id="efb-forecast" title="Actualiser les prévisions météo" aria-label="Actualiser les prévisions météo">↻</button>')+'</div>'+'<div class="efb-wx-bulk" role="group" aria-label="Commandes de la palette"><button type="button" class="efb-wx-bulk-btn" data-wx-all="on" title="Tout activer" aria-label="Tout activer">✓ <span>Tout activer</span></button><button type="button" class="efb-wx-bulk-btn" data-wx-all="off" title="Tout désactiver" aria-label="Tout désactiver">× <span>Tout désactiver</span></button></div>';
+ }).join('')+(mirror?'':'<button type="button" class="efb-wx-toggle efb-wx-refresh" id="efb-forecast" title="Actualiser les prévisions météo" aria-label="Actualiser les prévisions météo">↻</button>')+'</div>';
 }
 function setPaletteAll(enabled,mirror){
  // The profile is a mirror of the route palette, except for map-only radar.
@@ -294,8 +295,8 @@ function mount(){
  $('efb-airport-brief').innerHTML='<div class="efb-briefing-airports-title">Aéroports du vol</div><details class="efb-panel efb-airport-accordion" id="efb-airport-departure"><summary>Départ</summary><div class="efb-airport-content"></div></details><details class="efb-panel efb-airport-accordion" id="efb-airport-arrival"><summary>Arrivée</summary><div class="efb-airport-content"></div></details>';
  for(const id of ['efb-airport-departure','efb-airport-arrival'])$(id).addEventListener('toggle',e=>{const panel=e.currentTarget;if(panel.open){panel.dataset.requested='';renderAirportBriefings(panel.dataset.icao)}});
  document.addEventListener('msfs:airport-briefing-refresh',e=>renderAirportBriefings(e.detail?.icao));
- $('flight-efb-map-tools').innerHTML='<section class="efb-panel efb-wx-palette-panel"><div class="efb-heading"><h3>Météo en route</h3></div>'+weatherPalette()+'<small id="efb-radar-status"></small><small id="efb-forecast-status" role="status" aria-live="polite"></small></section>';
- $('flight-efb-bottom').innerHTML='<details class="efb-panel" id="efb-profile-panel" open><summary>Profil vertical du vol</summary><div id="efb-profile-palette">'+weatherPalette(true)+'</div><div id="efb-profile"></div></details>';
+ $('flight-efb-map-tools').innerHTML='<section class="efb-panel efb-wx-palette-panel"><div class="efb-heading efb-palette-heading"><h3>Météo en route</h3>'+paletteBulk()+'</div>'+weatherPalette()+'<small id="efb-radar-status"></small><small id="efb-forecast-status" role="status" aria-live="polite"></small></section>';
+ $('flight-efb-bottom').innerHTML='<details class="efb-panel" id="efb-profile-panel" open><summary class="efb-palette-heading"><span class="efb-profile-title">Profil vertical du vol</span>'+paletteBulk()+'</summary><div id="efb-profile-palette">'+weatherPalette(true)+'</div><div id="efb-profile"></div></details>';
  const local=new Date(Date.now()-new Date().getTimezoneOffset()*60000);$('efb-departure-time').value=local.toISOString().slice(0,16);
  const loadLatest=()=>window.MSFSFlightMap?.loadLatest();
  $('efb-load').onclick=loadLatest;
@@ -306,7 +307,7 @@ function mount(){
  $('flight-efb-prep').addEventListener('change',renderFinder);
  $('flight-efb').addEventListener('change',()=>{forecastRun++;forecastPendingKey='';weatherPoints=[];render();if(forecastEnabled())forecast();window.MSFSFlightMap?.refreshPopup()});
  $('flight-efb-map-tools').addEventListener('change',refreshPalette);
- for(const id of ['flight-efb-map-tools','efb-profile-palette'])$(id).addEventListener('click',e=>{const button=e.target.closest('[data-wx-all]');if(button)setPaletteAll(button.dataset.wxAll==='on',id==='efb-profile-palette')});
+ for(const id of ['flight-efb-map-tools','efb-profile-panel'])$(id).addEventListener('click',e=>{const button=e.target.closest('[data-wx-all]');if(button){e.preventDefault();e.stopPropagation();setPaletteAll(button.dataset.wxAll==='on',id==='efb-profile-panel')}});
  $('efb-results').addEventListener('click',e=>{const b=e.target.closest('[data-efb-airport]');if(b)window.MSFSFlightMap?.setAirport('arrival',b.dataset.efbAirport)});
  document.addEventListener('msfs:simbrief-live',e=>{latest=e.detail;render()});
  document.addEventListener('msfs:flight-plan-change',()=>{const route=origin()+':'+dest()+':'+(selected()?.generated_at||'');if(route!==lastRoute){lastRoute=route;forecastRun++;forecastPendingKey='';weatherPoints=[];if(forecastEnabled())setTimeout(forecast,100)}render()});

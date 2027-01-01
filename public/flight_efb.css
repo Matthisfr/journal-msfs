@@ -168,3 +168,15 @@
 #meteo .efb-wx-bulk .efb-wx-bulk-btn:focus-visible{outline:2px solid #c1eaff;outline-offset:2px}
 #meteo #wx-reset.efb-wx-bulk-btn span{font-size:11px;line-height:1.2}
 @media(max-width:600px){#meteo .efb-top-metrics{gap:4px}#meteo .efb-top-metrics>div{padding:3px 5px;gap:3px}#meteo .efb-top-metrics span{font-size:10px}}
+
+/* Identical right-aligned controls on the three palette headings. */
+#meteo #wx-filters .wx-filter-head,#meteo .efb-palette-heading{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;min-height:32px}
+#meteo .efb-wx-bulk{display:inline-flex;justify-content:flex-end;align-items:center;gap:5px;flex-wrap:nowrap;margin:0 0 0 auto;flex:0 0 auto}
+#meteo .efb-wx-bulk .efb-wx-bulk-btn,#meteo #wx-filters #wx-reset.efb-wx-bulk-btn{box-sizing:border-box;min-height:32px;padding:5px 8px;gap:4px;border-radius:6px;font:600 11px/1.2 system-ui,sans-serif;color:#cbe2f0;white-space:nowrap}
+#meteo #wx-filters #wx-reset.efb-wx-bulk-btn:hover{color:#fff;border-color:#76d2ed}
+#meteo #efb-profile-panel>summary{list-style:none;cursor:pointer}
+#meteo #efb-profile-panel>summary::-webkit-details-marker{display:none}
+#meteo #efb-profile-panel>summary .efb-profile-title::before{content:'▸';display:inline-block;margin-right:7px;color:#abc4d8}
+#meteo #efb-profile-panel[open]>summary .efb-profile-title::before{content:'▾'}
+#meteo #efb-profile-panel>summary .efb-profile-title{font-size:14px;font-weight:650}
+@media(max-width:480px){#meteo .efb-wx-bulk .efb-wx-bulk-btn,#meteo #wx-filters #wx-reset.efb-wx-bulk-btn{padding:5px 6px;font-size:10px;gap:3px}#meteo #wx-filters #wx-reset.efb-wx-bulk-btn span{font-size:10px}}
