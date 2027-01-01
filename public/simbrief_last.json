@@ -1,173 +1,494 @@
 {
   "state": "ok",
   "username": "Matthis",
-  "retrieved_at": "2027-01-01T08:09:41.412422+00:00",
+  "retrieved_at": "2027-01-01T11:56:23.955125+00:00",
   "origin": {
     "icao": "ENGM",
-    "name": "GARDERMOEN"
+    "name": "GARDERMOEN",
+    "lat": 60.202778,
+    "lon": 11.083889,
+    "elevation_ft": 682.0,
+    "transition_altitude_ft": 7000.0,
+    "transition_level_ft": 8000.0,
+    "plan_rwy": "01L",
+    "metar": "ENGM 310820Z 04006KT 9999 4000SE -SN BKN013 M02/M03 Q0990 TEMPO 4000 -SN BKN008",
+    "metar_time": "2026-12-31T08:20:00Z",
+    "taf": "ENGM 310646Z 3106/0106 02005KT 9000 SCT003 BKN015\nTEMPO 3106/3115 1400 SN BKN002\nTEMPO 3115/0101 3000 SNRA BKN004\nTEMPO 0101/0106 3000 SN VV006",
+    "taf_time": "2026-12-31T06:46:00Z"
   },
   "destination": {
     "icao": "LSGG",
-    "name": "GENEVA"
+    "name": "GENEVA",
+    "lat": 46.238333,
+    "lon": 6.109444,
+    "elevation_ft": 1411.0,
+    "transition_altitude_ft": 7000.0,
+    "transition_level_ft": 8000.0,
+    "plan_rwy": "22",
+    "metar": "LSGG 310820Z AUTO 22015KT 9999 FEW037 BKN043 08/04 Q1006 TEMPO TSRA",
+    "metar_time": "2026-12-31T08:20:00Z",
+    "taf": "COR LSGG 310845Z 3109/0115 24012KT 9999 FEW015 BKN030 TX08/3113Z\nTN02/0106Z TX08/3113Z\nTEMPO 3109/3111 27015G30KT TSRA FEW035CB\nPROB30 TEMPO 3112/0101 SHRA FEW035TCU\nBECMG 0111/0114 RA\nBECMG 0113/0115 23020G35KT",
+    "taf_time": "2026-12-31T08:45:00Z"
   },
+  "alternates": [
+    {
+      "icao": "LSZH",
+      "name": "ZURICH",
+      "lat": 47.458056,
+      "lon": 8.548056,
+      "elevation_ft": 1417.0,
+      "transition_altitude_ft": 7000.0,
+      "transition_level_ft": 8000.0,
+      "plan_rwy": "14",
+      "metar": "LSZH 310820Z 20007KT 170V230 9999 -RA FEW015 SCT020 BKN025 07/05 Q1003 TEMPO RA",
+      "metar_time": "2026-12-31T08:20:00Z",
+      "taf": "LSZH 310825Z 3109/0115 24010KT 9999 SCT020 BKN040 TX07/3109Z TN02/0104Z\nTX06/0114Z\nTEMPO 3109/3112 27015G33KT SHRA SCT040TCU\nTEMPO 3112/3115 26015G27KT FEW040TCU\nTEMPO 3118/0103 SHRA FEW040TCU\nPROB40 TEMPO 3119/0106 25015G25KT 4000 SHRASN BKN010\nPROB30 TEMPO 3121/0107 1200 SHSN BKN003\nBECMG 0106/0108 18008KT\nBECMG 0114/0115 23015G25KT",
+      "taf_time": "2026-12-31T08:25:00Z"
+    }
+  ],
   "flight_number": "2809",
+  "airline": "AFR",
   "aircraft": "A320",
   "route": "VIPA1A VIPPA DCT BINRO DCT LASRO DCT LUTIR DCT ITMIZ DCT NVO DCT LIRSU DCT LIMGO N852 SUTAL DCT GTQ DCT POGOL DCT LASAT DCT MOROK Z24 AKITO AKIT3R",
   "altitude": "36000",
+  "route_distance_nm": 935.0,
+  "gc_distance_nm": 857.0,
+  "sid": "VIPA1A",
+  "star": "AKIT3R",
+  "airac": "2613",
+  "fuel": {
+    "units": "kgs",
+    "ramp": 9169.0,
+    "takeoff": 8939.0,
+    "landing": 2904.0
+  },
   "enroute_time": "02:25:09",
+  "block_time": "02:53:09",
   "scheduled_departure": "2026-12-31T09:25:00Z",
   "scheduled_arrival": "2026-12-31T12:10:00Z",
+  "estimated_departure": "2026-12-31T09:45:00Z",
+  "estimated_arrival": "2026-12-31T12:10:09Z",
   "generated_at": "2026-12-31T08:54:24Z",
   "route_points": [
     {
       "lat": 60.256944,
       "lon": 11.115,
-      "name": "GM436"
+      "name": "GM436",
+      "altitude_ft": 2500.0,
+      "ground_height_ft": 674.0,
+      "wind_dir": 158.0,
+      "wind_kt": 9.0,
+      "oat_c": -2.0,
+      "stage": "CLB",
+      "airway": "VIPA1A",
+      "time_total": "00:01:44",
+      "leg_nm": 3.0
     },
     {
       "lat": 60.288333,
       "lon": 11.105556,
-      "name": "GM437"
+      "name": "GM437",
+      "altitude_ft": 3800.0,
+      "ground_height_ft": 674.0,
+      "wind_dir": 179.0,
+      "wind_kt": 12.0,
+      "oat_c": -4.0,
+      "stage": "CLB",
+      "airway": "VIPA1A",
+      "time_total": "00:02:06",
+      "leg_nm": 2.0
     },
     {
       "lat": 60.325,
       "lon": 10.8,
-      "name": "GM439"
+      "name": "GM439",
+      "altitude_ft": 9900.0,
+      "ground_height_ft": 674.0,
+      "wind_dir": 201.0,
+      "wind_kt": 16.0,
+      "oat_c": -17.0,
+      "stage": "CLB",
+      "airway": "VIPA1A",
+      "time_total": "00:03:39",
+      "leg_nm": 9.0
     },
     {
       "lat": 60.164167,
       "lon": 10.598611,
-      "name": "GM614"
+      "name": "GM614",
+      "altitude_ft": 14500.0,
+      "ground_height_ft": 674.0,
+      "wind_dir": 208.0,
+      "wind_kt": 20.0,
+      "oat_c": -28.0,
+      "stage": "CLB",
+      "airway": "VIPA1A",
+      "time_total": "00:06:01",
+      "leg_nm": 11.0
     },
     {
       "lat": 59.588642,
       "lon": 10.39985,
-      "name": "NANON"
+      "name": "NANON",
+      "altitude_ft": 25200.0,
+      "ground_height_ft": 943.0,
+      "wind_dir": 213.0,
+      "wind_kt": 35.0,
+      "oat_c": -51.0,
+      "stage": "CLB",
+      "airway": "VIPA1A",
+      "time_total": "00:12:12",
+      "leg_nm": 35.0
     },
     {
       "lat": 59.169111,
       "lon": 10.259267,
-      "name": "NEDZA"
+      "name": "NEDZA",
+      "altitude_ft": 29700.0,
+      "ground_height_ft": 84.0,
+      "wind_dir": 205.0,
+      "wind_kt": 51.0,
+      "oat_c": -57.0,
+      "stage": "CLB",
+      "airway": "VIPA1A",
+      "time_total": "00:15:46",
+      "leg_nm": 26.0
     },
     {
       "lat": 58.9425,
       "lon": 10.228611,
-      "name": "VIPPA"
+      "name": "VIPPA",
+      "altitude_ft": 31700.0,
+      "ground_height_ft": 84.0,
+      "wind_dir": 209.0,
+      "wind_kt": 47.0,
+      "oat_c": -57.0,
+      "stage": "CLB",
+      "airway": "VIPA1A",
+      "time_total": "00:17:46",
+      "leg_nm": 14.0
     },
     {
       "lat": 58.415526,
       "lon": 9.928175,
-      "name": "TOC"
+      "name": "TOC",
+      "altitude_ft": 36000.0,
+      "ground_height_ft": 0.0,
+      "wind_dir": 216.0,
+      "wind_kt": 44.0,
+      "oat_c": -57.0,
+      "stage": "CLB",
+      "airway": "DCT",
+      "time_total": "00:22:57",
+      "leg_nm": 33.0
     },
     {
       "lat": 58.160619,
       "lon": 9.786192,
-      "name": "BINRO"
+      "name": "BINRO",
+      "altitude_ft": 36000.0,
+      "ground_height_ft": 0.0,
+      "wind_dir": 216.0,
+      "wind_kt": 43.0,
+      "oat_c": -57.0,
+      "stage": "CRZ",
+      "airway": "DCT",
+      "time_total": "00:25:16",
+      "leg_nm": 16.0
     },
     {
       "lat": 56.073056,
       "lon": 8.813889,
-      "name": "LASRO"
+      "name": "LASRO",
+      "altitude_ft": 36000.0,
+      "ground_height_ft": 55.0,
+      "wind_dir": 217.0,
+      "wind_kt": 43.0,
+      "oat_c": -56.0,
+      "stage": "CRZ",
+      "airway": "DCT",
+      "time_total": "00:43:55",
+      "leg_nm": 129.0
     },
     {
       "lat": 55.064167,
       "lon": 8.416111,
-      "name": "LUTIR"
+      "name": "LUTIR",
+      "altitude_ft": 36000.0,
+      "ground_height_ft": 0.0,
+      "wind_dir": 225.0,
+      "wind_kt": 44.0,
+      "oat_c": -55.0,
+      "stage": "CRZ",
+      "airway": "DCT",
+      "time_total": "00:52:48",
+      "leg_nm": 62.0
     },
     {
       "lat": 53.105278,
       "lon": 7.660278,
-      "name": "ITMIZ"
+      "name": "ITMIZ",
+      "altitude_ft": 36000.0,
+      "ground_height_ft": 18.0,
+      "wind_dir": 228.0,
+      "wind_kt": 48.0,
+      "oat_c": -54.0,
+      "stage": "CRZ",
+      "airway": "DCT",
+      "time_total": "01:10:12",
+      "leg_nm": 121.0
     },
     {
       "lat": 50.822675,
       "lon": 6.636536,
-      "name": "NVO"
+      "name": "NVO",
+      "altitude_ft": 36000.0,
+      "ground_height_ft": 174.0,
+      "wind_dir": 235.0,
+      "wind_kt": 56.0,
+      "oat_c": -54.0,
+      "stage": "CRZ",
+      "airway": "DCT",
+      "time_total": "01:30:46",
+      "leg_nm": 142.0
     },
     {
       "lat": 50.186667,
       "lon": 6.453333,
-      "name": "LIRSU"
+      "name": "LIRSU",
+      "altitude_ft": 36000.0,
+      "ground_height_ft": 1416.0,
+      "wind_dir": 242.0,
+      "wind_kt": 64.0,
+      "oat_c": -53.0,
+      "stage": "CRZ",
+      "airway": "DCT",
+      "time_total": "01:36:22",
+      "leg_nm": 39.0
     },
     {
       "lat": 49.637222,
       "lon": 6.281667,
-      "name": "LIMGO"
+      "name": "LIMGO",
+      "altitude_ft": 36000.0,
+      "ground_height_ft": 1416.0,
+      "wind_dir": 242.0,
+      "wind_kt": 63.0,
+      "oat_c": -53.0,
+      "stage": "CRZ",
+      "airway": "DCT",
+      "time_total": "01:41:15",
+      "leg_nm": 34.0
     },
     {
       "lat": 49.466667,
       "lon": 6.391667,
-      "name": "SUTAL"
+      "name": "SUTAL",
+      "altitude_ft": 37000.0,
+      "ground_height_ft": 826.0,
+      "wind_dir": 246.0,
+      "wind_kt": 72.0,
+      "oat_c": -53.0,
+      "stage": "CRZ",
+      "airway": "N852",
+      "time_total": "01:42:42",
+      "leg_nm": 11.0
     },
     {
       "lat": 48.986444,
       "lon": 6.716222,
-      "name": "GTQ"
+      "name": "GTQ",
+      "altitude_ft": 37000.0,
+      "ground_height_ft": 828.0,
+      "wind_dir": 241.0,
+      "wind_kt": 74.0,
+      "oat_c": -53.0,
+      "stage": "CRZ",
+      "airway": "DCT",
+      "time_total": "01:47:00",
+      "leg_nm": 32.0
     },
     {
       "lat": 48.399028,
       "lon": 6.693361,
-      "name": "POGOL"
+      "name": "POGOL",
+      "altitude_ft": 37000.0,
+      "ground_height_ft": 2708.0,
+      "wind_dir": 244.0,
+      "wind_kt": 84.0,
+      "oat_c": -53.0,
+      "stage": "CRZ",
+      "airway": "DCT",
+      "time_total": "01:52:04",
+      "leg_nm": 35.0
     },
     {
       "lat": 48.158944,
       "lon": 6.684139,
-      "name": "LASAT"
+      "name": "LASAT",
+      "altitude_ft": 37000.0,
+      "ground_height_ft": 2708.0,
+      "wind_dir": 244.0,
+      "wind_kt": 83.0,
+      "oat_c": -53.0,
+      "stage": "CRZ",
+      "airway": "DCT",
+      "time_total": "01:54:05",
+      "leg_nm": 14.0
     },
     {
       "lat": 47.396583,
       "lon": 6.6555,
-      "name": "MOROK"
+      "name": "MOROK",
+      "altitude_ft": 37000.0,
+      "ground_height_ft": 2158.0,
+      "wind_dir": 244.0,
+      "wind_kt": 89.0,
+      "oat_c": -52.0,
+      "stage": "CRZ",
+      "airway": "DCT",
+      "time_total": "02:00:45",
+      "leg_nm": 46.0
     },
     {
       "lat": 47.213333,
       "lon": 6.64875,
-      "name": "AKITO"
+      "name": "AKITO",
+      "altitude_ft": 37000.0,
+      "ground_height_ft": 2158.0,
+      "wind_dir": 244.0,
+      "wind_kt": 89.0,
+      "oat_c": -51.0,
+      "stage": "CRZ",
+      "airway": "Z24",
+      "time_total": "02:02:20",
+      "leg_nm": 11.0
     },
     {
       "lat": 46.939607,
       "lon": 6.291062,
-      "name": "TOD"
+      "name": "TOD",
+      "altitude_ft": 37000.0,
+      "ground_height_ft": 1813.0,
+      "wind_dir": 249.0,
+      "wind_kt": 92.0,
+      "oat_c": -53.0,
+      "stage": "CRZ",
+      "airway": "AKIT3R",
+      "time_total": "02:05:50",
+      "leg_nm": 22.0
     },
     {
       "lat": 46.907139,
       "lon": 6.248972,
-      "name": "GG518"
+      "name": "GG518",
+      "altitude_ft": 35800.0,
+      "ground_height_ft": 1813.0,
+      "wind_dir": 245.0,
+      "wind_kt": 95.0,
+      "oat_c": -52.0,
+      "stage": "DSC",
+      "airway": "AKIT3R",
+      "time_total": "02:06:23",
+      "leg_nm": 3.0
     },
     {
       "lat": 46.667778,
       "lon": 5.938333,
-      "name": "BOLGI"
+      "name": "BOLGI",
+      "altitude_ft": 28500.0,
+      "ground_height_ft": 1813.0,
+      "wind_dir": 237.0,
+      "wind_kt": 86.0,
+      "oat_c": -47.0,
+      "stage": "DSC",
+      "airway": "AKIT3R",
+      "time_total": "02:09:52",
+      "leg_nm": 19.0
     },
     {
       "lat": 46.570944,
       "lon": 5.814306,
-      "name": "LIRKO"
+      "name": "LIRKO",
+      "altitude_ft": 24900.0,
+      "ground_height_ft": 1813.0,
+      "wind_dir": 233.0,
+      "wind_kt": 60.0,
+      "oat_c": -45.0,
+      "stage": "DSC",
+      "airway": "AKIT3R",
+      "time_total": "02:11:20",
+      "leg_nm": 8.0
     },
     {
       "lat": 46.495278,
       "lon": 5.890556,
-      "name": "DINIG"
+      "name": "DINIG",
+      "altitude_ft": 22300.0,
+      "ground_height_ft": 1894.0,
+      "wind_dir": 232.0,
+      "wind_kt": 66.0,
+      "oat_c": -38.0,
+      "stage": "DSC",
+      "airway": "AKIT3R",
+      "time_total": "02:12:26",
+      "leg_nm": 6.0
     },
     {
       "lat": 46.337472,
       "lon": 6.048444,
-      "name": "SOVAD"
+      "name": "SOVAD",
+      "altitude_ft": 17100.0,
+      "ground_height_ft": 1894.0,
+      "wind_dir": 232.0,
+      "wind_kt": 49.0,
+      "oat_c": -30.0,
+      "stage": "DSC",
+      "airway": "AKIT3R",
+      "time_total": "02:14:38",
+      "leg_nm": 12.0
     },
     {
       "lat": 46.440861,
       "lon": 6.199889,
-      "name": "GG507"
+      "name": "GG507",
+      "altitude_ft": 13400.0,
+      "ground_height_ft": 1894.0,
+      "wind_dir": 256.0,
+      "wind_kt": 31.0,
+      "oat_c": -22.0,
+      "stage": "DSC",
+      "airway": "AKIT3R",
+      "time_total": "02:16:17",
+      "leg_nm": 9.0
     },
     {
       "lat": 46.540194,
       "lon": 6.346917,
-      "name": "GG514"
+      "name": "GG514",
+      "altitude_ft": 9600.0,
+      "ground_height_ft": 1813.0,
+      "wind_dir": 264.0,
+      "wind_kt": 33.0,
+      "oat_c": -13.0,
+      "stage": "DSC",
+      "airway": "AKIT3R",
+      "time_total": "02:17:56",
+      "leg_nm": 9.0
     },
     {
       "lat": 46.238333,
       "lon": 6.109444,
-      "name": "LSGG"
+      "name": "LSGG",
+      "altitude_ft": 3900.0,
+      "ground_height_ft": 1894.0,
+      "wind_dir": 250.0,
+      "wind_kt": 14.0,
+      "oat_c": -1.0,
+      "stage": "DSC",
+      "airway": "AKIT3R",
+      "time_total": "02:25:09",
+      "leg_nm": 22.0
     }
   ]
 }

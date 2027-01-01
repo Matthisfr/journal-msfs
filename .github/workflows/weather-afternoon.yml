@@ -58,14 +58,16 @@ jobs:
           EVENT: ${{ github.event_name }}
       - name: Collecter uniquement les METAR et TAF NOAA
         if: steps.gate.outputs.run == 'true'
-        run: python scripts/refresh_weather_only.py
+        run: |
+          python scripts/refresh_weather_only.py
+          python scripts/fetch_flight_weather.py
       - name: Enregistrer les METAR actualisés
         if: steps.gate.outputs.run == 'true'
         shell: bash
         run: |
           git config user.name "journal-msfs-bot"
           git config user.email "journal-msfs-bot@users.noreply.github.com"
-          git add public/weather_all.json
+          git add public/weather_all.json public/flight_weather.json
           if git diff --cached --quiet; then
             echo "Pas de changement météo à enregistrer"
             exit 0
@@ -91,8 +93,9 @@ jobs:
           git config user.email "journal-msfs-bot@users.noreply.github.com"
           git worktree add --detach "$RUNNER_TEMP/weather-pages" origin/gh-pages
           git show origin/main:public/weather_all.json > "$RUNNER_TEMP/weather-pages/weather_all.json"
+          git show origin/main:public/flight_weather.json > "$RUNNER_TEMP/weather-pages/flight_weather.json"
           cd "$RUNNER_TEMP/weather-pages"
-          git add weather_all.json
+          git add weather_all.json flight_weather.json
           if ! git diff --cached --quiet; then
             git commit -m "Journal: publication météo de 15h"
             git push origin HEAD:gh-pages
