@@ -61,3 +61,7 @@
 .efb-profile-wx-row:has(.efb-wind-glyph){height:59px}
 .efb-profile-wx-row .efb-wind-value{bottom:-9px;color:#e3f7ff;background:#18384b;box-shadow:none;font-size:9px}
 @media(max-width:600px){.efb-profile-wx-row:has(.efb-wind-glyph){height:72px}.efb-profile-wx-row .efb-wind-value{bottom:-10px;font-size:9px}.efb-profile-wx-row .efb-wx-symbol.winds:nth-child(even) .efb-wind-value{bottom:-24px}}
+
+/* White, unobtrusive ND-inspired flight-phase arrows, with a thin dark contrast outline. */
+.efb-milestone{background:transparent!important;border:0!important;box-shadow:none!important;text-align:center}
+.efb-nd-milestone{width:34px;height:34px;display:block;overflow:visible;filter:drop-shadow(0 1px 2px #142f4644)}

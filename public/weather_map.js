@@ -212,6 +212,12 @@ function updateRouteLegend(f,legs){
  routeLegend.addTo(map);
 }
 
+function milestoneArrow(name){
+ const climb=/^(TOC|TC|T\/C)$/i.test(String(name||''));
+ const path=climb?'M4 23 H9 L24 8 M16 8 H24 V16':'M4 7 H9 L24 22 M16 22 H24 V14';
+ const description=climb?'TOC – Fin de montée':'TOD – Début de descente';
+ return '<g class="efb-nd-arrow" aria-label="'+description+'"><title>'+description+'</title><path d="'+path+'" fill="none" stroke="#142f46" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><path d="'+path+'" fill="none" stroke="#f8fcff" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/></g>';
+}
 function updateFlightRange(){
  const info=$('flight-range-info'),orig=$('simbrief-departure')?.value.trim().toUpperCase()||'',dest=$('simbrief-arrival')?.value.trim().toUpperCase()||'';
  if(map&&layer){for(const code of [orig,dest])if(code)ensureSelectedAirport(code);for(const code of dynamicAirports)if(![orig,dest].includes(code)){const item=markerItem(code);if(item&&!item.marker.isPopupOpen()&&code!==expandedAirportCode){layer.removeLayer(item.marker);for(const list of [weatherMarkers,missingMarkers]){const i=list.indexOf(item);if(i>=0)list.splice(i,1)}dynamicAirports.delete(code)}}}
@@ -236,7 +242,7 @@ function updateFlightRange(){
     const legs=procedureLegs(exact,a,b);
     routeLine=L.featureGroup(legs.map(l=>L.polyline(l.points,{color:procedureColors[l.kind],weight:l.kind==='route'?3:4,opacity:.95,interactive:false}))).addTo(map);
     routeMilestones=L.layerGroup().addTo(map);
-    for(const p of exact.route_points||[]){const name=String(p.name||'').toUpperCase().replace('/','');if(!validSimbriefPoint(p)||!['TOC','TOD','TC','TD'].includes(name))continue;const label=['TOC','TC'].includes(name)?'TOC':'TOD';L.marker([+p.lat,+p.lon],{zIndexOffset:1300,icon:L.divIcon({className:'efb-milestone',html:'<span class="'+label.toLowerCase()+'">'+label+'</span>',iconSize:[48,25],iconAnchor:[24,12]})}).bindTooltip(label+' · '+safe(p.altitude_ft??'—')+' ft · '+safe(p.time_total||'—')).addTo(routeMilestones)}
+    for(const p of exact.route_points||[]){const name=String(p.name||'').toUpperCase().replace('/','');if(!validSimbriefPoint(p)||!['TOC','TOD','TC','TD'].includes(name))continue;const label=['TOC','TC'].includes(name)?'TOC':'TOD';L.marker([+p.lat,+p.lon],{zIndexOffset:1300,icon:L.divIcon({className:'efb-milestone',html:'<svg class="efb-nd-milestone" viewBox="0 0 30 30" role="img" aria-label="'+label+'">'+milestoneArrow(label)+'</svg>',iconSize:[34,34],iconAnchor:[17,17]})}).bindTooltip(label+' · '+safe(p.altitude_ft??'—')+' ft · '+safe(p.time_total||'—')).addTo(routeMilestones)}
     updateRouteLegend(exact,legs);
    }else routeLine=L.polyline(points,{color:procedureColors.route,weight:3,dashArray:'8 6',interactive:false}).addTo(map);
    const duration=minutesForDistance(dist);
@@ -884,6 +890,7 @@ document.addEventListener('DOMContentLoaded',()=>{if(location.hash==='#meteo')se
 
 const efbLayers=new Map();let efbRadar=null;
 window.MSFSFlightMap={
+ milestoneArrow,
  context:()=>({coordinates,flight:activeSimbriefFlight,runways:runwayIndex,reports:[...weatherMarkers,...missingMarkers].map(({icao,report,flight,name})=>({icao,report,flight,name}))}),
  setAirport:setAirportField,
  loadLatest:()=>toggleLastSimbriefFlight(true),
