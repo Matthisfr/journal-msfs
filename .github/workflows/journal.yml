@@ -194,7 +194,7 @@ jobs:
 
       - name: Installer le lecteur Excel
         if: steps.gate.outputs.collect == 'true'
-        run: python -m pip install openpyxl==3.1.5
+        run: python -m pip install openpyxl==3.1.5 lxml
 
       - name: Importer le nouvel inventaire Excel
         if: steps.gate.outputs.collect == 'true'
@@ -203,6 +203,13 @@ jobs:
           # Uniquement dédupliquer les aéroports achetés ; aucune recherche de scènes.
           python scripts/update_shopping_airports.py
           python scripts/build_comparisons.py
+
+      - name: Fréquences officielles AIRAC et base mondiale
+        if: steps.gate.outputs.collect == 'true'
+        continue-on-error: true
+        run: |
+          python scripts/fetch_airport_frequencies.py || echo "OurAirports indisponible : conserver la dernière base."
+          python scripts/fetch_official_frequencies.py
 
       - name: Vérifier le code et les scripts du site
         if: steps.gate.outputs.collect == 'true'
@@ -316,14 +323,14 @@ jobs:
         run: |
           git config user.name "journal-msfs-bot"
           git config user.email "journal-msfs-bot@users.noreply.github.com"
-          git add public/weather_all.json public/comparisons.json public/airport_coordinates.json public/simbrief_last.json public/sayintentions_career.json public/status.json public/airports.json public/shopping_airports.json public/watch.json public/airport_source_candidates.json public/software_versions.json public/hardware-images.json public/winctrl_airbus.json public/rtrhobby_airbus.json public/s3_airbus.json public/hardware/
+          git add public/airport_frequencies.json public/airport_frequencies_official.json public/weather_all.json public/comparisons.json public/airport_coordinates.json public/simbrief_last.json public/sayintentions_career.json public/status.json public/airports.json public/shopping_airports.json public/watch.json public/airport_source_candidates.json public/software_versions.json public/hardware-images.json public/winctrl_airbus.json public/rtrhobby_airbus.json public/s3_airbus.json public/hardware/
           if [[ -f public/sayintentions-rank.svg ]]; then git add public/sayintentions-rank.svg; fi
           if ! git diff --cached --quiet; then
             git commit -m "Journal: collecte automatique $(date -u +%Y-%m-%d)"
             if ! git push origin HEAD:main; then
               echo "Dépôt modifié pendant la collecte : conserver les données puis repartir du dernier main."
               mkdir -p "$RUNNER_TEMP/journal-sync"
-              cp public/weather_all.json public/comparisons.json public/airport_coordinates.json public/simbrief_last.json public/sayintentions_career.json public/status.json public/airports.json public/shopping_airports.json public/watch.json public/airport_source_candidates.json public/software_versions.json public/hardware-images.json public/winctrl_airbus.json public/rtrhobby_airbus.json public/s3_airbus.json "$RUNNER_TEMP/journal-sync/"
+              cp public/airport_frequencies.json public/airport_frequencies_official.json public/weather_all.json public/comparisons.json public/airport_coordinates.json public/simbrief_last.json public/sayintentions_career.json public/status.json public/airports.json public/shopping_airports.json public/watch.json public/airport_source_candidates.json public/software_versions.json public/hardware-images.json public/winctrl_airbus.json public/rtrhobby_airbus.json public/s3_airbus.json "$RUNNER_TEMP/journal-sync/"
               mkdir -p "$RUNNER_TEMP/journal-sync/hardware"
               if [[ -d public/hardware ]]; then cp -a public/hardware/. "$RUNNER_TEMP/journal-sync/hardware/"; fi
               success=false
@@ -333,7 +340,7 @@ jobs:
                 cp "$RUNNER_TEMP/journal-sync/"*.json public/
                 mkdir -p public/hardware
                 cp -a "$RUNNER_TEMP/journal-sync/hardware/." public/hardware/
-                git add public/weather_all.json public/comparisons.json public/airport_coordinates.json public/simbrief_last.json public/sayintentions_career.json public/status.json public/airports.json public/shopping_airports.json public/watch.json public/airport_source_candidates.json public/software_versions.json public/hardware-images.json public/winctrl_airbus.json public/rtrhobby_airbus.json public/s3_airbus.json public/hardware/
+                git add public/airport_frequencies.json public/airport_frequencies_official.json public/weather_all.json public/comparisons.json public/airport_coordinates.json public/simbrief_last.json public/sayintentions_career.json public/status.json public/airports.json public/shopping_airports.json public/watch.json public/airport_source_candidates.json public/software_versions.json public/hardware-images.json public/winctrl_airbus.json public/rtrhobby_airbus.json public/s3_airbus.json public/hardware/
                 if git diff --cached --quiet; then
                   success=true
                   break
@@ -446,6 +453,21 @@ jobs:
           git fetch origin main
           if git cat-file -e origin/main:public/airport_live_config.json 2>/dev/null; then
             git show origin/main:public/airport_live_config.json > public/airport_live_config.json
+          fi
+
+      # Une collecte lancée sur un ancien commit ne doit pas supprimer les fréquences.
+      - name: Conserver les fréquences et leur interface les plus récentes
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git fetch origin main
+          for name in airport_frequencies.json airport_frequencies_official.json; do
+            if git cat-file -e "origin/main:public/$name" 2>/dev/null; then
+              git show "origin/main:public/$name" > "public/$name"
+            fi
+          done
+          if git show origin/main:public/weather_map.js | grep -q 'airport_frequencies_official.json' && ! grep -q 'airport_frequencies_official.json' public/weather_map.js; then
+            git show origin/main:public/weather_map.js > public/weather_map.js
+            sed -i 's/weather_map\.js?v=[^"]*/weather_map.js?v=38-official-airac/' public/index.html
           fi
 
       # Publication de secours par branche, indépendante de actions/deploy-pages.
