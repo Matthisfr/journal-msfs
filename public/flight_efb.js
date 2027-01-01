@@ -89,7 +89,33 @@ function overlay(){
  layers.overlay('clouds',$('efb-clouds')?.checked?weatherPoints.map(p=>({...p,label:'Nuages '+fmt(p.cloud,'%'),detail:p.detail})):[],'#b5bde7');
  layers.overlay('winds',$('efb-winds')?.checked?weatherPoints.map(p=>({...p,label:'Vent 250 hPa '+fmt(p.wind,' kt')+' / '+fmt(p.direction,'°'),detail:p.detail})):[],'#42e4b7');
 }
-function render(){renderSummary();renderFinder();renderProfile();renderChecklist();overlay()}
+// Les deux encadrés partagent le rendu et les données de la carte.
+function renderAirportBriefings(onlyCode){
+ const zone=$('efb-airport-brief');if(!zone)return;
+ const c=context(),f=selected(),bridge=window.MSFSFlightMap;
+ for(const [role,id,icao] of [['Départ','efb-airport-departure',origin()],['Arrivée','efb-airport-arrival',dest()]]){
+  const panel=$(id);if(!panel)continue;
+  const summary=panel.querySelector('summary'),body=panel.querySelector('.efb-airport-content');
+  if(panel.dataset.icao!==icao){panel.dataset.icao=icao;panel.dataset.requested='';panel.open=false;body.innerHTML='';body.dataset.content=''}
+  if(onlyCode&&onlyCode!==icao)continue;
+  const apt=c.coordinates?.[icao]||[f?.origin,f?.destination].find(a=>a?.icao===icao),report=(c.reports||[]).find(x=>x.icao===icao);
+  summary.innerHTML='<span class="efb-airport-role '+(id.endsWith('departure')?'departure':'arrival')+'">'+esc(role)+'</span><strong>'+esc(icao||'—')+'</strong><span class="efb-airport-name">'+esc(apt?.name||'')+'</span>'+(report?.flight?'<span class="efb-airport-condition">'+esc(report.flight)+(report.report?.approximate?' ★':'')+'</span>':'');
+  if(!panel.open)continue;
+  if(!icao){body.innerHTML='<p class="efb-muted">Choisissez un aéroport '+(id.endsWith('departure')?'de départ':'d’arrivée')+'.</p>';continue}
+  // Garder les détails imbriqués (TAF, historique) ouverts même durant la mise à jour.
+  const expanded=[...body.querySelectorAll('details')].map(d=>({label:d.querySelector('summary')?.textContent,open:d.open}));
+  const html=bridge?.airportBriefing(icao);
+  if(html){
+   if(body.dataset.content!==html){
+    body.innerHTML=html;body.dataset.content=html;
+    for(const d of body.querySelectorAll('details')){const prior=expanded.find(x=>x.label===d.querySelector('summary')?.textContent);if(prior)d.open=prior.open}
+   }
+   if(panel.dataset.requested!==icao&&bridge?.hasAirport(icao)){panel.dataset.requested=icao;queueMicrotask(()=>{if(panel.open&&panel.dataset.icao===icao)bridge.openAirportBriefing(icao)})}
+  }else if(!body.innerHTML)body.innerHTML='<p class="efb-muted">Données de l’aéroport en cours de chargement…</p>';
+ }
+}
+
+function render(){renderSummary();renderFinder();renderProfile();renderChecklist();renderAirportBriefings();overlay()}
 async function forecast(){
  const f=selected(),c=context().coordinates||{},a=c[origin()],b=c[dest()],run=++forecastRun,msg=$('efb-forecast-status');
  if(!point(a)||!point(b)){msg.textContent='Choisissez un itinéraire.';return}
@@ -111,7 +137,11 @@ async function radar(enabled){
 }
 function mount(){
  if(!$('flight-efb'))return;
- $('flight-efb').innerHTML='<section class="efb-panel"><div class="efb-heading"><h3>Mon briefing de vol</h3><div class="efb-profile-actions"><button type="button" id="efb-load">Charger le dernier OFP</button><button type="button" id="efb-show-profile">Voir le profil de vol ↓</button></div></div><p id="efb-live-status" role="status" aria-live="polite"></p><div id="efb-summary"></div><label class="efb-time">Départ prévu (heure locale) <input type="datetime-local" id="efb-departure-time"></label></section><details class="efb-panel"><summary>Trouver une destination</summary><div class="efb-filters"><label>Tolérance <select id="efb-tolerance"><option value="30">± 30 min</option><option value="15">± 15 min</option><option value="60">± 1 h</option></select></label><label>Piste min. <select id="efb-runway-min"><option value="0">Toutes</option><option value="1800">1 800 m</option><option value="2200" selected>2 200 m</option><option value="2500">2 500 m</option></select></label><label>Météo <select id="efb-category"><option value="">Toutes</option><option>VFR</option><option>MVFR</option><option>IFR</option><option>LIFR</option></select></label><label>Pays ISO <input id="efb-country" placeholder="FR, DE…" maxlength="2"></label><label><input type="checkbox" id="efb-owned" checked> Mes aéroports</label></div><div id="efb-results"></div></details>';
+ $('flight-efb').innerHTML='<section class="efb-panel"><div class="efb-heading"><h3>Mon briefing de vol</h3><div class="efb-profile-actions"><button type="button" id="efb-load">Charger le dernier OFP</button><button type="button" id="efb-show-profile">Voir le profil de vol ↓</button></div></div><p id="efb-live-status" role="status" aria-live="polite"></p><div id="efb-summary"></div><label class="efb-time">Départ prévu (heure locale) <input type="datetime-local" id="efb-departure-time"></label></section>';
+ $('flight-efb-prep').innerHTML='<details class="efb-panel"><summary>Trouver une destination</summary><div class="efb-filters"><label>Tolérance <select id="efb-tolerance"><option value="30">± 30 min</option><option value="15">± 15 min</option><option value="60">± 1 h</option></select></label><label>Piste min. <select id="efb-runway-min"><option value="0">Toutes</option><option value="1800">1 800 m</option><option value="2200" selected>2 200 m</option><option value="2500">2 500 m</option></select></label><label>Météo <select id="efb-category"><option value="">Toutes</option><option>VFR</option><option>MVFR</option><option>IFR</option><option>LIFR</option></select></label><label>Pays ISO <input id="efb-country" placeholder="FR, DE…" maxlength="2"></label><label><input type="checkbox" id="efb-owned" checked> Mes aéroports</label></div><div id="efb-results"></div></details>';
+ $('efb-airport-brief').innerHTML='<div class="efb-briefing-airports-title">Aéroports du vol</div><details class="efb-panel efb-airport-accordion" id="efb-airport-departure"><summary>Départ</summary><div class="efb-airport-content"></div></details><details class="efb-panel efb-airport-accordion" id="efb-airport-arrival"><summary>Arrivée</summary><div class="efb-airport-content"></div></details>';
+ for(const id of ['efb-airport-departure','efb-airport-arrival'])$(id).addEventListener('toggle',e=>{const panel=e.currentTarget;if(panel.open){panel.dataset.requested='';renderAirportBriefings(panel.dataset.icao)}});
+ document.addEventListener('msfs:airport-briefing-refresh',e=>renderAirportBriefings(e.detail?.icao));
  $('flight-efb-map-tools').innerHTML='<details class="efb-panel"><summary>Couches de carte et météo en route</summary><div class="efb-filters"><label><input id="efb-waypoints" type="checkbox" checked> Waypoints OFP</label><label><input id="efb-storms" type="checkbox"> Orages METAR</label><label><input id="efb-radar" type="checkbox"> Radar pluie</label><label><input id="efb-clouds" type="checkbox"> Nuages prévus</label><label><input id="efb-winds" type="checkbox"> Vents prévus</label><button type="button" id="efb-forecast">Charger la prévision route</button></div><small id="efb-radar-status"></small><small id="efb-forecast-status"></small></details>';
  $('flight-efb-bottom').innerHTML='<details class="efb-panel" id="efb-profile-panel" open><summary>Profil vertical du vol</summary><div id="efb-profile"></div></details><details class="efb-panel"><summary>Checklist de préparation</summary><div id="efb-checklist"></div></details>';
  const local=new Date(Date.now()-new Date().getTimezoneOffset()*60000);$('efb-departure-time').value=local.toISOString().slice(0,16);
@@ -120,6 +150,7 @@ function mount(){
  $('efb-show-profile').onclick=()=>{const p=$('efb-profile-panel');p.open=true;p.scrollIntoView({behavior:'smooth',block:'center'})};
  $('efb-profile').addEventListener('click',e=>{if(e.target.closest('[data-efb-load-profile]'))loadLatest()});
  $('efb-forecast').onclick=forecast;$('efb-radar').onchange=e=>radar(e.target.checked);
+ $('flight-efb-prep').addEventListener('change',renderFinder);
  $('flight-efb').addEventListener('change',()=>{forecastRun++;weatherPoints=[];render();window.MSFSFlightMap?.refreshPopup()});
  $('flight-efb-map-tools').addEventListener('change',overlay);
  $('efb-results').addEventListener('click',e=>{const b=e.target.closest('[data-efb-airport]');if(b)window.MSFSFlightMap?.setAirport('arrival',b.dataset.efbAirport)});

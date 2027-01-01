@@ -179,6 +179,39 @@ function updateAirportLabelColors(){
   node.classList.toggle('wx-is-arrival',!!dest&&item.icao===dest);
  }
 }
+// Une jambe du NAVLOG utilise la procédure indiquée au waypoint d'arrivée.
+// On n'infère jamais SID/STAR depuis la seule phase CLB/DSC.
+function procedureLegs(f,origin,destination){
+ const fixes=(f?.route_points||[]).filter(p=>p&&p.lat!=null&&p.lon!=null&&validSimbriefPoint(p));
+ const norm=v=>String(v||'').trim().toUpperCase();
+ const sid=norm(f?.sid),star=norm(f?.star),groups=[];
+ let previous=origin;
+ for(const p of fixes){
+  const next=[Number(p.lat),Number(p.lon)],airway=norm(p.airway);
+  const kind=sid&&airway===sid?'sid':star&&airway===star?'star':'route';
+  if(previous[0]!==next[0]||previous[1]!==next[1]){
+   const last=groups[groups.length-1];
+   if(last?.kind===kind)last.points.push(next);else groups.push({kind,points:[previous,next]});
+  }
+  previous=next;
+ }
+ // Une éventuelle connexion finale non renseignée reste une liaison neutre.
+ if(previous[0]!==destination[0]||previous[1]!==destination[1]){const last=groups[groups.length-1];if(last?.kind==='route')last.points.push(destination);else groups.push({kind:'route',points:[previous,destination]})}
+ return groups;
+}
+const procedureColors={sid:'#30e39b',route:'#20b6f3',star:'#ffad4d'};
+let routeLegend=null;
+function updateRouteLegend(f,legs){
+ if(!map)return;
+ if(routeLegend){routeLegend.remove();routeLegend=null}
+ if(!f||!legs.length)return;
+ const entries=[['sid','SID',f.sid],['route','En route',''],['star','STAR',f.star]].filter(([kind])=>legs.some(l=>l.kind===kind));
+ if(!entries.length)return;
+ routeLegend=L.control({position:'bottomleft'});
+ routeLegend.onAdd=()=>{const el=L.DomUtil.create('div','wx-procedure-legend');el.innerHTML=entries.map(([kind,label,name])=>'<span><i style="background:'+procedureColors[kind]+'"></i>'+safe(label+(name?' · '+name:''))+'</span>').join('');L.DomEvent.disableClickPropagation(el);return el};
+ routeLegend.addTo(map);
+}
+
 function updateFlightRange(){
  const info=$('flight-range-info'),orig=$('simbrief-departure')?.value.trim().toUpperCase()||'',dest=$('simbrief-arrival')?.value.trim().toUpperCase()||'';
  updateAirportLabelColors();
@@ -188,6 +221,7 @@ function updateFlightRange(){
  if(!info)return;
  if(map&&rangeCircle){map.removeLayer(rangeCircle);rangeCircle=null}
  if(map&&routeLine){map.removeLayer(routeLine);routeLine=null}
+ if(map)updateRouteLegend(null,[]);
  if(map&&routeTimeMarker){map.removeLayer(routeTimeMarker);routeTimeMarker=null}
  const a=airportPoint(orig),b=airportPoint(dest);
  const exact=activeSimbriefFlight&&activeSimbriefFlight.origin?.icao===orig&&activeSimbriefFlight.destination?.icao===dest?activeSimbriefFlight:null;
@@ -196,7 +230,11 @@ function updateFlightRange(){
   if(map){
    const fixes=exact?(exact.route_points||[]).filter(validSimbriefPoint).map(p=>[Number(p.lat),Number(p.lon)]):[];
    const points=fixes.length>=2?[a,...fixes,b]:[a,b];
-   routeLine=L.polyline(points,{color:'#20b6f3',weight:3,dashArray:exact?'':'8 6'}).addTo(map);
+   if(exact&&fixes.length>=2){
+    const legs=procedureLegs(exact,a,b);
+    routeLine=L.featureGroup(legs.map(l=>L.polyline(l.points,{color:procedureColors[l.kind],weight:l.kind==='route'?3:4,opacity:.95,interactive:false}))).addTo(map);
+    updateRouteLegend(exact,legs);
+   }else routeLine=L.polyline(points,{color:procedureColors.route,weight:3,dashArray:'8 6',interactive:false}).addTo(map);
    const duration=minutesForDistance(dist);
    const label=(exact&&simbriefDuration(exact.enroute_time))||(Math.floor(duration/60)+' h '+String(duration%60).padStart(2,'0'));
    const middle=points[Math.floor((points.length-1)/2)];
@@ -476,7 +514,7 @@ async function loadRadioIndex(){
  }
  await officialPromise; if(!data?.airports&&!Object.keys(officialRadio).length)throw Error('Database unavailable');radioIndex=data?.airports||{};radioChecked=data?.checked_at||'';radioFailed=false;radioReady=true}
  catch(_){radioFailed=true}
- finally{radioLoading=false;for(const item of [...weatherMarkers,...missingMarkers])if(item.marker.isPopupOpen()||item.icao===expandedAirportCode)updateAirportPopup(item.icao)}
+ finally{radioLoading=false;for(const item of [...weatherMarkers,...missingMarkers])if(item.marker.isPopupOpen()||item.icao===expandedAirportCode)updateAirportPopup(item.icao);document.dispatchEvent(new CustomEvent('msfs:airport-briefing-refresh'))}
 }
 function radioSection(code){
  const bulletin=String(activityFor(code)?.atis||'');
@@ -586,15 +624,15 @@ function weatherMarkerIcon(code,report){
  const symbol=weatherIcon(report);
  return L.divIcon({className:'wx-marker'+(report.approximate?' wx-nearby':''),html:'<span class="wx-symbol">'+symbol.html+'</span><span class="wx-icao">'+safe(code)+(report.approximate?' <span class="wx-nearby-star" aria-label="Météo approximative" title="Météo approximative">★</span>':'')+'</span>',iconSize:[82,80],iconAnchor:[41,40]});
 }
-function airportWeatherActions(code){
+function airportWeatherActions(code,embedded=false){
  const pending=airportRefreshPending.has(code)||airportDataPending.has(code);
- return popupAirportActions(code).replace('</div>','<button type="button" class="wx-airport-refresh" data-wx-refresh-airport="'+safe(code)+'"'+(pending?' disabled':'')+'>'+(pending?'⏳ Recherche…':'↻ Tout actualiser')+'</button></div>')+ '<button type="button" data-si-setup="'+safe(code)+'">'+(siCredentials()?'⚙ SI':'Configurer SayIntentions')+'</button>'+ (pending?'<span role="status" aria-label="Chargement" style="display:inline-block;width:12px;height:12px;border:2px solid #aac2d0;border-top-color:#176ca0;border-radius:50%;animation:wx-si-spin .8s linear infinite"></span><style>@keyframes wx-si-spin{to{transform:rotate(360deg)}}</style>':'')+'<div class="wx-refresh-status" role="status" aria-live="polite">'+[airportRefreshMessages.get(code),airportSIStatus.get(code)].filter(Boolean).map(x=>'<div>'+safe(x)+'</div>').join('')+'</div>';
+ return (embedded?'<div class="wx-popup-actions"></div>':popupAirportActions(code)).replace('</div>','<button type="button" class="wx-airport-refresh" data-wx-refresh-airport="'+safe(code)+'"'+(pending?' disabled':'')+'>'+(pending?'⏳ Recherche…':'↻ Tout actualiser')+'</button></div>')+ '<button type="button" data-si-setup="'+safe(code)+'">'+(siCredentials()?'⚙ SI':'Configurer SayIntentions')+'</button>'+ (pending?'<span role="status" aria-label="Chargement" style="display:inline-block;width:12px;height:12px;border:2px solid #aac2d0;border-top-color:#176ca0;border-radius:50%;animation:wx-si-spin .8s linear infinite"></span><style>@keyframes wx-si-spin{to{transform:rotate(360deg)}}</style>':'')+'<div class="wx-refresh-status" role="status" aria-live="polite">'+[airportRefreshMessages.get(code),airportSIStatus.get(code)].filter(Boolean).map(x=>'<div>'+safe(x)+'</div>').join('')+'</div>';
 }
-function airportWeatherPopup(item,expanded=false){
+function airportWeatherPopup(item,expanded=false,embedded=false){
  const code=item.icao,a=item.report,c=coordinates[code],selection=airportWeatherSelection(item);
  const title=safe(airportPopupTitle(code,c,a?.approximate?null:a?.name,item.name));
  const start='<div class="wx-popup"><h3>'+(selection.source==='atis'?weatherIconFromProfile(selection.data).html:a?weatherIcon(a).html:'❔ ') +title+'</h3>';
- const actions=airportWeatherActions(code),approx=a?.approximate===true,source=String(a?.source_icao||'');
+ const actions=airportWeatherActions(code,embedded),approx=a?.approximate===true,source=String(a?.source_icao||'');
  const origin=source+(a?.source_name&&a.source_name!==source?' — '+a.source_name:'');
  const warning=approx?'<div class="wx-nearby-warning"><strong>★ MÉTÉO APPROXIMATIVE (METAR)</strong><br>Pas de METAR local récent. Bulletin de la station voisine '+safe(origin)+' à '+safe(Number(a.distance_nm).toLocaleString('fr-FR',{maximumFractionDigits:1}))+' NM.<br>Les conditions locales peuvent être très différentes.</div>':'';
  const d=new Date(a?.observed_at),stamp=Number.isFinite(d.getTime())?new Intl.DateTimeFormat('fr-FR',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d)+' UTC':'Heure inconnue';
@@ -626,6 +664,7 @@ function createMapItem(code,c,name,report){
 function updateAirportPopup(code){
  const item=markerItem(code);
  if(item){item.marker.setPopupContent(()=>airportWeatherPopup(item));renderAirportDialog(item)}
+ document.dispatchEvent(new CustomEvent('msfs:airport-briefing-refresh',{detail:{icao:code}}));
 }
 function installLocalReport(code,report){
  if(!profile()?.recent(report))return false;
@@ -812,6 +851,15 @@ window.MSFSFlightMap={
  context:()=>({coordinates,flight:activeSimbriefFlight,runways:runwayIndex,reports:[...weatherMarkers,...missingMarkers].map(({icao,report,flight,name})=>({icao,report,flight,name}))}),
  setAirport:setAirportField,
  loadLatest:()=>toggleLastSimbriefFlight(true),
+ hasAirport:code=>!!markerItem(code),
+ airportBriefing(code){
+  const item=markerItem(code);if(item)return airportWeatherPopup(item,true,true);
+  const airport=[activeSimbriefFlight?.origin,activeSimbriefFlight?.destination].find(a=>a?.icao===code);
+  if(airport)return '<div class="wx-popup"><h3>'+safe(airportPopupTitle(code,coordinates[code],airport.name))+'</h3><p>Aéroport hors de la carte météo. Bulletin de l’OFP uniquement, non actualisé.</p>'+(airport.metar?'<pre class="wx-metar-raw">'+safe(airport.metar)+'</pre>':'')+(airport.taf?'<h4>TAF de l’OFP</h4><pre class="wx-metar-raw">'+safe(airport.taf)+'</pre>':'')+'</div>';
+  if(map)return '<p class="efb-muted">Cet aéroport n’est pas disponible dans la carte météo.</p>';
+  return null;
+ },
+ openAirportBriefing(code){if(!markerItem(code))return;loadRadioIndex();refreshAirportData(code)},
  refreshPopup:()=>{for(const item of [...weatherMarkers,...missingMarkers])if(item.marker.isPopupOpen()||item.icao===expandedAirportCode)updateAirportPopup(item.icao)},
  overlay(name,points,color){
   if(!map)return;let group=efbLayers.get(name);
