@@ -47,13 +47,30 @@ function renderFinder(){
  if(records.length>15)target.insertAdjacentHTML('beforeend','<small>'+records.length+' résultats · 15 les plus proches du temps choisi.</small>');
 }
 function renderProfile(){
- const f=selected(),box=$('efb-profile');if(!box)return;
- let points=(f?.route_points||[]).filter(p=>num(p.altitude_ft)!=null&&seconds(p.time_total)!=null);if(points.length<2){box.innerHTML='<p class="efb-muted">Chargez un OFP SimBrief pour afficher les altitudes, le relief ponctuel, les vents et les points TOC/TOD.</p>';return}
- const maxT=Math.max(1,...points.map(p=>seconds(p.time_total))),maxH=Math.max(40000,...points.map(p=>p.altitude_ft))*1.07;
+ const box=$('efb-profile');if(!box)return;
+ const a=origin(),b=dest(),coords=context().coordinates||{};
+ const matches=latest?.state==='ok'&&latest.origin?.icao===a&&latest.destination?.icao===b;
+ // Ne jamais présenter le dernier OFP comme le profil d'un autre trajet.
+ const current=selected()||(matches?latest:null);
+ const preview=!a&&!b&&latest?.state==='ok';
+ const f=current||(preview?latest:null);
+ const pts=(f?.route_points||[]).filter(p=>num(p.altitude_ft)!=null&&seconds(p.time_total)!=null).sort((a,b)=>seconds(a.time_total)-seconds(b.time_total));
+ const openButton='<button type="button" data-efb-load-profile>Charger le dernier OFP</button>';
+ if(pts.length<2){
+  if(a&&b&&a!==b&&point(coords[a])&&point(coords[b])){
+   box.innerHTML='<div class="efb-profile-heading"><b>'+esc(a)+' → '+esc(b)+'</b><span class="efb-profile-tag">SCHÉMA INDICATIF</span></div><svg class="efb-profile-svg" width="780" height="250" viewBox="0 0 780 250" role="img" aria-label="Schéma indicatif des phases de vol, sans altitude calculée"><path d="M50 207 H750" stroke="#465161"/><path d="M70 207 L235 52 L545 52 L730 207" fill="none" stroke="#38bcfa" stroke-width="3" stroke-dasharray="8 5"/><text x="155" y="115" text-anchor="middle" transform="rotate(-40 155 115)">Montée</text><text x="390" y="38" text-anchor="middle">Croisière</text><text x="635" y="115" text-anchor="middle" transform="rotate(40 635 115)">Descente</text><text x="50" y="240">'+esc(a)+'</text><text x="750" y="240" text-anchor="end">'+esc(b)+'</text></svg><p class="efb-muted">Temps bloc estimé : '+duration(estimate(coords[a],coords[b]))+'. Schéma non calculé : aucune altitude, aucun relief ni TOC/TOD réels sans OFP correspondant.</p>'+openButton;
+  }else box.innerHTML='<p class="efb-muted">'+(f?'Cet OFP ne contient pas assez de points verticaux. ':'Choisissez les deux aéroports ou chargez le dernier OFP.')+'</p>'+openButton;
+  return;
+ }
+ const points=[...pts];
+ const startAlt=num(f.origin?.elevation_ft),endAlt=num(f.destination?.elevation_ft),endTime=seconds(f.enroute_time);
+ if(startAlt!=null&&seconds(points[0].time_total)>0)points.unshift({time_total:'00:00:00',altitude_ft:startAlt,ground_height_ft:startAlt});
+ if(endAlt!=null&&endTime!=null&&endTime>seconds(points.at(-1).time_total))points.push({time_total:f.enroute_time,altitude_ft:endAlt,ground_height_ft:endAlt});
+ const maxT=Math.max(1,...points.map(p=>seconds(p.time_total))),maxH=Math.max(40000,...points.map(p=>p.altitude_ft))*1.12;
  const x=p=>50+700*seconds(p.time_total)/maxT,y=h=>220-190*h/maxH, line=points.map(p=>x(p)+','+y(p.altitude_ft)).join(' ');
  const labels=points.filter(p=>/^(TOC|TOD|T\/C|T\/D)$/i.test(p.name||''));
  const terrain=points.filter(p=>num(p.ground_height_ft)!=null);const bars=terrain.map(p=>'<line x1="'+x(p)+'" x2="'+x(p)+'" y1="220" y2="'+y(p.ground_height_ft)+'" stroke="#828b77" opacity=".8" stroke-width="3"/>').join('');
- box.innerHTML='<svg class="efb-profile-svg" viewBox="0 0 780 250" role="img" aria-label="Profil vertical OFP SimBrief">'+[0,10000,20000,30000,40000].map(h=>'<path d="M50 '+y(h)+' H750" stroke="#465161" stroke-dasharray="3 5"/><text x="44" y="'+(y(h)+4)+'" text-anchor="end">'+(h/1000)+'k</text>').join('')+bars+'<polyline points="'+line+'" fill="none" stroke="#38bcfa" stroke-width="3"/>'+labels.map(p=>'<circle cx="'+x(p)+'" cy="'+y(p.altitude_ft)+'" r="5" fill="#ffd166"/><text x="'+x(p)+'" y="'+(y(p.altitude_ft)-10)+'" text-anchor="middle">'+esc(p.name)+'</text>').join('')+'<text x="50" y="242">'+esc(f.origin.icao)+'</text><text x="750" y="242" text-anchor="end">'+esc(f.destination.icao)+'</text></svg><p class="efb-muted">Bleu : altitude planifiée (ft) · gris : terrain aux points OFP, pas un profil continu. Vent et température SimBrief dans les waypoints de la carte. Pas de diagnostic de givrage ou turbulence.</p>';
+ box.innerHTML='<div class="efb-profile-heading"><b>'+esc(f.origin.icao)+' → '+esc(f.destination.icao)+'</b><span class="efb-profile-tag '+(preview?'':'efb-profile-real')+'">'+(preview?'APERÇU DU DERNIER OFP':'OFP SIMBRIEF')+'</span><small>'+esc(utc(f.generated_at))+'</small></div><svg class="efb-profile-svg" width="780" height="250" viewBox="0 0 780 250" role="img" aria-label="Profil vertical OFP SimBrief">'+[0,10000,20000,30000,40000].map(h=>'<path d="M50 '+y(h)+' H750" stroke="#465161" stroke-dasharray="3 5"/><text x="44" y="'+(y(h)+4)+'" text-anchor="end">'+(h/1000)+'k</text>').join('')+bars+'<polyline points="'+line+'" fill="none" stroke="#38bcfa" stroke-width="3"/>'+labels.map(p=>'<circle cx="'+x(p)+'" cy="'+y(p.altitude_ft)+'" r="5" fill="#ffd166"/><text x="'+x(p)+'" y="'+(y(p.altitude_ft)-10)+'" text-anchor="middle">'+esc(p.name)+'</text>').join('')+'<text x="50" y="242">'+esc(f.origin.icao)+'</text><text x="750" y="242" text-anchor="end">'+esc(f.destination.icao)+'</text></svg><p class="efb-muted">Bleu : altitude planifiée (ft) · gris : terrain aux points OFP, pas un profil continu. Vent et température SimBrief dans les waypoints de la carte. Pas de diagnostic de givrage ou turbulence.</p>'+(preview||!selected()?openButton:'');
 }
 function renderChecklist(){
  const f=selected(),list=$('efb-checklist');if(!list)return;
@@ -94,18 +111,21 @@ async function radar(enabled){
 }
 function mount(){
  if(!$('flight-efb'))return;
- $('flight-efb').innerHTML='<section class="efb-panel"><div class="efb-heading"><h3>Mon briefing de vol</h3><button type="button" id="efb-load">Charger le dernier OFP</button></div><div id="efb-summary"></div><label class="efb-time">Départ prévu (heure locale) <input type="datetime-local" id="efb-departure-time"></label></section><details class="efb-panel"><summary>Trouver une destination</summary><div class="efb-filters"><label>Tolérance <select id="efb-tolerance"><option value="30">± 30 min</option><option value="15">± 15 min</option><option value="60">± 1 h</option></select></label><label>Piste min. <select id="efb-runway-min"><option value="0">Toutes</option><option value="1800">1 800 m</option><option value="2200" selected>2 200 m</option><option value="2500">2 500 m</option></select></label><label>Météo <select id="efb-category"><option value="">Toutes</option><option>VFR</option><option>MVFR</option><option>IFR</option><option>LIFR</option></select></label><label>Pays ISO <input id="efb-country" placeholder="FR, DE…" maxlength="2"></label><label><input type="checkbox" id="efb-owned" checked> Mes aéroports</label></div><div id="efb-results"></div></details>';
+ $('flight-efb').innerHTML='<section class="efb-panel"><div class="efb-heading"><h3>Mon briefing de vol</h3><div class="efb-profile-actions"><button type="button" id="efb-load">Charger le dernier OFP</button><button type="button" id="efb-show-profile">Voir le profil de vol ↓</button></div></div><div id="efb-summary"></div><label class="efb-time">Départ prévu (heure locale) <input type="datetime-local" id="efb-departure-time"></label></section><details class="efb-panel"><summary>Trouver une destination</summary><div class="efb-filters"><label>Tolérance <select id="efb-tolerance"><option value="30">± 30 min</option><option value="15">± 15 min</option><option value="60">± 1 h</option></select></label><label>Piste min. <select id="efb-runway-min"><option value="0">Toutes</option><option value="1800">1 800 m</option><option value="2200" selected>2 200 m</option><option value="2500">2 500 m</option></select></label><label>Météo <select id="efb-category"><option value="">Toutes</option><option>VFR</option><option>MVFR</option><option>IFR</option><option>LIFR</option></select></label><label>Pays ISO <input id="efb-country" placeholder="FR, DE…" maxlength="2"></label><label><input type="checkbox" id="efb-owned" checked> Mes aéroports</label></div><div id="efb-results"></div></details>';
  $('flight-efb-map-tools').innerHTML='<details class="efb-panel"><summary>Couches de carte et météo en route</summary><div class="efb-filters"><label><input id="efb-waypoints" type="checkbox" checked> Waypoints OFP</label><label><input id="efb-storms" type="checkbox"> Orages METAR</label><label><input id="efb-radar" type="checkbox"> Radar pluie</label><label><input id="efb-clouds" type="checkbox"> Nuages prévus</label><label><input id="efb-winds" type="checkbox"> Vents prévus</label><button type="button" id="efb-forecast">Charger la prévision route</button></div><small id="efb-radar-status"></small><small id="efb-forecast-status"></small></details>';
- $('flight-efb-bottom').innerHTML='<details class="efb-panel" open><summary>Profil vertical du vol</summary><div id="efb-profile"></div></details><details class="efb-panel"><summary>Checklist de préparation</summary><div id="efb-checklist"></div></details>';
+ $('flight-efb-bottom').innerHTML='<details class="efb-panel" id="efb-profile-panel" open><summary>Profil vertical du vol</summary><div id="efb-profile"></div></details><details class="efb-panel"><summary>Checklist de préparation</summary><div id="efb-checklist"></div></details>';
  const local=new Date(Date.now()-new Date().getTimezoneOffset()*60000);$('efb-departure-time').value=local.toISOString().slice(0,16);
- $('efb-load').onclick=()=>{const btn=$('weather-last-flight-toggle');if(btn?.getAttribute('aria-pressed')!=='true')btn?.click()};
+ const loadLatest=()=>window.MSFSFlightMap?.loadLatest();
+ $('efb-load').onclick=loadLatest;
+ $('efb-show-profile').onclick=()=>{const p=$('efb-profile-panel');p.open=true;p.scrollIntoView({behavior:'smooth',block:'center'})};
+ $('efb-profile').addEventListener('click',e=>{if(e.target.closest('[data-efb-load-profile]'))loadLatest()});
  $('efb-forecast').onclick=forecast;$('efb-radar').onchange=e=>radar(e.target.checked);
  $('flight-efb').addEventListener('change',()=>{forecastRun++;weatherPoints=[];render();window.MSFSFlightMap?.refreshPopup()});
  $('flight-efb-map-tools').addEventListener('change',overlay);
  $('efb-results').addEventListener('click',e=>{const b=e.target.closest('[data-efb-airport]');if(b)window.MSFSFlightMap?.setAirport('arrival',b.dataset.efbAirport)});
  document.addEventListener('msfs:flight-plan-change',()=>{const route=origin()+':'+dest()+':'+(selected()?.generated_at||'');if(route!==lastRoute){lastRoute=route;forecastRun++;weatherPoints=[]}render()});
  document.addEventListener('msfs:weather-data-change',render);
- const start=()=>{if(location.hash==='#meteo')dataLoad()};window.addEventListener('hashchange',start);document.addEventListener('click',e=>{if(e.target.closest('[data-view="meteo"],[data-goto="meteo"]'))dataLoad()});start();render();
+ const start=()=>{if(location.hash==='#meteo'||!$('meteo')?.hidden&&$('meteo')?.getClientRects().length)dataLoad()};window.addEventListener('hashchange',start);document.addEventListener('click',e=>{if(e.target.closest('[data-view="meteo"],[data-goto="meteo"]'))dataLoad()});start();render();
 }
 document.addEventListener('DOMContentLoaded',mount);
 })();

@@ -766,10 +766,10 @@ document.addEventListener('click',e=>{if(e.target.closest?.('#weather-refresh-bu
 setInterval(refreshWeatherIfNew,5*60*1000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(manualWeatherWatch)checkManualWeather();else refreshWeatherIfNew()}});
 let lastFlightShown=false;
-async function toggleLastSimbriefFlight(){
+async function toggleLastSimbriefFlight(force=false){
  const button=$('weather-last-flight-toggle'),status=$('weather-last-flight-status');
- if(!button)return;
- if(lastFlightShown){
+ if(!button||button.disabled)return;
+ if(lastFlightShown&&!force){
   lastFlightShown=false;activeSimbriefFlight=null;
   for(const id of ['simbrief-departure','simbrief-arrival']){const input=$(id);if(input){input.value='';input.dispatchEvent(new Event('input',{bubbles:true}))}}
   button.textContent='👁 Voir le dernier vol';
@@ -822,6 +822,7 @@ const efbLayers=new Map();let efbRadar=null;
 window.MSFSFlightMap={
  context:()=>({coordinates,flight:activeSimbriefFlight,runways:runwayIndex,reports:[...weatherMarkers,...missingMarkers].map(({icao,report,flight,name})=>({icao,report,flight,name}))}),
  setAirport:setAirportField,
+ loadLatest:()=>toggleLastSimbriefFlight(true),
  refreshPopup:()=>{for(const item of [...weatherMarkers,...missingMarkers])if(item.marker.isPopupOpen()||item.icao===expandedAirportCode)updateAirportPopup(item.icao)},
  overlay(name,points,color){
   if(!map)return;let group=efbLayers.get(name);
