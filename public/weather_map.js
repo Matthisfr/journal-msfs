@@ -928,7 +928,7 @@ function redrawRouteWeather(){
   const p=b.p,ax=p.x-b.x,ay=p.y-b.y;
   // A fine leader ties the displaced weather panel to its exact sampling point.
   const ex=Math.max(0,Math.min(b.w,ax)),ey=Math.max(0,Math.min(b.h,ay)),len=Math.hypot(ax-ex,ay-ey),angle=Math.atan2(ay-ey,ax-ex)*180/Math.PI;
-  const link='<i class="efb-route-wx-leader" style="left:'+ex+'px;top:'+ey+'px;width:'+len+'px;transform:rotate('+angle+'deg)"></i><i class="efb-route-wx-anchor" style="left:'+ax+'px;top:'+ay+'px"></i>';
+  const link=len>36?'<i class="efb-route-wx-leader" style="left:'+ex+'px;top:'+ey+'px;width:'+len+'px;transform:rotate('+angle+'deg)"></i>':'';
   const content='<div class="efb-route-wx-box">'+groupHtml(b.graphics,p,b.cols,false)+groupHtml(b.readings,p,b.cols,true)+'</div>';
   L.marker([+p.lat,+p.lon],{icon:L.divIcon({className:'efb-route-wx-marker',html:link+content,iconSize:[b.w,b.h],iconAnchor:[ax,ay]}),zIndexOffset:460,keyboard:true,title:p.name||'Point météo'}).bindPopup(routeWxDetails(p),{maxWidth:300,autoPan:false}).addTo(routeWxGroup);
  }
