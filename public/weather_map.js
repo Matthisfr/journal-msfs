@@ -903,9 +903,9 @@ window.MSFSFlightMap={
   if(!group){group=L.layerGroup().addTo(map);efbLayers.set(name,group)}
   group.clearLayers();
   for(const p of points){if(p.lat==null||p.lon==null||!Number.isFinite(Number(p.lat))||!Number.isFinite(Number(p.lon)))continue;
-   const symbols={storms:'⛈️',clouds:'☁️',winds:'💨',precip:p.snow?'🌨️':'🌧️'};
-   const marker=symbols[name]?L.marker([+p.lat,+p.lon],{icon:L.divIcon({className:'efb-weather-marker',html:'<span class="efb-wx-symbol '+name+'">'+symbols[name]+'</span>',iconSize:[32,32],iconAnchor:[name==='clouds'?30:name==='winds'?0:16,name==='precip'?0:16]}),zIndexOffset:300}):L.circleMarker([+p.lat,+p.lon],{radius:5,color,fillColor:color,fillOpacity:.85,weight:2});
-   marker.bindTooltip(safe(p.label||name)+'<br>'+safe(p.detail||''),{direction:'top'}).addTo(group)
+   const art=window.MSFSFlightWeatherIcons?.render(name,p),drawn=name==='clouds'||name==='winds';
+   const marker=art?L.marker([+p.lat,+p.lon],{icon:L.divIcon({className:'efb-weather-marker'+(drawn?' efb-weather-drawn':''),html:'<span class="efb-wx-symbol '+name+'">'+art+'</span>',iconSize:drawn?[60,60]:[32,32],iconAnchor:name==='clouds'?[56,40]:name==='winds'?[4,32]:[16,name==='precip'?0:16]}),zIndexOffset:300}):L.circleMarker([+p.lat,+p.lon],{radius:5,color,fillColor:color,fillOpacity:.85,weight:2});
+   marker.bindTooltip(safe(window.MSFSFlightWeatherIcons?.label(name,p)||p.label||name)+'<br>'+safe(p.detail||''),{direction:'top'}).addTo(group)
   }
  },
  radar(url){if(!map)return;if(efbRadar){map.removeLayer(efbRadar);efbRadar=null}if(url)efbRadar=L.tileLayer(url,{opacity:.55,maxNativeZoom:7,maxZoom:19,attribution:'Radar © RainViewer'}).addTo(map)}

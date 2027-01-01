@@ -60,8 +60,8 @@ function renderFinder(){
 }
 function forecastEnabled(){return ['efb-clouds','efb-winds','efb-precip','efb-storms'].some(id=>$(id)?.checked)}
 function profileWeather(){if(!forecastEnabled())return '';const definitions=[['efb-clouds','Nuages','☁️','clouds',p=>num(p.cloud)>10],['efb-winds','Vent','💨','winds',p=>num(p.wind)!=null],['efb-precip','Précip.','🌧️','precip',p=>num(p.precip)>0],['efb-storms','Orages','⛈️','storms',p=>[95,96,99].includes(p.wxCode)]];
- const rows=definitions.filter(([id])=>$(id)?.checked).map(([id,label,icon,kind,filter])=>'<div class="efb-profile-wx-row"><span>'+label+'</span><div>'+weatherPoints.filter(filter).map(p=>'<span class="efb-wx-symbol '+kind+'" style="left:'+Math.max(0,Math.min(100,p.fraction*100))+'%" title="'+esc(p.detail)+'">'+(kind==='precip'&&p.snow?'🌨️':icon)+'</span>').join('')+'</div></div>').join('');
- return '<div class="efb-profile-weather"><small>Prévisions le long du trajet · ciel et précipitations de surface ; vent 250 hPa (pas une coupe verticale réelle)</small>'+rows+(!weatherPoints.length?'<small>Prévision en attente ou indisponible.</small>':'')+'</div>'}
+ const rows=definitions.filter(([id])=>$(id)?.checked).map(([id,label,icon,kind,filter])=>'<div class="efb-profile-wx-row"><span>'+label+'</span><div>'+weatherPoints.filter(filter).map(p=>'<span class="efb-wx-symbol '+kind+'" style="left:'+Math.max(0,Math.min(100,p.fraction*100))+'%" title="'+esc((window.MSFSFlightWeatherIcons?.label(kind,p)||label)+' · '+p.detail)+'">'+(window.MSFSFlightWeatherIcons?.render(kind,p)||(kind==='precip'&&p.snow?'🌨️':icon))+'</span>').join('')+'</div></div>').join('');
+ return '<div class="efb-profile-weather"><small>Prévisions le long du trajet · ciel et précipitations de surface ; vent 250 hPa (pas une coupe verticale réelle) · nord en haut, longueur des traits selon la force du vent.</small>'+rows+(!weatherPoints.length?'<small>Prévision en attente ou indisponible.</small>':'')+'</div>'}
 function renderProfile(){
  const box=$('efb-profile');if(!box)return;
  const a=origin(),b=dest(),coords=context().coordinates||{};
