@@ -394,6 +394,7 @@ async function load(){
   const showMapStyles=()=>{if(mapStyles)map.removeControl(mapStyles);mapStyles=L.control.layers(baseMaps,null,{position:'topleft',collapsed:true}).addTo(map)};
   (baseMaps[selectedStyle]||baseMaps.Plan).addTo(map);
   showMapStyles();
+  if(radarRequest)applyRadar();
   map.on('baselayerchange',e=>{try{localStorage.setItem('msfs-weather-map-style',e.name)}catch(_){}});
   // Les fonds vectoriels ne doivent jamais bloquer les METAR.
   (async()=>{
@@ -884,7 +885,22 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#meteo')setTimeout
 document.addEventListener('DOMContentLoaded',()=>{if(location.hash==='#meteo')setTimeout(load,250)});
 
 
-const efbLayers=new Map();let efbRadar=null;
+const efbLayers=new Map();let efbRadar=null,radarRequest=null;
+function applyRadar(){
+ if(!map)return;
+ if(efbRadar){map.removeLayer(efbRadar);efbRadar=null}
+ if(!radarRequest)return;
+ const {url,notify}=radarRequest;
+ const pane=map.getPane('wxRadarPane')||map.createPane('wxRadarPane');pane.style.zIndex='350';pane.style.pointerEvents='none';
+ const radar=L.tileLayer(url,{pane:'wxRadarPane',opacity:.8,maxNativeZoom:7,maxZoom:19,attribution:'Radar © <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>'});
+ let loaded=0,failed=0;efbRadar=radar;
+ const report=status=>{if(efbRadar===radar)notify?.(status)};
+ radar.on('loading',()=>{loaded=0;failed=0;report('loading')});
+ radar.on('tileload',()=>{loaded++});radar.on('tileerror',()=>{failed++});
+ radar.on('load',()=>report(loaded?(failed?'partial':'loaded'):(failed?'failed':'loaded')));
+ report('loading');radar.addTo(map);
+}
+function setRadar(url,notify){radarRequest=url?{url,notify}:null;if(map)applyRadar();else if(url)notify?.('waiting')}
 let routeWxGroup=null,routeWxPoints=[],routeWxMap=null;
 // All dimensions match the CSS box exactly; coordinates are in screen pixels.
 // Tightly pack individual symbols and values without empty grid cells.
@@ -1003,7 +1019,7 @@ window.MSFSFlightMap={
   if(routeWxMap!==map){routeWxMap=map;routeWxGroup=L.layerGroup().addTo(map);map.on('moveend zoomend resize',redrawRouteWeather)}
   redrawRouteWeather();
  },
- radar(url){if(!map)return;if(efbRadar){map.removeLayer(efbRadar);efbRadar=null}if(url)efbRadar=L.tileLayer(url,{opacity:.55,maxNativeZoom:7,maxZoom:19,attribution:'Radar © RainViewer'}).addTo(map)}
+ radar:setRadar
 };
 
 })();

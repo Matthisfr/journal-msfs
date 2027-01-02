@@ -317,9 +317,23 @@ async function forecast(force=false){
  }catch(e){if(run===forecastRun){msg.textContent='Prévision indisponible : '+e.message;renderProfile()}}
  finally{if(run===forecastRun)forecastPendingKey=''}
 }
+let radarRun=0,radarTimer=null;
 async function radar(enabled){
- if(!enabled){window.MSFSFlightMap?.radar(null);$('efb-radar-status').textContent='';return}
- const msg=$('efb-radar-status');msg.textContent='Chargement radar…';try{const d=await fetchJson('https://api.rainviewer.com/public/weather-maps.json'),p=d.radar?.past?.at(-1);if(!p)throw Error('aucune image');if(!$('efb-radar').checked)return;window.MSFSFlightMap?.radar(d.host+p.path+'/256/{z}/{x}/{y}/2/1_1.png');msg.textContent='Radar RainViewer · '+utc(new Date(p.time*1000).toISOString())}catch(e){if(!$('efb-radar').checked)return;msg.textContent='Radar indisponible';$('efb-radar').checked=false}
+ const run=++radarRun;clearTimeout(radarTimer);const msg=$('efb-radar-status');if(!msg)return;
+ if(!enabled){window.MSFSFlightMap?.radar(null);msg.textContent='';return}
+ msg.textContent='Chargement radar…';
+ try{
+  const d=await fetchJson('https://api.rainviewer.com/public/weather-maps.json'),p=d.radar?.past?.at(-1);
+  if(!p||!Number.isFinite(p.time)||typeof p.path!=='string'||!/^\/v2\/radar\/[a-zA-Z0-9_-]+$/.test(p.path)||d.host!=='https://tilecache.rainviewer.com')throw Error('image indisponible');
+  if(run!==radarRun||!$('efb-radar')?.checked)return;
+  if(!window.MSFSFlightMap?.radar)throw Error('carte indisponible');
+  const stamp=utc(new Date(p.time*1000).toISOString());
+  window.MSFSFlightMap.radar(d.host+p.path+'/256/{z}/{x}/{y}/2/1_1.png',status=>{
+   if(run!==radarRun||!$('efb-radar')?.checked)return;
+   msg.textContent=status==='loaded'?'Radar actif · '+stamp+' · Précipitations observées (bleu/jaune/rouge), transparence : rien détecté ou hors couverture.':status==='partial'?'Radar partiel · certaines images indisponibles · '+stamp:status==='failed'?'Radar indisponible sur cette zone · réessaie en dézoomant.':status==='waiting'?'Radar : en attente de la carte…':'Chargement des images radar…';
+  });
+ }catch(e){if(run===radarRun&&$('efb-radar')?.checked)msg.textContent='Radar RainViewer indisponible · nouvel essai automatique.'}
+ finally{if(run===radarRun&&$('efb-radar')?.checked)radarTimer=setTimeout(()=>radar(true),5*60*1000)}
 }
 function mount(){
  if(!$('flight-efb'))return;
