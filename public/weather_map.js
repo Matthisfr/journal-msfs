@@ -90,6 +90,7 @@ function decode(raw){
  if(/\bSN\b/.test(s))lines.push('Phénomène : neige');
  return lines.length?lines.map(x=>'<div>'+safe(x)+'</div>').join(''):'Décodage automatique partiel indisponible : consulter le METAR brut.';
 }
+const WX_CATEGORY_COLORS={VFR:'#52d394',MVFR:'#66baff',IFR:'#ff787f',LIFR:'#d7a2ff'};
 function flightCategory(a){
  const raw=observedMetar(a.raw);
  const ceiling=[...raw.matchAll(/\b(?:BKN|OVC|VV)(\d{3})\b/g)].map(x=>Number(x[1])*100);
@@ -119,6 +120,9 @@ function applyFilters(){
  if(!layer)return;
  const wx=new Set([...document.querySelectorAll('#wx-phenomena input:checked')].map(x=>x.value));
  const fc=new Set([...document.querySelectorAll('#wx-flight input:checked')].map(x=>x.value));
+ const categoryCounts={VFR:0,MVFR:0,IFR:0,LIFR:0};
+ for(const item of weatherMarkers)if(Object.hasOwn(categoryCounts,item.flight))categoryCounts[item.flight]++;
+ for(const [category,total] of Object.entries(categoryCounts)){const n=document.querySelector('[data-wx-category-count="'+category+'"]');if(n){n.textContent=String(total);const label=n.closest('label');label.title=category+' · '+total+' aéroports (METAR locaux et voisins)';label.querySelector('input')?.setAttribute('aria-label',category+' · '+total+' aéroports')}}
  let shown=0,shownNearby=0;
  const showNearby=$('wx-nearby-enabled')?.checked!==false;
  const visible=(item,show)=>{show=show||selectedAirportCodes().includes(item.icao)||item.marker.isPopupOpen()||item.icao===expandedAirportCode||item.icao===restoringAirportCode;if(show&&!layer.hasLayer(item.marker))layer.addLayer(item.marker);else if(!show&&layer.hasLayer(item.marker))layer.removeLayer(item.marker)};
@@ -657,8 +661,8 @@ function closeAirportFullscreen(restore){
 }
 function weatherMarkerIcon(code,report){
  if(!report)return L.divIcon({className:'wx-marker wx-missing',html:'<span class="wx-symbol">❔</span><span class="wx-icao">'+safe(code)+'</span>',iconSize:[65,58],iconAnchor:[32,29]});
- const symbol=weatherIcon(report);
- return L.divIcon({className:'wx-marker'+(report.approximate?' wx-nearby':''),html:'<span class="wx-symbol">'+symbol.html+'</span><span class="wx-icao">'+safe(code)+(report.approximate?' <span class="wx-nearby-star" aria-label="Météo approximative" title="Météo approximative">★</span>':'')+'</span>',iconSize:[82,80],iconAnchor:[41,40]});
+ const symbol=weatherIcon(report),category=flightCategory(report),dot=WX_CATEGORY_COLORS[category]?'<span class="wx-map-category-dot" style="--wx-cat:'+WX_CATEGORY_COLORS[category]+'" title="'+category+'" aria-label="'+category+'"></span> ':'';
+ return L.divIcon({className:'wx-marker'+(report.approximate?' wx-nearby':''),html:'<span class="wx-symbol">'+symbol.html+'</span><span class="wx-icao">'+dot+safe(code)+(report.approximate?' <span class="wx-nearby-star" aria-label="Météo approximative" title="Météo approximative">★</span>':'')+'</span>',iconSize:[82,80],iconAnchor:[41,40]});
 }
 function airportWeatherActions(code,embedded=false){
  const pending=airportRefreshPending.has(code)||airportDataPending.has(code);
