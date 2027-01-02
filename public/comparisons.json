@@ -499,9 +499,9 @@
         "url": "https://contrail.shop/products/kmsy-new-orleans-intl",
         "image": "https://contrail.shop/cdn/shop/products/thumb_69b61627-6cc0-4ac0-8216-59293d30783b_1200x1200.jpg?v=1674666388",
         "image_checked": true,
-        "comparison": "equal",
+        "comparison": "",
         "server_version": "1.0.7",
-        "version_state": "À jour"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -1009,9 +1009,9 @@
         "url": "https://contrail.shop/products/taimodels-wsss-singapore-changi-airport-msfs2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/wsss_tm_thumb_0ca69b4f-3ce9-4b1a-92c7-411146303443_1200x1200.png?v=1778618269",
         "image_checked": true,
-        "comparison": "update",
+        "comparison": "",
         "server_version": "1.7.0",
-        "version_state": "Mise à jour disponible"
+        "version_state": "À vérifier"
       }
     ],
     "winner": "Non déterminé",
@@ -1225,9 +1225,9 @@
         "url": "https://contrail.shop/products/edwe-emden-airport-msfs",
         "image": "https://contrail.shop/cdn/shop/products/thumb_b45f323a-efbe-42b0-8aed-f96835854360_1200x1200.jpg?v=1674666809",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.0.0",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",
@@ -1255,9 +1255,9 @@
         "url": "https://contrail.shop/products/pyreegue-egbb-birmingham-msfs-2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_b0a5d998-f8d1-487b-8ec8-5a04237e8a90_1200x1200.jpg?v=1760431205",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.0.9",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",
@@ -1405,9 +1405,9 @@
         "url": "https://contrail.shop/products/gaya-loww-vienna-international-airport-msfs-2024",
         "image": "https://contrail.shop/cdn/shop/files/LOWW_MSFS2024_35_1200x1200.png?v=1795714438",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.0.1",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       },
       {
         "publisher": "Gaya Simulations",
@@ -1415,9 +1415,9 @@
         "url": "https://contrail.shop/products/gaya-loww-vienna-intl-airport-msfs2020",
         "image": "",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "2.0.1",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",
@@ -1655,9 +1655,9 @@
         "url": "https://contrail.shop/products/lemg-malaga-airport-msfs",
         "image": "https://contrail.shop/cdn/shop/files/thumb_16571092-81d1-4110-84e4-4894e481e8fa_1200x1200.jpg?v=1701355292",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.2.2",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",
@@ -2011,9 +2011,9 @@
         "url": "https://contrail.shop/products/mm-simulations-lgsm-samos-intl-airport-msfs-2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/thumb_5aaf58f4-acf0-4cc6-bbbc-6710cac6cb6f_1200x1200.jpg?v=1751653726",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.0.1",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       },
       {
         "publisher": "Terrainy Studios",
@@ -2111,9 +2111,9 @@
         "url": "https://contrail.shop/products/atelic-lipz-venice-airport-msfs-2020-2024",
         "image": "https://contrail.shop/cdn/shop/files/lipz_thumb_bab1d923-05df-43ee-b8ec-c19651319642_1200x1200.png?v=1791750658",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.0.4",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       },
       {
         "publisher": "© lucio sergio barelli",
@@ -2438,9 +2438,9 @@
         "url": "https://contrail.shop/products/atelic-lpma-madeira-airport-msfs",
         "image": "https://contrail.shop/cdn/shop/files/thumb_22d980c6-5d85-49e6-83c9-d113ab0d5d97_1200x1200.webp?v=1729290688",
         "image_checked": true,
-        "comparison": "",
+        "comparison": "equal",
         "server_version": "1.2.2",
-        "version_state": "À vérifier"
+        "version_state": "À jour"
       }
     ],
     "winner": "Non déterminé",

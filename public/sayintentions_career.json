@@ -3,18 +3,36 @@
   "profile_url": "https://pilots.sayintentions.ai/u/Mathis",
   "username": "Mathis",
   "rank": "Senior 1st Officer",
-  "flight_hours": 123,
-  "ifr_hours": 121,
+  "flight_hours": 128,
+  "ifr_hours": 126,
   "vfr_hours": 2,
-  "total_flights": 71,
-  "airports_visited": 68,
+  "total_flights": 73,
+  "airports_visited": 70,
   "source": "profil public Gate 404 (navigateur Chromium)",
   "rank_badge": "sayintentions-rank.svg",
   "recent_flights": [
     {
-      "id": "IFR-885274240",
+      "id": "IFR-885323416",
+      "aircraft": "F-FENX",
+      "when": "9 hours ago",
+      "origin": "LHBP",
+      "destination": "EHAM",
+      "rules": "IFR",
+      "duration": "2h 25m"
+    },
+    {
+      "id": "IFR-885299476",
       "aircraft": "F-FENX",
       "when": "yesterday",
+      "origin": "KSEA",
+      "destination": "KJAC",
+      "rules": "IFR",
+      "duration": "2h 0m"
+    },
+    {
+      "id": "IFR-885274240",
+      "aircraft": "F-FENX",
+      "when": "2 days ago",
       "origin": "ENGM",
       "destination": "LSGG",
       "rules": "IFR",
@@ -23,7 +41,7 @@
     {
       "id": "IFR-885260371",
       "aircraft": "F-FENX",
-      "when": "yesterday",
+      "when": "3 days ago",
       "origin": "EGLL",
       "destination": "LFMN",
       "rules": "IFR",
@@ -32,7 +50,7 @@
     {
       "id": "IFR-885158994",
       "aircraft": "F-FENX",
-      "when": "6 days ago",
+      "when": "1 week ago",
       "origin": "LFBO",
       "destination": "LFMN",
       "rules": "IFR",
@@ -82,27 +100,9 @@
       "destination": "EDDN",
       "rules": "IFR",
       "duration": "1h 8m"
-    },
-    {
-      "id": "IFR-884889790",
-      "aircraft": "F-FENX",
-      "when": "2 weeks ago",
-      "origin": "EDDH",
-      "destination": "LFMN",
-      "rules": "IFR",
-      "duration": "2h 18m"
-    },
-    {
-      "id": "IFR-884852438",
-      "aircraft": "F-FENX",
-      "when": "2 weeks ago",
-      "origin": "EDDC",
-      "destination": "EGLL",
-      "rules": "IFR",
-      "duration": "2h 16m"
     }
   ],
-  "flights_checked_at": "2027-01-01T08:10:02.041736+00:00",
-  "verified_at": "2027-01-01T08:10:02.041736+00:00",
-  "checked_at": "2027-01-01T08:10:02.041736+00:00"
+  "flights_checked_at": "2027-01-02T13:51:08.894748+00:00",
+  "verified_at": "2027-01-02T13:51:08.894748+00:00",
+  "checked_at": "2027-01-02T13:51:08.894748+00:00"
 }
