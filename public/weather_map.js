@@ -380,6 +380,7 @@ async function load(){
   coordinates=coords;
   const names=new Map(airports.map(a=>[a.icao,a.name]));
   map=L.map(el,{worldCopyJump:true}).setView([35,10],3);
+  map.on('dragstart',()=>document.dispatchEvent(new Event('msfs:tracking-user-pan')));
   installAirportLongPress(el);
   // Mêmes fonds que la carte des aéroports : raster immédiatement disponible,
   // fonds vectoriels ajoutés si MapLibre peut se charger.
@@ -954,7 +955,23 @@ function redrawRouteWeather(){
  }
 }
 
+let trackingMarker=null,trackingLine=null,trackingMap=null;
+function trackingPosition(f,trace=[],follow=false,stale=false){
+ if(!map)return;
+ if(trackingMap!==map){trackingMarker=null;trackingLine=null;trackingMap=map}
+ if(!f){if(trackingMarker)map.removeLayer(trackingMarker);if(trackingLine)map.removeLayer(trackingLine);trackingMarker=null;trackingLine=null;return}
+ const lat=Number(f.lat),lon=Number(f.lon);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return;
+ const path=trace.filter(p=>Array.isArray(p)&&Number.isFinite(p[0])&&Number.isFinite(p[1]));const ref=path.at(-1)?.[1]??lon;
+ const offset=360*Math.round((map.getCenter().lng-ref)/360);const position=[lat,ref+offset];
+ const angle=Number.isFinite(f.heading)?f.heading:0;
+ const icon=L.divIcon({className:'si-track-marker'+(stale?' si-track-stale':''),iconSize:[40,40],iconAnchor:[20,20],html:'<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate('+angle+' 20 20)"><path d="M20 3 C22 3 23 6 23 10 L23 15 L36 26 L36 29 L23 24 L23 32 L28 35 L28 37 L20 34 L12 37 L12 35 L17 32 L17 24 L4 29 L4 26 L17 15 L17 10 C17 6 18 3 20 3Z" fill="#ffdf72" stroke="#14283b" stroke-width="1.8" stroke-linejoin="round"/></g></svg>'});
+ if(!trackingLine)trackingLine=L.polyline([],{color:'#ffd75c',opacity:.9,weight:3,dashArray:'6 5',interactive:false}).addTo(map);
+ trackingLine.setLatLngs(path.map(p=>[p[0],p[1]+offset]));trackingLine.setStyle({opacity:stale?.45:.9});
+ if(!trackingMarker)trackingMarker=L.marker(position,{icon,zIndexOffset:2000,interactive:false,keyboard:false}).addTo(map);else{trackingMarker.setLatLng(position);trackingMarker.setIcon(icon)}
+ if(follow&&!stale){map.panTo(position,{animate:true,duration:.4})}
+}
 window.MSFSFlightMap={
+ trackingPosition,configureSI:siSetup,
  milestoneArrow,
  context:()=>({coordinates,flight:activeSimbriefFlight,runways:runwayIndex,reports:[...weatherMarkers,...missingMarkers].map(({icao,report,flight,name})=>({icao,report,flight,name}))}),
  setAirport:setAirportField,

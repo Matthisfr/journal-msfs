@@ -1,3 +1,4 @@
+import {PrivateTracking,authorizedTracking} from './flight-tracking.mjs';
 import coordinates from '../public/airport_coordinates.json' with {type:'json'};
 
 const ORIGIN='https://matthisfr.github.io';
@@ -78,7 +79,7 @@ export async function fetchAirport(code,env,fetcher=fetch){
 // One global Durable Object, so even forged Origin headers cannot bypass the
 // upstream minute/day quotas. No user identity, pilot telemetry or IP stored.
 export class AirportCache {
- constructor(state,env){this.storage=state.storage;this.env=env;this.pending=new Map()}
+ constructor(state,env){this.storage=state.storage;this.env=env;this.pending=new Map();this.tracking=new PrivateTracking(env)}
  async reserve(now){
   const minute=Math.floor(now/60000),day=Math.floor(now/86400000);
   return this.storage.transaction(async tx=>{
@@ -105,7 +106,7 @@ export class AirportCache {
   }
  }
  async fetch(request){
-  const url=new URL(request.url),code=url.searchParams.get('icao')||'';
+  const url=new URL(request.url);if(url.pathname==='/tracking')return json(await this.tracking.get());const code=url.searchParams.get('icao')||'';
   if(!known(code))return json({error:'Aéroport non autorisé'},400);
   let p=this.pending.get(code);
   if(!p){
@@ -122,10 +123,14 @@ export class AirportCache {
 export default {
  async fetch(request,env){
   const url=new URL(request.url);
-  if(url.pathname!=='/airport')return json({error:'Not found'},404);
+  if(!['/airport','/tracking'].includes(url.pathname))return json({error:'Not found'},404);
   if(request.headers.get('Origin')!==ORIGIN)return new Response('Forbidden',{status:403,headers:{'Cache-Control':'no-store'}});
-  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{...headers,'Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Headers':'Accept','Access-Control-Max-Age':'600'}});
+  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{...headers,'Access-Control-Allow-Methods':'GET, OPTIONS','Access-Control-Allow-Headers':url.pathname==='/tracking'?'Accept, X-Tracking-Token':'Accept','Access-Control-Max-Age':'600'}});
   if(request.method!=='GET')return json({error:'Méthode interdite'},405);
+  if(url.pathname==='/tracking'){
+   if(!await authorizedTracking(request,env))return json({error:'Authentification requise'},401);
+   try{const stub=env.AIRPORT_CACHE.get(env.AIRPORT_CACHE.idFromName('journal-msfs-v1'));return await stub.fetch('https://airport-cache.internal/tracking')}catch(_){return json({status:'unavailable',flight:null},503)}
+  }
   const code=url.searchParams.get('icao')||'';
   if(!known(code))return json({error:'Aéroport non autorisé'},400);
   try{

@@ -180,3 +180,17 @@
 #meteo #efb-profile-panel[open]>summary .efb-profile-title::before{content:'▾'}
 #meteo #efb-profile-panel>summary .efb-profile-title{font-size:14px;font-weight:650}
 @media(max-width:480px){#meteo .efb-wx-bulk .efb-wx-bulk-btn,#meteo #wx-filters #wx-reset.efb-wx-bulk-btn{padding:5px 6px;font-size:10px;gap:3px}#meteo #wx-filters #wx-reset.efb-wx-bulk-btn span{font-size:10px}}
+
+/* Live SI flight: compact panel inside map, including fullscreen. */
+#weather-map-shell #si-tracking-panel{position:absolute;bottom:25px;left:10px;z-index:1100;max-width:calc(100% - 23px);box-sizing:border-box;color:#edf6fd;font:12px/1.35 system-ui,sans-serif;pointer-events:none}
+#si-tracking-panel.is-tracking{background:#10283bee;border:1px solid #466a80;border-radius:9px;padding:7px;box-shadow:0 2px 9px #0007;pointer-events:auto}
+#si-tracking-panel .si-track-controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;pointer-events:auto}
+#si-tracking-panel button{border:1px solid #a4d5e9;background:#102c42;color:#fff;border-radius:7px;font:650 12px/1.2 system-ui,sans-serif;padding:7px 9px;min-height:32px;cursor:pointer;box-shadow:0 2px 6px #0005}
+#si-tracking-panel button[aria-pressed=true]{color:#ffdc76;border-color:#ffdc76;background:#18384b}
+#si-tracking-panel button[hidden],#si-tracking-data[hidden]{display:none!important}
+#si-tracking-status:not(:empty){font-size:11px;margin:6px 1px 2px;color:#b5cfe0}
+#si-tracking-status[data-state=live]{color:#81e7ab}#si-tracking-status[data-state=error]{color:#ffcb81}
+#si-tracking-data{display:flex;align-items:baseline;gap:6px 10px;flex-wrap:wrap;max-width:410px;margin:5px 1px 0;color:#a6c4d6}
+#si-tracking-data>strong{flex-basis:100%;color:#ffde7b;font-size:15px}#si-tracking-data b{color:#fff;font-size:13px;font-variant-numeric:tabular-nums}#si-tracking-data small{flex-basis:100%;font-size:10px;color:#a6c4d6}
+.si-track-marker{background:none;border:0;filter:drop-shadow(0 1px 3px #000c)}.si-track-marker.si-track-stale{opacity:.55}
+.efb-profile-svg .si-profile-live-label{fill:#ffde75;font-weight:bold;font-size:11px;paint-order:stroke;stroke:#152638;stroke-width:3px;stroke-linejoin:round}

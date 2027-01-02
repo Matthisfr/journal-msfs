@@ -38,7 +38,29 @@ jobs:
         with:
           node-version: '22'
       - name: Tester le service
-        run: node --test tests/test_airport_live_worker.mjs tests/test_weather_profile.cjs tests/test_runway_map.cjs
+        run: node --test tests/test_airport_live_worker.mjs tests/test_flight_tracking.mjs tests/test_weather_profile.cjs tests/test_runway_map.cjs
+      - name: Vérifier l'accès API de suivi SI (sans publier de données)
+        env:
+          SAYINTENTIONS_API_KEY: ${{ secrets.SAYINTENTIONS_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error
+          key=os.environ.get('SAYINTENTIONS_API_KEY')
+          if not key:
+              print('Clé SI non configurée : test distant ignoré.')
+          else:
+              try:
+                  request=urllib.request.Request('https://tracker.sayintentions.ai/api/public/active-flights',headers={'x-api-key':key,'Accept':'application/json'})
+                  with urllib.request.urlopen(request,timeout=20) as response:
+                      data=json.load(response)
+                  if not isinstance(data,list) and data!={}:
+                      raise ValueError('Réponse inattendue')
+                  print('API Active Flights authentifiée : OK. Aucune télémétrie publiée.')
+              except urllib.error.HTTPError as error:
+                  print('API Active Flights indisponible : HTTP',error.code)
+              except Exception:
+                  print('API Active Flights indisponible.')
+          PY
       - name: Déployer le Worker
         if: steps.setup.outputs.ready == 'true'
         id: cloudflare
@@ -54,15 +76,17 @@ jobs:
         env:
           SAYINTENTIONS_API_KEY: ${{ secrets.SAYINTENTIONS_API_KEY }}
           SAYINTENTIONS_DEVELOPER_KEY: ${{ secrets.SAYINTENTIONS_DEVELOPER_KEY }}
-      - name: Tester le vrai service et publier son URL publique
+      - name: Tester le vrai service et publier sa configuration
         if: steps.setup.outputs.ready == 'true'
         env:
           DEPLOYMENT_URL: ${{ steps.cloudflare.outputs.deployment-url }}
+          SAYINTENTIONS_API_KEY: ${{ secrets.SAYINTENTIONS_API_KEY }}
+          SAYINTENTIONS_DEVELOPER_KEY: ${{ secrets.SAYINTENTIONS_DEVELOPER_KEY }}
         run: |
           git fetch origin main gh-pages
           git reset --hard origin/main
           python - <<'PY'
-          import datetime as dt, json, os, re, time, urllib.request
+          import datetime as dt, hashlib, json, os, re, time, urllib.request, urllib.error
           from pathlib import Path
           url=os.environ.get('DEPLOYMENT_URL','').strip().split()[0].rstrip('/')
           if not url.startswith('https://'): url='https://'+url
@@ -84,9 +108,41 @@ jobs:
                   break
               except Exception:
                   time.sleep(8)
-          if not ok: raise SystemExit('Le service ATIS ne répond pas correctement ; URL non publiée.')
-          Path('public/airport_live_config.json').write_text(json.dumps({'sayintentions_endpoint':endpoint})+'\n')
-          print('ATIS Cloudflare vérifié pour Nice ; URL publique prête.')
+          config_path=Path('public/airport_live_config.json')
+          config=json.loads(config_path.read_text())
+          if ok:
+              config['sayintentions_endpoint']=endpoint
+              print('ATIS vérifié pour Nice.')
+          else:
+              print('ATIS indisponible ; configuration précédente conservée.')
+          tracking=url+'/tracking'
+          token=hashlib.sha256(('journal-msfs-flight-v1:'+os.environ['SAYINTENTIONS_API_KEY']+':'+os.environ['SAYINTENTIONS_DEVELOPER_KEY']).encode()).hexdigest()
+          unauthorized=False
+          try:
+              urllib.request.urlopen(urllib.request.Request(tracking,headers={'Origin':'https://matthisfr.github.io'}),timeout=15)
+          except urllib.error.HTTPError as ex:
+              unauthorized=ex.code==401
+          if not unauthorized: raise SystemExit('Le suivi n’est pas protégé ; URL non publiée.')
+          tracking_ok=False
+          for _ in range(3):
+              try:
+                  req=urllib.request.Request(tracking,headers={'Origin':'https://matthisfr.github.io','X-Tracking-Token':token,'Accept':'application/json'})
+                  with urllib.request.urlopen(req,timeout=30) as response:
+                      data=json.load(response)
+                      assert response.headers.get('Access-Control-Allow-Origin')=='https://matthisfr.github.io'
+                  assert data.get('status') in ('active','waiting')
+                  assert data.get('flight') is None or isinstance(data['flight'],dict)
+                  tracking_ok=True
+                  break
+              except Exception:
+                  time.sleep(8)
+          if tracking_ok:
+              config['tracking_endpoint']=tracking
+              print('Suivi SI authentifié vérifié ; aucune donnée de vol dans les journaux.')
+          else:
+              print('API de suivi indisponible ; URL de suivi non publiée.')
+          if not (ok or tracking_ok): raise SystemExit('Aucun service vérifié.')
+          config_path.write_text(json.dumps(config)+'\n')
           PY
           git config user.name "journal-msfs-bot"
           git config user.email "journal-msfs-bot@users.noreply.github.com"

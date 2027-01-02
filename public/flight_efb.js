@@ -83,7 +83,7 @@ function airportDetails(code,hideTaf=false){
  const segment=s=>'<div class="efb-forecast-segment"><b>'+esc(s.change||'Conditions dominantes')+'</b> · '+esc(utc(s.from))+' → '+esc(utc(s.to))+'<br>Vent '+esc(s.wind_dir??'—')+'° / '+esc(s.wind_kt??'—')+' kt'+(s.gust_kt?' · rafales '+esc(s.gust_kt)+' kt':'')+' · VIS '+esc(tafVisibility(s.visibility_sm)?.text||'—')+' '+esc(s.wx||'')+' '+(s.clouds||[]).map(c=>esc(c.cover)+' '+esc(c.base_ft??'')+' ft').join(' / ')+'</div>';
  return '<div class="efb-airport">'+(hideTaf?'':'<details open><summary>TAF · Prévision NOAA</summary>'+(eta!=null?'<p>Heure prévue : '+esc(utc(new Date(eta).toISOString()))+'</p>':'')+(parts.length?parts.map(segment).join(''):eta!=null?'<p>Pas de prévision couvrant cette heure.</p>':'')+(t?'<pre class="wx-metar-raw">'+esc(t.raw)+'</pre><small>Émis : '+esc(utc(t.issued))+' · Validité jusqu’à '+esc(utc(t.to))+'</small>':'<p>Aucun TAF local disponible dans le cache NOAA.</p>')+'</details>')+'<details><summary>Historique METAR ('+h.length+')</summary>'+(h.length?h.map(r=>'<p><small>'+esc(utc(r.observed_at))+'</small><br>'+esc(r.raw)+'</p>').join(''):'<p>Historique en cours de constitution.</p>')+'</details>'+(airport?'<p>OFP : altitude '+fmt(airport.elevation_ft,' ft')+' · TA '+fmt(airport.transition_altitude_ft,' ft')+' · TL '+fmt(airport.transition_level_ft,' ft')+' · piste prévue '+esc(airport.plan_rwy)+'</p>':'')+'<div class="efb-links"><a href="https://charts.navigraph.com/" target="_blank" rel="noopener">Navigraph ↗</a><a href="https://notams.aim.faa.gov/notamSearch/" target="_blank" rel="noopener">NOTAM ↗</a></div></div>';
 }
-window.MSFSFlightEFB={airportDetails,ensureTAF,hasTAF:code=>!!tafFor(code),tafSelection,tafBriefing,tafStatus};
+window.MSFSFlightEFB={trackingPosition:setTrackingFlight,airportDetails,ensureTAF,hasTAF:code=>!!tafFor(code),tafSelection,tafBriefing,tafStatus};
 function renderSummary(){
  const f=selected(),c=context().coordinates||{},a=origin(),b=dest(),available=latest?.state==='ok';
  const m=$('efb-summary');if(!m)return;
@@ -184,7 +184,37 @@ function selectProfileWeatherPoint(key){
 }
 function profileCanvasOpen(){return '<div class="efb-profile-scroll'+(forecastEnabled()&&weatherPoints.length?' efb-profile-has-weather':'')+'"><div class="efb-profile-canvas">'}
 const profileCanvasClose='</div></div>';
+let trackingFlight=null,trackingModel=null;
+function projectTracking(f,model){
+ if(!f||!model||f.origin!==model.origin||f.destination!==model.destination)return null;
+ const pts=model.points;
+ const rad=Math.PI/180,lonDelta=(a,b)=>((a-b+540)%360)-180;
+ let best=null,total=0;
+ for(let i=1;i<pts.length;i++){
+  const a=pts[i-1],b=pts[i],scale=Math.cos((Number(a.lat)+Number(b.lat)+Number(f.lat))/3*rad);
+  const ax=lonDelta(Number(a.lon),Number(f.lon))*60*scale,ay=(Number(a.lat)-Number(f.lat))*60;
+  const dx=lonDelta(Number(b.lon),Number(a.lon))*60*scale,dy=(Number(b.lat)-Number(a.lat))*60,len=Math.hypot(dx,dy);
+  if(len<.001)continue;
+  const t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(len*len))),dist=Math.hypot(ax+t*dx,ay+t*dy);
+  if(!best||dist<best.dist)best={dist,along:total+t*len,elapsed:a.t+t*(b.t-a.t)};
+  total+=len;
+ }
+ if(!best||best.dist>30||!total)return null;
+ return {...best,progress:best.along/total};
+}
+function drawTracking(){
+ const g=$('efb-tracking-marker');if(!g)return null;g.replaceChildren();
+ const f=trackingFlight,m=trackingModel,p=projectTracking(f,m);if(!p||num(f.altitude_ft)==null)return null;
+ const x=profileX({elapsedSec:p.elapsed},m.maxT),y=Math.max(12,Math.min(220,220-190*Number(f.altitude_ft)/m.maxH));
+ const svg='http://www.w3.org/2000/svg',create=(type,attrs)=>{const e=document.createElementNS(svg,type);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e};
+ g.append(create('line',{x1:x,x2:x,y1:y,y2:220,stroke:'#ffda66','stroke-dasharray':'4 4',opacity:.7}));
+ const dot=create('circle',{cx:x,cy:y,r:6,fill:'#ffda66',stroke:'#182c40','stroke-width':2});if(f.stale)dot.setAttribute('opacity','.45');g.append(dot);
+ const label=create('text',{x:x>690?x-9:x+9,y:Math.max(14,y-10),'text-anchor':x>690?'end':'start',class:'si-profile-live-label'});label.textContent=(f.stale?'Dernière pos. ':'✈ ')+Math.round(f.altitude_ft).toLocaleString('fr-FR')+' ft';g.append(label);
+ const title=create('title',{});title.textContent='Position SI projetée sur le trajet OFP (écart '+p.dist.toFixed(1)+' NM)';g.append(title);return p.progress;
+}
+function setTrackingFlight(f){trackingFlight=f;return drawTracking()}
 function renderProfile(){
+ trackingModel=null;
  const box=$('efb-profile');if(!box)return;
  const a=origin(),b=dest(),coords=context().coordinates||{};
  const matches=latest?.state==='ok'&&latest.origin?.icao===a&&latest.destination?.icao===b;
@@ -205,10 +235,13 @@ function renderProfile(){
  if(startAlt!=null&&seconds(points[0].time_total)>0)points.unshift({time_total:'00:00:00',altitude_ft:startAlt,ground_height_ft:startAlt});
  if(endAlt!=null&&endTime!=null&&endTime>seconds(points.at(-1).time_total))points.push({time_total:f.enroute_time,altitude_ft:endAlt,ground_height_ft:endAlt});
  const maxT=Math.max(1,endTime??0,...(f.route_points||[]).map(p=>seconds(p.time_total)??0),...points.map(p=>seconds(p.time_total))),maxH=Math.max(40000,...points.map(p=>p.altitude_ft))*1.12;
+ const trackPoints=(f.route_points||[]).filter(p=>point(p)&&seconds(p.time_total)!=null).map(p=>({...p,t:seconds(p.time_total)})).sort((a,b)=>a.t-b.t);
+ trackingModel={origin:f.origin.icao,destination:f.destination.icao,points:trackPoints,maxT,maxH};
  const x=p=>profileX({elapsedSec:seconds(p.time_total)},maxT),y=h=>220-190*h/maxH, line=points.map(p=>x(p)+','+y(p.altitude_ft)).join(' ');
  const labels=points.filter(p=>/^(TOC|TOD|T\/C|T\/D)$/i.test(p.name||''));
  const terrain=points.filter(p=>num(p.ground_height_ft)!=null);const bars=terrain.map(p=>'<line x1="'+x(p)+'" x2="'+x(p)+'" y1="220" y2="'+y(p.ground_height_ft)+'" stroke="#828b77" opacity=".8" stroke-width="3"/>').join('');
- box.innerHTML='<div class="efb-profile-heading"><b>'+esc(f.origin.icao)+' → '+esc(f.destination.icao)+'</b><span class="efb-profile-tag '+(preview?'':'efb-profile-real')+'">'+(preview?'APERÇU DU DERNIER OFP':'OFP SIMBRIEF')+'</span><small>'+esc(utc(f.generated_at))+'</small></div>'+profileCanvasOpen()+'<svg class="efb-profile-svg" width="780" height="250" viewBox="0 0 780 250" role="img" aria-label="Profil vertical OFP SimBrief">'+[0,10000,20000,30000,40000].map(h=>'<path d="M90 '+y(h)+' H750" stroke="#465161" stroke-dasharray="3 5"/><text x="84" y="'+(y(h)+4)+'" text-anchor="end">'+(h/1000)+'k</text>').join('')+bars+profileGuides(maxT,null)+($('efb-waypoints')?.checked?points.filter(p=>p.name&&!/^(TOC|TOD|T\/C|T\/D)$/i.test(p.name)).map(p=>'<circle cx="'+x(p)+'" cy="'+y(p.altitude_ft)+'" r="2.5" fill="#70d9ff"><title>'+esc(p.name)+'</title></circle>').join(''):'')+'<polyline points="'+line+'" fill="none" stroke="#38bcfa" stroke-width="3"/>'+ (forecastEnabled()?weatherPoints.map((p,i)=>num(p.altitude_ft)!=null?'<circle class="efb-wx-profile-dot" data-profile-wx-key="'+i+'" cx="'+profileX(p,maxT)+'" cy="'+y(p.altitude_ft)+'" r="3.5" fill="#e1f5ff" stroke="#1d5e83" stroke-width="1.5"><title>'+esc((p.name||'Point')+' · '+profileElapsed(p.elapsedSec))+'</title></circle>':'').join(''):'')+labels.map(p=>'<circle cx="'+x(p)+'" cy="'+y(p.altitude_ft)+'" r="3" fill="#f3faff" stroke="#142f46" stroke-width="1"/><g transform="translate('+(x(p)-12)+' '+Math.max(1,y(p.altitude_ft)-30)+') scale(.82)">'+(window.MSFSFlightMap?.milestoneArrow(p.name)||'')+'<title>'+esc(p.name)+' · '+fmt(p.altitude_ft,' ft')+' · '+esc(p.time_total)+'</title></g>').join('')+'<text x="90" y="242">'+esc(f.origin.icao)+'</text><text x="750" y="242" text-anchor="end">'+esc(f.destination.icao)+'</text></svg>'+profileWeather(maxT)+profileCanvasClose+'<p class="efb-muted">Bleu : altitude planifiée (ft) · gris : terrain aux points OFP, pas un profil continu. Les prévisions en altitude sont des estimations du modèle, pas des données opérationnelles.</p>'+(preview||!selected()?openButton:'');
+ box.innerHTML='<div class="efb-profile-heading"><b>'+esc(f.origin.icao)+' → '+esc(f.destination.icao)+'</b><span class="efb-profile-tag '+(preview?'':'efb-profile-real')+'">'+(preview?'APERÇU DU DERNIER OFP':'OFP SIMBRIEF')+'</span><small>'+esc(utc(f.generated_at))+'</small></div>'+profileCanvasOpen()+'<svg class="efb-profile-svg" width="780" height="250" viewBox="0 0 780 250" role="img" aria-label="Profil vertical OFP SimBrief">'+[0,10000,20000,30000,40000].map(h=>'<path d="M90 '+y(h)+' H750" stroke="#465161" stroke-dasharray="3 5"/><text x="84" y="'+(y(h)+4)+'" text-anchor="end">'+(h/1000)+'k</text>').join('')+bars+profileGuides(maxT,null)+($('efb-waypoints')?.checked?points.filter(p=>p.name&&!/^(TOC|TOD|T\/C|T\/D)$/i.test(p.name)).map(p=>'<circle cx="'+x(p)+'" cy="'+y(p.altitude_ft)+'" r="2.5" fill="#70d9ff"><title>'+esc(p.name)+'</title></circle>').join(''):'')+'<polyline points="'+line+'" fill="none" stroke="#38bcfa" stroke-width="3"/>'+ (forecastEnabled()?weatherPoints.map((p,i)=>num(p.altitude_ft)!=null?'<circle class="efb-wx-profile-dot" data-profile-wx-key="'+i+'" cx="'+profileX(p,maxT)+'" cy="'+y(p.altitude_ft)+'" r="3.5" fill="#e1f5ff" stroke="#1d5e83" stroke-width="1.5"><title>'+esc((p.name||'Point')+' · '+profileElapsed(p.elapsedSec))+'</title></circle>':'').join(''):'')+labels.map(p=>'<circle cx="'+x(p)+'" cy="'+y(p.altitude_ft)+'" r="3" fill="#f3faff" stroke="#142f46" stroke-width="1"/><g transform="translate('+(x(p)-12)+' '+Math.max(1,y(p.altitude_ft)-30)+') scale(.82)">'+(window.MSFSFlightMap?.milestoneArrow(p.name)||'')+'<title>'+esc(p.name)+' · '+fmt(p.altitude_ft,' ft')+' · '+esc(p.time_total)+'</title></g>').join('')+'<g id="efb-tracking-marker"></g><text x="90" y="242">'+esc(f.origin.icao)+'</text><text x="750" y="242" text-anchor="end">'+esc(f.destination.icao)+'</text></svg>'+profileWeather(maxT)+profileCanvasClose+'<p class="efb-muted">Bleu : altitude planifiée (ft) · gris : terrain aux points OFP, pas un profil continu. Les prévisions en altitude sont des estimations du modèle, pas des données opérationnelles.</p>'+(preview||!selected()?openButton:'');
+ drawTracking();
 }
 function overlay(){
  const f=selected(),c=context();const layers=window.MSFSFlightMap;if(!layers)return;
