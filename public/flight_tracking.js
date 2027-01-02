@@ -1,5 +1,6 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
+const privateMode=document.documentElement.dataset.siPrivate==='1';
 const isNum=n=>n!==null&&n!==undefined&&n!==''&&Number.isFinite(Number(n));
 const format=(n,suffix)=>isNum(n)?Math.round(Number(n)).toLocaleString('fr-FR')+suffix:'—';
 const state={enabled:false,follow:true,flight:null,last:null,trace:[],timer:null,controller:null,seq:0,endpoint:null,token:null};
@@ -10,8 +11,17 @@ async function makeToken(keys){
  return Array.from(new Uint8Array(v),b=>b.toString(16).padStart(2,'0')).join('');
 }
 async function endpoint(){
+ if(privateMode)return new URL('/api/si-tracking',location.origin).href;
  const res=await fetch('airport_live_config.json',{cache:'no-store'});if(!res.ok)throw Error('configuration');
- const cfg=await res.json();if(!cfg.tracking_endpoint)throw Error('not_deployed');
+ const cfg=await res.json();if(!cfg.tracking_endpoint){
+  if(!cfg.tracking_private_url)throw Error('not_deployed');
+  const url=new URL(cfg.tracking_private_url);
+  if(url.origin!=='https://journal-msfs-suivi-prive.bushypapaya16.chatgpt.site'||url.pathname!=='/'||url.username||url.password||url.search||url.hash)throw Error('configuration');
+  url.searchParams.set('live','1');
+  if(window.MSFSFlightMap?.context()?.flight)url.searchParams.set('ofp','1');
+  for(const [name,id] of [['dep','simbrief-departure'],['arr','simbrief-arrival']]){const code=$(id)?.value?.trim().toUpperCase();if(/^[A-Z0-9]{4}$/.test(code||''))url.searchParams.set(name,code)}
+  url.hash='meteo';location.assign(url.href);throw Error('redirecting');
+ }
  const url=new URL(cfg.tracking_endpoint);
  if(url.protocol!=='https:'||!/^journal-msfs-atis\.[a-z0-9-]+\.workers\.dev$/i.test(url.hostname)||url.pathname!=='/tracking'||url.username||url.password||url.search||url.hash||url.port)throw Error('configuration');
  return url.href;
@@ -47,10 +57,10 @@ async function poll(){
  const seq=state.seq,ctl=new AbortController();state.controller=ctl;const timeout=setTimeout(()=>ctl.abort(),16000);let delay=5000;
  try{
   if(!state.endpoint)state.endpoint=await endpoint();if(!state.enabled||seq!==state.seq)return;
-  if(!state.token){const keys=credentials();if(!keys?.api||!keys?.developer){status('Configure les clés SI pour activer le suivi.','error');$('si-tracking-setup').hidden=false;delay=0;return}state.token=await makeToken(keys)}
-  const response=await fetch(state.endpoint,{headers:{'X-Tracking-Token':state.token,Accept:'application/json'},cache:'no-store',credentials:'omit',signal:ctl.signal});
+  if(!privateMode&&!state.token){const keys=credentials();if(!keys?.api||!keys?.developer){status('Configure les clés SI pour activer le suivi.','error');$('si-tracking-setup').hidden=false;delay=0;return}state.token=await makeToken(keys)}
+  const response=await fetch(state.endpoint,{headers:privateMode?{Accept:'application/json'}:{'X-Tracking-Token':state.token,Accept:'application/json'},cache:'no-store',credentials:privateMode?'same-origin':'omit',signal:ctl.signal});
   if(!state.enabled||seq!==state.seq)return;
-  if(response.status===401){status('Clés SI non reconnues par le relais.','error');$('si-tracking-setup').hidden=false;state.token=null;delay=0;clearFlight();return}
+  if(response.status===401){status(privateMode?'Connexion au Journal privé requise.':'Clés SI non reconnues par le relais.','error');$('si-tracking-setup').hidden=privateMode;state.token=null;delay=0;clearFlight();return}
   if(!response.ok)throw Error('network');
   const data=await response.json();if(!state.enabled||seq!==state.seq)return;
   if(data.status==='active'){acceptFlight(data.flight);status('● En direct · SayIntentions','live')}
@@ -59,7 +69,8 @@ async function poll(){
  }catch(e){
   if(!state.enabled||seq!==state.seq)return;
   if(state.flight)emit(state.flight,true);
-  if(e.message==='not_deployed'){status('Relais SI pas encore configuré.','error');delay=30000}
+  if(e.message==='redirecting'){status('Ouverture du Journal privé…');delay=0}
+  else if(e.message==='not_deployed'){status('Relais SI pas encore configuré.','error');delay=30000}
   else{status('Connexion SI indisponible · nouvel essai','error');delay=15000}
  }finally{clearTimeout(timeout);if(state.controller===ctl)state.controller=null;if(state.enabled&&seq===state.seq&&delay)schedule(delay)}
 }
@@ -76,6 +87,15 @@ function mount(){
  document.addEventListener('pagehide',stop);
  window.addEventListener('hashchange',()=>{if(location.hash!=='#meteo'&&state.enabled)stop()});
  switchUI();
+ if(privateMode){
+  const link=document.createElement('a');link.href='https://matthisfr.github.io/journal-msfs/#meteo';link.className='si-track-return';link.textContent='Retour Journal';$('si-tracking-toggle').parentNode.append(link);
+  const params=new URLSearchParams(location.search);if(params.get('live')==='1'){
+   if(location.hash!=='#meteo')location.hash='meteo';
+   if(params.get('ofp')==='1')Promise.resolve(window.MSFSFlightMap?.loadLatest?.()).catch(()=>{});
+   else for(const [name,field] of [['dep','departure'],['arr','arrival']]){const code=params.get(name);if(/^[A-Z0-9]{4}$/.test(code||''))window.MSFSFlightMap?.setAirport?.(field,code)}
+   start();
+  }
+ }
 }
 document.addEventListener('DOMContentLoaded',mount);
 })();
