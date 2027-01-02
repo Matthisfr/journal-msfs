@@ -317,22 +317,30 @@ async function forecast(force=false){
  }catch(e){if(run===forecastRun){msg.textContent='Prévision indisponible : '+e.message;renderProfile()}}
  finally{if(run===forecastRun)forecastPendingKey=''}
 }
-let radarRun=0,radarTimer=null;
+let radarRun=0,radarTimer=null,rainFrames=[],rainIndex=0,rainPlaying=false,rainTick=null,rainFrameRun=0;
+function rainNotify(){document.dispatchEvent(new Event('msfs:radar-frames'))}
+function rainPause(){clearInterval(rainTick);rainTick=null;rainPlaying=false;rainNotify()}
+function rainSeek(i){
+ if(!$('efb-radar')?.checked||!rainFrames.length)return;
+ rainIndex=Math.max(0,Math.min(rainFrames.length-1,Math.round(Number(i)||0)));const p=rainFrames[rainIndex],run=++rainFrameRun,msg=$('efb-radar-status'),stamp=utc(new Date(p.time*1000).toISOString());
+ window.MSFSFlightMap?.radar(p.url,status=>{
+  if(run!==rainFrameRun||!$('efb-radar')?.checked)return;
+  msg.textContent=status==='loaded'?'Radar actif · '+stamp+' · Précipitations observées (bleu/jaune/rouge), transparence : rien détecté ou hors couverture.':status==='partial'?'Radar partiel · certaines images indisponibles · '+stamp:status==='failed'?'Radar indisponible sur cette zone · réessaie en dézoomant.':status==='waiting'?'Radar : en attente de la carte…':'Chargement des images radar…';
+ });rainNotify();
+}
+window.MSFSRainRadar={info:()=>({index:rainIndex,count:rainFrames.length,time:rainFrames[rainIndex]?.time,playing:rainPlaying}),seek(i){rainPause();rainSeek(i)},play(){if(rainPlaying){rainPause();return}if(rainFrames.length<2)return;rainPlaying=true;rainSeek(rainIndex===rainFrames.length-1?0:rainIndex);rainTick=setInterval(()=>{if(document.hidden||!$('efb-radar')?.checked){rainPause();return}rainSeek((rainIndex+1)%rainFrames.length)},2500);rainNotify()}};
 async function radar(enabled){
  const run=++radarRun;clearTimeout(radarTimer);const msg=$('efb-radar-status');if(!msg)return;
- if(!enabled){window.MSFSFlightMap?.radar(null);msg.textContent='';return}
+ if(!enabled){rainPause();rainFrames=[];rainFrameRun++;window.MSFSFlightMap?.radar(null);msg.textContent='';rainNotify();return}
  msg.textContent='Chargement radar…';
  try{
-  const d=await fetchJson('https://api.rainviewer.com/public/weather-maps.json'),p=d.radar?.past?.at(-1);
-  if(!p||!Number.isFinite(p.time)||typeof p.path!=='string'||!/^\/v2\/radar\/[a-zA-Z0-9_-]+$/.test(p.path)||d.host!=='https://tilecache.rainviewer.com')throw Error('image indisponible');
+  const d=await fetchJson('https://api.rainviewer.com/public/weather-maps.json');
+  if(d.host!=='https://tilecache.rainviewer.com')throw Error('image indisponible');
+  const frames=(d.radar?.past||[]).filter(p=>Number.isFinite(p.time)&&typeof p.path==='string'&&/^\/v2\/radar\/[a-zA-Z0-9_-]+$/.test(p.path)).slice(-6).map(p=>({...p,url:d.host+p.path+'/256/{z}/{x}/{y}/2/1_1.png'}));
+  if(!frames.length)throw Error('image indisponible');
   if(run!==radarRun||!$('efb-radar')?.checked)return;
-  if(!window.MSFSFlightMap?.radar)throw Error('carte indisponible');
-  const stamp=utc(new Date(p.time*1000).toISOString());
-  window.MSFSFlightMap.radar(d.host+p.path+'/256/{z}/{x}/{y}/2/1_1.png',status=>{
-   if(run!==radarRun||!$('efb-radar')?.checked)return;
-   msg.textContent=status==='loaded'?'Radar actif · '+stamp+' · Précipitations observées (bleu/jaune/rouge), transparence : rien détecté ou hors couverture.':status==='partial'?'Radar partiel · certaines images indisponibles · '+stamp:status==='failed'?'Radar indisponible sur cette zone · réessaie en dézoomant.':status==='waiting'?'Radar : en attente de la carte…':'Chargement des images radar…';
-  });
- }catch(e){if(run===radarRun&&$('efb-radar')?.checked)msg.textContent='Radar RainViewer indisponible · nouvel essai automatique.'}
+  rainFrames=frames;rainSeek(rainFrames.length-1);
+ }catch(e){if(run===radarRun&&$('efb-radar')?.checked){rainPause();msg.textContent='Radar RainViewer indisponible · nouvel essai automatique.'}}
  finally{if(run===radarRun&&$('efb-radar')?.checked)radarTimer=setTimeout(()=>radar(true),5*60*1000)}
 }
 function mount(){

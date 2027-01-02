@@ -416,6 +416,7 @@ async function load(){
   })();
   layer=L.layerGroup().addTo(map);
   const bounds=renderWeatherStations(weather,coords,names);
+  document.dispatchEvent(new Event('msfs:avi-map-ready'));
   weatherStamp=weather.checked_at||weather.updated_at||weather.generated_at||null;
   updateFlightRange();
   if(bounds.length&&!rangeCircle&&!routeLine)map.fitBounds(bounds,{padding:[28,28],maxZoom:4});
@@ -987,7 +988,7 @@ function trackingPosition(f,trace=[],follow=false,stale=false){
  if(follow&&!stale){map.panTo(position,{animate:true,duration:.4})}
 }
 window.MSFSFlightMap={
- trackingPosition,configureSI:siSetup,
+ trackingPosition,configureSI:siSetup,aviationMap:()=>map,
  milestoneArrow,
  context:()=>({coordinates,flight:activeSimbriefFlight,runways:runwayIndex,reports:[...weatherMarkers,...missingMarkers].map(({icao,report,flight,name})=>({icao,report,flight,name}))}),
  setAirport:setAirportField,

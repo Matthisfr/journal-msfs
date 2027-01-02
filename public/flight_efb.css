@@ -205,3 +205,18 @@
 #weather-map-shell .wx-procedure-legend span{white-space:normal;overflow-wrap:anywhere}
 #weather-map-shell .wx-procedure-legend i{flex-shrink:0}
 @media(max-width:600px){#weather-map-shell #si-tracking-panel{right:8px;bottom:36px;max-width:calc(50% - 12px)}#si-tracking-panel button,#si-tracking-panel .si-track-return{font-size:11px;padding:6px;max-width:100%;white-space:normal}#si-tracking-data{gap:4px 7px;overflow-wrap:anywhere}}
+
+/* Regional weather palette, independent from the planned route weather. */
+#flight-efb-map-tools.avi-weather-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:10px;align-items:stretch}
+#flight-efb-map-tools.avi-weather-grid>section{min-width:0;margin:6px 0}
+.avi-panel .avi-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+.avi-panel .avi-toggle{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:5px 2px;min-height:44px;background:#172b3b;color:#c6d9e8;border:1px solid #3b5267;border-radius:7px;cursor:pointer}
+.avi-panel .avi-toggle>span{font-size:20px;line-height:1}.avi-panel .avi-toggle small{font-size:10px;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.avi-panel .avi-toggle[aria-pressed=true]{background:#194b63;border-color:#76d6f1;color:#f2fbff;box-shadow:inset 0 0 0 1px #76d6f155}
+.avi-panel .avi-settings{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:7px}.avi-settings label{display:flex;align-items:center;gap:5px;font:600 11px/1.2 system-ui,sans-serif;color:#b8cbd8}.avi-settings select{min-width:0;color:#e9f4fc;background:#101e2a;padding:3px 5px;border:1px solid #3f5366;border-radius:5px;font-size:11px}
+.avi-radar-controls{display:flex;align-items:center;gap:6px;margin-top:6px}.avi-radar-controls[hidden]{display:none!important}.avi-radar-controls input{min-width:45px;flex:1}.avi-radar-controls button{border:1px solid #3f637b;border-radius:5px;background:#1a3b50;color:#e5f7ff;padding:3px 10px;cursor:pointer}
+#avi-status,.avi-source{display:block;color:#a8becc;font:11px/1.4 system-ui,sans-serif;margin-top:6px}#avi-status:empty{display:none}.avi-source{opacity:.8}
+.avi-model-marker{background:none;border:0;pointer-events:none}.avi-model-marker>div{display:flex;flex-direction:column;align-items:center;gap:1px}.avi-model-marker .efb-wind-glyph{display:flex;flex-direction:column;align-items:center}.avi-pressure-label{font:bold 11px/18px system-ui,sans-serif;text-align:center;background:#332a17e8;color:#ffe7a0;border-radius:4px;box-shadow:0 1px 3px #0008}
+#avi-profile:not([hidden]){display:flex;flex-wrap:wrap;gap:6px 10px;margin:6px 0 0;padding:7px 8px;border-top:1px solid #3b4e60;font:12px/1.3 system-ui,sans-serif;color:#b9d1df}#avi-profile small{flex-basis:100%;font-size:10px}
+@media(max-width:780px){#flight-efb-map-tools.avi-weather-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.avi-model-marker *{animation:none!important}}
