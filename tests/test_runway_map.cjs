@@ -18,13 +18,13 @@ test('Cap vrai et vent : face, arrière et travers',()=>{
  assert.deepEqual(r.components({direction:'VRB',speed:0},45),{head:0,cross:0});
  assert.equal(r.runwayCode('RWY 4R'),'04R');assert.equal(r.runwayCode('37R'),'');
 });
-test('Une piste récente seulement est verte ; cache ancien et inconnu ne sont pas actifs',()=>{
+test('Configuration récente confirmée ; configuration ancienne clairement signalée',()=>{
  const activity={active:['04R'],checked_at:'2026-12-31T11:30:00Z'};
  const live=r.render(nice,activity,{direction:'090',speed:15},{icao:'LFMN',now});
  assert.match(live,/04R · ACTIVE/);assert.match(live,/2[\s\u202f]963 × 45 m/);assert.match(live,/Face 11 kt · travers 11 kt D/);
  assert.doesNotMatch(live,/22L · ACTIVE/);
  const stale=r.render(nice,{...activity,checked_at:'2026-12-31T08:30:00Z'},null,{icao:'LFMN',now});
- assert.match(stale,/ancienne, non surlignée/);assert.doesNotMatch(stale,/04R · ACTIVE/);
+ assert.match(stale,/ancienne, non confirmée/);assert.doesNotMatch(stale,/wx-runway-status-active/);assert.match(stale,/04R · ACTIVE/);assert.match(stale,/dernière configuration connue, non confirmée/);
  assert.match(r.render(nice,{active:['36'],checked_at:activity.checked_at},null,{now}),/non reconnue/);
  assert.match(r.render([],activity,null,{now}),/Aucune piste renseignée/);
 });
@@ -48,7 +48,7 @@ test('ATIS : arrivée A bleue, départ D vert, et source affichée sans HTML act
  assert.doesNotMatch(html,/<script>/);
  const stale=r.render(nice,{...activity,checked_at:'2026-12-31T08:30:00Z'},null,{now});
  assert.match(stale,/Bulletin ancien/);
- assert.doesNotMatch(stale,/data-runway-role="arrival"/);
+ assert.doesNotMatch(stale,/wx-runway-status-active/);assert.match(stale,/ancienne, non confirmée/);assert.match(stale,/data-runway-role="arrival"/);
 });
 test('Flèches pleines : grandes pointes contrastées et direction correcte',()=>{
  const activity={active:['04R'],arrival:['04L'],departure:['04R'],checked_at:'2026-12-31T11:30:00Z'};
@@ -71,3 +71,4 @@ test('Flèches pleines : grandes pointes contrastées et direction correcte',()=
  const dual=r.render(nice,{...activity,arrival:['04R']},{direction:'VRB',speed:10},{now});
  assert.match(dual,/data-runway-role="arrival"/);assert.match(dual,/data-runway-role="departure"/);assert.doesNotMatch(dual,/data-wind-arrow/);
 });
+

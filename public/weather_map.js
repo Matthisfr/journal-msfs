@@ -457,7 +457,7 @@ function siSetup(){const old=siCredentials();const api=prompt('SayIntentions : c
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-si-setup]');if(!b)return;if(siSetup())refreshAirportData(b.dataset.siSetup,true)});
 async function refreshLiveSayIntentions(code,force=false){
  const keys=siCredentials();
- if(!keys?.api||!keys?.developer){airportSIStatus.set(code,'SayIntentions : configuration locale nécessaire.');return}
+ if(!keys?.api||!keys?.developer){const loaded=await refreshPublishedRunways(force);airportSIStatus.set(code,publishedSIStatus(code,loaded)+' Clés SI nécessaires pour le direct.');return}
  airportSIStatus.set(code,'SayIntentions : récupération de l’ATIS…');updateAirportPopup(code);
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),22000);
  try{
@@ -1007,4 +1007,5 @@ window.MSFSFlightMap={
 };
 
 })();
+
 

@@ -1,1 +1,1 @@
-2027-01-02T06:58:16+01:00 — Collecte matinale totale et audit approfondi du samedi (SimMarket, Contrail, iniBuilds).
+2027-01-02 — Rattrapage complet après correction des tests météo et ATIS.
