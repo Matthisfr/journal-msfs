@@ -1,1 +1,1 @@
-2027-01-01T08:57:48+01:00 — Rattrapage après échec de l'audit catalogues ; collecte totale après correction du workflow.
+2027-01-02T06:58:16+01:00 — Collecte matinale totale et audit approfondi du samedi (SimMarket, Contrail, iniBuilds).
